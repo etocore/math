@@ -1,0 +1,24 @@
+name: Seesaw inverse research
+
+on:
+  pull_request:
+    paths:
+      - 'research/seesaw_inverse/**'
+      - '.github/workflows/seesaw-inverse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-seesaw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: All exact paired-tower research tests
+        run: python3 -S -m unittest discover -s research/seesaw_inverse -v
+      - name: Replay phase-dependent bands and the A0 tail counterexample
+        run: python3 -S research/seesaw_inverse/run_paired_phase.py --out /tmp/phase_results.json

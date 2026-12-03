@@ -1,0 +1,16 @@
+Exact small-instance symmetry audit (2026-12-02)
+Model: one-sided certificate classes for m-bit strings, reread budget r=1.
+For each admissible family F, choose lexicographically first minimum-cardinality certificate R_x for each x.
+M[z,x]=1 iff z agrees with x on R_x.
+E=(M+M^T)/2; O=(M-M^T)/2.
+
+Exhaustive enumeration:
+m=2: 13 admissible nonempty families; 0 singular E.
+m=3: 96 admissible nonempty families; 0 singular E.
+
+Optimal 3-class partition for m=3:
+F={000,001,011,100}: rank(M)=4, rank(E)=4, rank(O)=4.
+F={010,101}: rank(M)=2, rank(E)=2, rank(O)=0.
+F={110,111}: rank(M)=2, rank(E)=2, rank(O)=2.
+
+Interpretation: antisymmetric rank varies; symmetry decomposition has not yielded a stronger global state lower bound. Full rank M is already maximal for each class. These checks do not prove a general theorem or RH link.

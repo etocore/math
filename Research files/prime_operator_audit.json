@@ -1,0 +1,141 @@
+{
+  "date": "2026-07-23",
+  "status": "floating-point implementation audit; analytic theorems are proved in FINITE_PRIME_OPERATORS.md",
+  "conventions": {
+    "sigma": 0.1,
+    "centers": [
+      -1.0397207708399179,
+      -0.9729550745276566,
+      -0.8047189562170501,
+      -0.6931471805599453,
+      -0.5493061443340549,
+      -0.34657359027997264,
+      0.34657359027997264,
+      0.5493061443340549,
+      0.6931471805599453,
+      0.8047189562170501,
+      0.9729550745276566,
+      1.0397207708399179
+    ],
+    "nmax": 4000,
+    "coefficient": "beta_L(n)=b_L(n)/sqrt(n), the coefficient used by scripts/lfun.py",
+    "universal_operator": "T_n=-(C(log n)+C(-log n))",
+    "intrinsic_norm": "||M||_B=||B^{-1/2} M B^{-1/2}||_2",
+    "gram_min_eigenvalue": 0.006892131222322129,
+    "gram_condition_number": 62.25845509478919
+  },
+  "reconstruction": [
+    {
+      "name": "zeta",
+      "nmax": 4000,
+      "max_abs_residual": 0.0,
+      "frobenius_residual": 0.0,
+      "intrinsic_prime_norm": 2.503230485928546
+    },
+    {
+      "name": "L(s,chi_-3) q=3",
+      "nmax": 4000,
+      "max_abs_residual": 0.0,
+      "frobenius_residual": 0.0,
+      "intrinsic_prime_norm": 1.6225634700897644
+    },
+    {
+      "name": "L(s,chi_-4) q=4",
+      "nmax": 4000,
+      "max_abs_residual": 0.0,
+      "frobenius_residual": 0.0,
+      "intrinsic_prime_norm": 1.5033032236567778
+    },
+    {
+      "name": "L(s,chi_5) q=5",
+      "nmax": 4000,
+      "max_abs_residual": 0.0,
+      "frobenius_residual": 0.0,
+      "intrinsic_prime_norm": 1.41234156952306
+    },
+    {
+      "name": "L(s,chi_8) q=8",
+      "nmax": 4000,
+      "max_abs_residual": 0.0,
+      "frobenius_residual": 0.0,
+      "intrinsic_prime_norm": 1.4228865203012186
+    }
+  ],
+  "pair_audits": [
+    {
+      "pair": [
+        -3,
+        -4
+      ],
+      "same_parity": true,
+      "actual_max_generalized_prime_eigenvalue_shift": 0.32142991663604287,
+      "intrinsic_norm_of_prime_difference": 2.964037706829274,
+      "coefficientwise_triangle_bound": 5.287402657115739,
+      "weyl_intrinsic_passed": true,
+      "weyl_triangle_passed": true,
+      "full_operator_conductor_identity_max_abs_residual": 6.19079440489223e-17
+    },
+    {
+      "pair": [
+        5,
+        8
+      ],
+      "same_parity": true,
+      "actual_max_generalized_prime_eigenvalue_shift": 0.30459160697178317,
+      "intrinsic_norm_of_prime_difference": 2.2550606593644487,
+      "coefficientwise_triangle_bound": 3.9753386000839717,
+      "weyl_intrinsic_passed": true,
+      "weyl_triangle_passed": true,
+      "full_operator_conductor_identity_max_abs_residual": 1.5216777490834055e-16
+    }
+  ],
+  "decay_samples": [
+    {
+      "n": 25,
+      "actual_max_entry": 1.4201948808286278e-15,
+      "entry_bound": 2.8403897616572556e-15,
+      "actual_intrinsic_norm": 6.110982353521108e-14,
+      "intrinsic_bound": 4.945448082806975e-12
+    },
+    {
+      "n": 100,
+      "actual_max_entry": 9.686099684431107e-71,
+      "entry_bound": 1.9372199368862214e-70,
+      "actual_intrinsic_norm": 4.3564674744398886e-69,
+      "intrinsic_bound": 3.3729246430108296e-67
+    },
+    {
+      "n": 1000,
+      "actual_max_entry": 1.3648640476229813e-254,
+      "entry_bound": 2.7297280952459626e-254,
+      "actual_intrinsic_norm": 6.141330185662775e-253,
+      "intrinsic_bound": 4.752773283953088e-251
+    },
+    {
+      "n": 4000,
+      "actual_max_entry": 0.0,
+      "entry_bound": 0.0,
+      "actual_intrinsic_norm": 0.0,
+      "intrinsic_bound": 0.0
+    },
+    {
+      "n": 10000,
+      "actual_max_entry": 0.0,
+      "entry_bound": 0.0,
+      "actual_intrinsic_norm": 0.0,
+      "intrinsic_bound": 0.0
+    },
+    {
+      "n": 1000000,
+      "actual_max_entry": 0.0,
+      "entry_bound": 0.0,
+      "actual_intrinsic_norm": 0.0,
+      "intrinsic_bound": 0.0
+    }
+  ],
+  "scope": [
+    "The code audit is floating point and is not itself an interval certificate.",
+    "The convergence proof assumes polynomial growth of beta_L(n).",
+    "Complex characters require an explicitly defined Hermitian L/dual pairing."
+  ]
+}

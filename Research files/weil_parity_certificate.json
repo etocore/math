@@ -1,0 +1,135 @@
+{
+  "method": "mpmath.iv verified Simpson/Binet assembly plus residual lower bounds and interval Rayleigh upper bounds",
+  "rigor_ladder": "outward mpmath.iv; hand-derived bounds inherited from bundle-v5 vquad.py; single implementation",
+  "results": [
+    {
+      "qmax": 2,
+      "dimension": 2,
+      "sectors": {
+        "even": {
+          "float_midpoint_eigenvalue": 0.013016720109670202,
+          "lower_bound": 0.0128865529085735,
+          "upper_bound": 0.0130167213339759,
+          "rayleigh_interval_lower": 0.013016718885364504,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "0.000046143351689149808793",
+            "rho": "4.340077063326777986e-10",
+            "eta": "2.067951531e-25"
+          }
+        },
+        "odd": {
+          "float_midpoint_eigenvalue": 0.19925066448091294,
+          "lower_bound": 0.19725815783610381,
+          "upper_bound": 0.1992506657052335,
+          "rayleigh_interval_lower": 0.19925066325659235,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "0.00070632092416984669203",
+            "rho": "4.3400770633267784756e-10",
+            "eta": "2.067951531e-25"
+          }
+        }
+      },
+      "certified_winner": "even",
+      "separation": 0.1842414365021279
+    },
+    {
+      "qmax": 3,
+      "dimension": 4,
+      "sectors": {
+        "even": {
+          "float_midpoint_eigenvalue": 0.0028450548200949217,
+          "lower_bound": 0.0028166042718939725,
+          "upper_bound": 0.0028450582261676056,
+          "rayleigh_interval_lower": 0.0028450514140222387,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "5.43213003828369889e-6",
+            "rho": "8.6801540771117359128e-10",
+            "eta": "6.92763763e-24"
+          }
+        },
+        "odd": {
+          "float_midpoint_eigenvalue": 0.0027654794792536797,
+          "lower_bound": 0.002737824684461143,
+          "upper_bound": 0.0027654812824543487,
+          "rayleigh_interval_lower": 0.0027654776760529737,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "0.00001316553943325951514",
+            "rho": "8.6801540771117368499e-10",
+            "eta": "3.350081481e-23"
+          }
+        }
+      },
+      "certified_winner": "odd",
+      "separation": 5.112298943962378e-05
+    },
+    {
+      "qmax": 4,
+      "dimension": 6,
+      "sectors": {
+        "even": {
+          "float_midpoint_eigenvalue": 0.002768300484255229,
+          "lower_bound": 0.0027406174794126765,
+          "upper_bound": 0.00276830458472511,
+          "rayleigh_interval_lower": 0.0027682963837854196,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "4.725928131129959946e-6",
+            "rho": "1.3020231075742586656e-9",
+            "eta": "9.305781891e-24"
+          }
+        },
+        "odd": {
+          "float_midpoint_eigenvalue": 0.001299959272585367,
+          "lower_bound": 0.0012869596798595134,
+          "upper_bound": 0.0012999613783769687,
+          "rayleigh_interval_lower": 0.0012999571667940055,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "6.1973531655173922434e-6",
+            "rho": "1.3020231075742587688e-9",
+            "eta": "4.342698216e-23"
+          }
+        }
+      },
+      "certified_winner": "odd",
+      "separation": 0.0014406561010357078
+    },
+    {
+      "qmax": 5,
+      "dimension": 8,
+      "sectors": {
+        "even": {
+          "float_midpoint_eigenvalue": 2.0863215331656016e-06,
+          "lower_bound": 2.0654583178339457e-06,
+          "upper_bound": 2.088815851943847e-06,
+          "rayleigh_interval_lower": 2.083827214589445e-06,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "9.6524716636562573125e-9",
+            "rho": "1.7360308074691413256e-9",
+            "eta": "6.156291709e-22"
+          }
+        },
+        "odd": {
+          "float_midpoint_eigenvalue": 7.931154978393778e-06,
+          "lower_bound": 7.85184342860984e-06,
+          "upper_bound": 7.932858298416492e-06,
+          "rayleigh_interval_lower": 7.929451658880347e-06,
+          "residual_certificate": {
+            "ok": true,
+            "s0": "3.4432994717794297608e-8",
+            "rho": "1.7360308074691413232e-9",
+            "eta": "4.512270241e-22"
+          }
+        }
+      },
+      "certified_winner": "even",
+      "separation": 5.763027576665993e-06
+    }
+  ],
+  "runtime_seconds": 27.468258380889893
+}

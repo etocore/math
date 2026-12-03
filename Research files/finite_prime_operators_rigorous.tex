@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\title{Universal Prime-Power Operators in Finite Gaussian Weil Sections}
+\author{}
+\date{23 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed finite space spanned by translated Gaussian packets, we isolate the prime side of the Weil explicit formula into a universal family of real symmetric matrices $T_n$, indexed by integers $n\ge 2$. The arithmetic input enters only through the normalized logarithmic-derivative coefficients $\beta_L(n)=b_L(n)/\sqrt n$. We prove the exact finite decomposition, superpolynomial decay of $T_n$ in the intrinsic Gram norm, absolute norm convergence under polynomial coefficient growth, coefficientwise perturbation bounds, and generalized-eigenvalue stability. The normalization is the one implemented in \texttt{scripts/lfun.py}.
+\end{abstract}
+
+\section{Gaussian packets and their Gram form}
+Fix $\sigma>0$. For $\mu\in\R$, define
+\[
+ g_\mu(u)=\exp\!\left(-\frac{(u-\mu)^2}{2\sigma^2}\right).
+\]
+Let $\mu_1,\dots,\mu_N$ be distinct real numbers and put
+\[
+ V=\operatorname{span}\{g_{\mu_1},\dots,g_{\mu_N}\}\subset L^2(\R).
+\]
+For a function $h$, write $\widetilde h(u)=\overline{h(-u)}$. Since the packets are real,
+\[
+ (g_{\mu_i}*\widetilde g_{\mu_j})(x)
+ =\sigma\sqrt\pi\exp\!\left(-\frac{(x-(\mu_i-\mu_j))^2}{4\sigma^2}\right).
+\]
+In particular, the Gram matrix $B=(B_{ij})$ is
+\[
+ B_{ij}=\ip{g_{\mu_i}}{g_{\mu_j}}
+ =\sigma\sqrt\pi\exp\!\left(-\frac{(\mu_i-\mu_j)^2}{4\sigma^2}\right).
+\]
+
+\begin{lemma}[Linear independence]
+The packets $g_{\mu_1},\dots,g_{\mu_N}$ are linearly independent. Hence $B$ is positive definite.
+\end{lemma}
+\begin{proof}
+Assume $\sum_{j=1}^N c_jg_{\mu_j}=0$ in $L^2(\R)$. Taking Fourier transforms gives
+\[
+ \widehat g_0(\xi)\sum_{j=1}^N c_je^{-i\mu_j\xi}=0
+\]
+for almost every $\xi$. The Gaussian transform $\widehat g_0$ never vanishes, so the exponential polynomial
+\[
+ F(\xi)=\sum_{j=1}^N c_je^{-i\mu_j\xi}
+\]
+vanishes almost everywhere. Since $F$ is entire, it vanishes identically. Differentiating at $\xi=0$ for orders $0,\dots,N-1$ yields the Vandermonde system
+\[
+ \sum_{j=1}^N c_j(-i\mu_j)^k=0,
+ \qquad 0\le k\le N-1.
+\]
+Its determinant is nonzero because the $\mu_j$ are distinct. Thus all $c_j=0$. Positive definiteness of the Gram matrix follows.
+\end{proof}
+
+\section{Prime-side convention}
+Let $L$ be a self-dual completed $L$-function whose logarithmic derivative has real coefficients in the half-plane of absolute convergence:
+\[
+ -\frac{L'}{L}(s)=\sum_{n\ge2}\frac{b_L(n)}{n^s}.
+\]
+Set
+\[
+ \beta_L(n)=\frac{b_L(n)}{\sqrt n}.
+\]
+We use the prime-side normalization of the laboratory: for test functions $f,g$, the truncated prime bilinear form at cutoff $M$ is
+\[
+ \mathcal P_{L,M}(f,g)
+ =-\sum_{2\le n\le M}\beta_L(n)
+ \left((f*\widetilde g)(\log n)+(f*\widetilde g)(-\log n)\right).
+\]
+This formula is the mathematical convention encoded by the prime loop in \texttt{scripts/lfun.py}. No claim in this section depends on RH or GRH.
+
+For $x\in\R$, define the correlation matrix
+\[
+ C_V(x)_{ij}=(g_{\mu_i}*\widetilde g_{\mu_j})(x),
+\]
+and for each integer $n\ge2$ define
+\[
+ T_n(V)=-\bigl(C_V(\log n)+C_V(-\log n)\bigr).
+\]
+
+\begin{lemma}[Symmetry]
+Each $T_n(V)$ is real symmetric.
+\end{lemma}
+\begin{proof}
+Writing $\delta_{ij}=\mu_i-\mu_j$, one has
+\[
+ C_V(x)_{ij}=\sigma\sqrt\pi
+ \exp\!\left(-\frac{(x-\delta_{ij})^2}{4\sigma^2}\right).
+\]
+Since $\delta_{ji}=-\delta_{ij}$,
+\[
+ C_V(x)_{ji}=C_V(-x)_{ij}.
+\]
+Therefore
+\[
+ T_n(V)_{ji}
+ =-C_V(\log n)_{ji}-C_V(-\log n)_{ji}
+ =T_n(V)_{ij}.
+\]
+\end{proof}
+
+\begin{theorem}[Exact finite prime-power decomposition]
+For every integer $M\ge2$, the matrix of $\mathcal P_{L,M}$ in the Gaussian packet basis is
+\[
+ P_{L,M}(V)=\sum_{2\le n\le M}\beta_L(n)T_n(V).
+\]
+Equivalently, for coefficient vectors $c,d\in\R^N$ and packets
+$f=\sum_i c_ig_{\mu_i}$, $g=\sum_j d_jg_{\mu_j}$,
+\[
+ \mathcal P_{L,M}(f,g)=c^{\mathsf T}P_{L,M}(V)d.
+\]
+\end{theorem}
+\begin{proof}
+By bilinearity of convolution,
+\[
+ (f*\widetilde g)(x)
+ =\sum_{i,j}c_id_j(g_{\mu_i}*\widetilde g_{\mu_j})(x)
+ =c^{\mathsf T}C_V(x)d.
+\]
+Substituting this identity into the definition of $\mathcal P_{L,M}$ gives
+\begin{align*}
+ \mathcal P_{L,M}(f,g)
+ &=-\sum_{2\le n\le M}\beta_L(n)
+ c^{\mathsf T}\bigl(C_V(\log n)+C_V(-\log n)\bigr)d\\
+ &=c^{\mathsf T}\left(\sum_{2\le n\le M}\beta_L(n)T_n(V)\right)d.
+\end{align*}
+Since this holds for every $c,d$, the displayed matrix identity follows.
+\end{proof}
+
+\begin{remark}[Canonicity, not coefficient-space uniqueness]
+The matrices $T_n(V)$ are canonical because they are defined directly from the translated packet correlations. We do not infer their uniqueness by varying Euler coefficients independently among genuine $L$-functions; arbitrary coefficient sequences need not arise from $L$-functions.
+\end{remark}
+
+\section{The intrinsic Gram norm}
+A symmetric form matrix $M$ represents a self-adjoint operator on $V$ with respect to the $L^2$ inner product. In packet coordinates, its intrinsic norm is
+\[
+ \norm{M}_B=\norm{B^{-1/2}MB^{-1/2}}_2.
+\]
+This quantity is basis invariant: under a change of packet coordinates $M\mapsto S^{\mathsf T}MS$ and $B\mapsto S^{\mathsf T}BS$, it equals the operator norm of the same self-adjoint operator on $V$.
+
+Let
+\[
+ D_V=\max_{i,j}|\mu_i-\mu_j|.
+\]
+
+\begin{lemma}[Entrywise Gaussian decay]
+If $\log n\ge D_V$, then
+\[
+ \max_{i,j}|T_n(V)_{ij}|
+ \le 2\sigma\sqrt\pi
+ \exp\!\left(-\frac{(\log n-D_V)^2}{4\sigma^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $x=\log n$. For either sign and every $i,j$,
+\[
+ |\pm x-(\mu_i-\mu_j)|
+ \ge x-|\mu_i-\mu_j|
+ \ge x-D_V.
+\]
+Applying the explicit Gaussian correlation formula to each of the two terms in $T_n(V)$ proves the bound.
+\end{proof}
+
+\begin{proposition}[Intrinsic Gaussian decay]
+If $\log n\ge D_V$, then
+\[
+ \norm{T_n(V)}_B
+ \le
+ \frac{2N\sigma\sqrt\pi}{\lambda_{\min}(B)}
+ \exp\!\left(-\frac{(\log n-D_V)^2}{4\sigma^2}\right).
+\]
+Consequently, for every $R>0$,
+\[
+ \norm{T_n(V)}_B=O_{V,\sigma,R}(n^{-R}).
+\]
+\end{proposition}
+\begin{proof}
+For any $N\times N$ matrix $M$,
+\[
+ \norm{M}_2\le\norm{M}_F\le N\max_{i,j}|M_{ij}|.
+\]
+Moreover,
+\[
+ \norm{B^{-1/2}T_nB^{-1/2}}_2
+ \le \norm{B^{-1/2}}_2^2\norm{T_n}_2
+ =\lambda_{\min}(B)^{-1}\norm{T_n}_2.
+\]
+Combining these estimates with the preceding lemma proves the first assertion.
+
+For the second, put $x=\log n$. Given $R>0$,
+\[
+ \frac{(x-D_V)^2}{4\sigma^2}-Rx\longrightarrow+\infty
+ \qquad(x\to\infty).
+\]
+Hence there are constants $C_R$ and $x_R$ such that
+\[
+ \exp\!\left(-\frac{(x-D_V)^2}{4\sigma^2}\right)
+ \le C_Re^{-Rx}
+\]
+for $x\ge x_R$. Since $e^{-Rx}=n^{-R}$, the result follows; finitely many smaller $n$ are absorbed into the implied constant.
+\end{proof}
+
+\begin{theorem}[Absolute operator-norm convergence]
+Suppose there are constants $C>0$ and $A\in\R$ such that
+\[
+ |\beta_L(n)|\le Cn^A
+\]
+for every $n\ge2$. Then
+\[
+ P_L(V)=\sum_{n\ge2}\beta_L(n)T_n(V)
+\]
+converges absolutely in the intrinsic norm $\norm{\cdot}_B$.
+\end{theorem}
+\begin{proof}
+Choose $R>A+1$. By the superpolynomial decay proposition,
+\[
+ |\beta_L(n)|\norm{T_n(V)}_B=O(n^{A-R}).
+\]
+Because $A-R<-1$, the scalar series $\sum_{n\ge2}n^{A-R}$ converges. Therefore
+\[
+ \sum_{n\ge2}|\beta_L(n)|\norm{T_n(V)}_B<\infty,
+\]
+which is precisely absolute convergence in $\norm{\cdot}_B$.
+\end{proof}
+
+\begin{corollary}[Zeta and primitive real Dirichlet characters]
+For $\zeta$, and for every primitive real Dirichlet character $\chi$, the prime-operator series converges absolutely in $\norm{\cdot}_B$.
+\end{corollary}
+\begin{proof}
+For $\zeta$, $\beta_\zeta(n)=\Lambda(n)/\sqrt n$. For a primitive real character,
+$\beta_\chi(n)=\chi(n)\Lambda(n)/\sqrt n$. Since $|\chi(n)|\le1$ and $\Lambda(n)\le\log n$, both sequences have polynomial growth, for example $O(1)$ for all sufficiently large $n$.
+\end{proof}
+
+\section{Perturbation and generalized eigenvalues}
+Let $\beta$ and $\widetilde\beta$ be two real coefficient sequences satisfying the preceding growth condition.
+
+\begin{theorem}[Coefficientwise perturbation bound]
+The corresponding prime operators satisfy
+\[
+ \norm{P_{\widetilde\beta}(V)-P_\beta(V)}_B
+ \le
+ \sum_{n\ge2}|\widetilde\beta(n)-\beta(n)|\norm{T_n(V)}_B.
+\]
+\end{theorem}
+\begin{proof}
+Both operator series converge absolutely. Hence they may be subtracted termwise:
+\[
+ P_{\widetilde\beta}-P_\beta
+ =\sum_{n\ge2}(\widetilde\beta(n)-\beta(n))T_n.
+\]
+The asserted inequality follows from the triangle inequality and absolute convergence.
+\end{proof}
+
+\begin{corollary}[Generalized-eigenvalue stability]
+Let $A$ and $\widetilde A$ be real symmetric form matrices on the same packet space, with common Gram matrix $B$, and suppose
+\[
+ \widetilde A-A=P_{\widetilde\beta}-P_\beta.
+\]
+Write their ordered generalized eigenvalues as
+\[
+ \lambda_1\le\cdots\le\lambda_N,
+ \qquad
+ \widetilde\lambda_1\le\cdots\le\widetilde\lambda_N.
+\]
+Then, for every $j$,
+\[
+ |\widetilde\lambda_j-\lambda_j|
+ \le\norm{P_{\widetilde\beta}-P_\beta}_B
+ \le\sum_{n\ge2}|\widetilde\beta(n)-\beta(n)|\norm{T_n(V)}_B.
+\]
+\end{corollary}
+\begin{proof}
+The generalized eigenvalues of $(A,B)$ are the ordinary eigenvalues of
+$B^{-1/2}AB^{-1/2}$, and similarly for $\widetilde A$. Weyl's eigenvalue perturbation inequality for Hermitian matrices gives
+\[
+ |\widetilde\lambda_j-\lambda_j|
+ \le\norm{B^{-1/2}(\widetilde A-A)B^{-1/2}}_2
+ =\norm{P_{\widetilde\beta}-P_\beta}_B.
+\]
+Apply the preceding theorem.
+\end{proof}
+
+\section{Same-parity primitive real Dirichlet characters}
+For a primitive real Dirichlet character of conductor $q$ and parity $a\in\{0,1\}$, the laboratory uses
+\[
+ W_{q,a}(r)=\log(q/\pi)+\Re\psi\!\left(\frac14+\frac a2+\frac{ir}{2}\right).
+\]
+Let $A_{q,a,\chi}$ denote the full finite Weil form matrix, with no pole term. If $\chi_1,\chi_2$ have the same parity and conductors $q_1,q_2$, then their gamma-dependent terms agree and
+\[
+ W_{q_2,a}(r)-W_{q_1,a}(r)=\log(q_2/q_1).
+\]
+The archimedean matrix convention in \texttt{scripts/lfun.py} is
+\[
+ 2\sigma^2\int_0^\infty e^{-\sigma^2r^2}W(r)
+ \cos((\mu_i-\mu_j)r)\,dr.
+\]
+The elementary Gaussian integral gives
+\[
+ 2\sigma^2\int_0^\infty e^{-\sigma^2r^2}
+ \cos((\mu_i-\mu_j)r)\,dr
+ =\sigma\sqrt\pi\exp\!\left(-\frac{(\mu_i-\mu_j)^2}{4\sigma^2}\right)
+ =B_{ij}.
+\]
+Therefore:
+
+\begin{proposition}[Exact conductor-shift identity]
+For same-parity primitive real characters,
+\[
+ A_{q_2,a,\chi_2}-A_{q_1,a,\chi_1}
+ =\log(q_2/q_1)B
+ +\sum_{n\ge2}\bigl(\beta_{\chi_2}(n)-\beta_{\chi_1}(n)\bigr)T_n(V).
+\]
+After whitening by $B^{-1/2}$, the conductor term is exactly
+$\log(q_2/q_1)I$.
+\end{proposition}
+\begin{proof}
+Subtract the two archimedean forms, use the preceding Gaussian integral, and subtract the two absolutely convergent prime-operator expansions. There are no pole terms for nonprincipal primitive characters.
+\end{proof}
+
+\section{Scope}
+These statements concern exact finite Gaussian compressions. They do not imply RH or GRH. The argument assumes a self-dual setting with real prime-side coefficients. Complex characters require a separately specified Hermitian pairing with the dual $L$-function. No conductor-uniform estimate is claimed as the packet space varies.
+
+\end{document}

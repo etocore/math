@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\title{Finite Prime-Power Operators for Gaussian Weil Sections}
+\author{}
+\date{23 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We isolate the prime side of a finite Gaussian compression of the Weil explicit formula into a universal family of matrices $T_n(V)$, one for each integer $n\ge2$.  The arithmetic $L$-function enters only through the normalized logarithmic-derivative coefficients $\beta_L(n)=b_L(n)/\sqrt n$.  We prove exact finite decomposition, superpolynomial decay of $T_n(V)$ in the intrinsic Gram norm, absolute operator-norm convergence under polynomial coefficient growth, and coefficientwise perturbation bounds for the generalized spectrum.  The formulas agree exactly with the implementation in \texttt{scripts/lfun.py}.
+\end{abstract}
+
+\section{Gaussian packet space}
+For $\sigma>0$ and $\mu\in\R$, set
+\[
+ g_\mu(u)=\exp\left(-\frac{(u-\mu)^2}{2\sigma^2}\right).
+\]
+Fix distinct centers $\mu_1,\dots,\mu_N$ and let $V=\operatorname{span}\{g_{\mu_1},\dots,g_{\mu_N}\}$.  The Gram matrix is
+\[
+ B_{ij}=\sigma\sqrt\pi\exp\left(-\frac{(\mu_i-\mu_j)^2}{4\sigma^2}\right).
+\]
+
+\begin{lemma}
+The translated Gaussians $g_{\mu_1},\dots,g_{\mu_N}$ are linearly independent.  Consequently $B$ is positive definite.
+\end{lemma}
+\begin{proof}
+If $\sum_j c_jg_{\mu_j}=0$, Fourier transformation and division by the nonvanishing Fourier transform of the centered Gaussian give
+\[
+ \sum_j c_je^{-i\mu_j\xi}=0\qquad(\xi\in\R).
+\]
+A finite exponential polynomial with distinct frequencies that vanishes identically has all coefficients zero.  Thus the packets are linearly independent, and their Gram matrix is positive definite.
+\end{proof}
+
+\section{Universal prime-power matrices}
+Write
+\[
+ -\frac{L'}{L}(s)=\sum_{n\ge2}\frac{b_L(n)}{n^s},
+ \qquad
+ \beta_L(n)=\frac{b_L(n)}{\sqrt n}.
+\]
+Define
+\[
+ C_V(x)_{ij}=(g_{\mu_i}*\widetilde g_{\mu_j})(x)
+ =\sigma\sqrt\pi\exp\left(-\frac{(x-(\mu_i-\mu_j))^2}{4\sigma^2}\right),
+\]
+and
+\[
+ T_n(V)=-\bigl(C_V(\log n)+C_V(-\log n)\bigr).
+\]
+
+\begin{theorem}[Exact finite decomposition]
+For every $M\ge2$, the truncated prime matrix in the Gaussian Weil laboratory is
+\[
+ P_{L,M}(V)=\sum_{2\le n\le M}\beta_L(n)T_n(V).
+\]
+\end{theorem}
+\begin{proof}
+The prime side contributes at $n$ the matrix
+\[
+ -\beta_L(n)\bigl(C_V(\log n)+C_V(-\log n)\bigr)=\beta_L(n)T_n(V).
+\]
+Summation over $2\le n\le M$ proves the claim.
+\end{proof}
+
+\begin{remark}
+The matrices $T_n(V)$ are canonical because they are defined individually by the translated-correlation kernel.  One should not justify uniqueness by independently varying Euler coefficients among actual $L$-functions, since arbitrary coefficient sequences need not be realizable by $L$-functions.
+\end{remark}
+
+\section{Intrinsic norm and convergence}
+For a Hermitian form matrix $M$, define
+\[
+ \norm{M}_B=\norm{B^{-1/2}MB^{-1/2}}_2.
+\]
+Let $D_V=\max_{i,j}|\mu_i-\mu_j|$.
+
+\begin{lemma}[Gaussian decay]
+For $\log n\ge D_V$,
+\[
+ \norm{T_n(V)}_B
+ \le
+ \frac{2N\sigma\sqrt\pi}{\lambda_{\min}(B)}
+ \exp\left(-\frac{(\log n-D_V)^2}{4\sigma^2}\right).
+\]
+In particular, for every $R>0$, $\norm{T_n(V)}_B=O_{V,\sigma,R}(n^{-R})$.
+\end{lemma}
+\begin{proof}
+For either sign and all $i,j$,
+\[
+ |\pm\log n-(\mu_i-\mu_j)|\ge \log n-D_V.
+\]
+Hence every entry of $T_n(V)$ is bounded by twice the Gaussian on the right.  Using $\norm{M}_2\le N\max_{ij}|M_{ij}|$ and $\norm{B^{-1/2}}_2^2=\lambda_{\min}(B)^{-1}$ yields the first inequality.  For fixed $R$,
+\[
+ \frac{(x-D_V)^2}{4\sigma^2}-Rx\to+\infty
+\]
+as $x\to\infty$, which gives the superpolynomial estimate after setting $x=\log n$.
+\end{proof}
+
+\begin{theorem}[Absolute norm convergence]
+If $|\beta_L(n)|=O(n^A)$ for some finite $A$, then
+\[
+ P_L(V)=\sum_{n\ge2}\beta_L(n)T_n(V)
+\]
+converges absolutely in $\norm{\cdot}_B$.
+\end{theorem}
+\begin{proof}
+Choose $R>A+2$.  The preceding lemma gives
+\[
+ |\beta_L(n)|\norm{T_n(V)}_B=O(n^{A-R}),
+\]
+and the scalar majorant is summable.
+\end{proof}
+
+\section{Perturbation stability}
+\begin{theorem}[Coefficientwise perturbation]
+For two coefficient sequences satisfying the convergence hypothesis,
+\[
+ \norm{P_{\widetilde\beta}(V)-P_\beta(V)}_B
+ \le
+ \sum_{n\ge2}|\widetilde\beta(n)-\beta(n)|\norm{T_n(V)}_B.
+\]
+\end{theorem}
+\begin{proof}
+Subtract the absolutely convergent series termwise and apply the triangle inequality.
+\end{proof}
+
+\begin{corollary}[Generalized eigenvalue stability]
+Let $A$ and $\widetilde A$ have the same Gram matrix $B$ and the same archimedean and pole terms, differing only in the prime coefficients.  If $\lambda_j$ and $\widetilde\lambda_j$ are their ordered generalized eigenvalues, then
+\[
+ |\widetilde\lambda_j-\lambda_j|
+ \le
+ \norm{P_{\widetilde\beta}-P_\beta}_B
+ \le
+ \sum_{n\ge2}|\widetilde\beta(n)-\beta(n)|\norm{T_n}_B.
+\]
+\end{corollary}
+\begin{proof}
+Whiten with $B^{-1/2}$ and apply Weyl's inequality for Hermitian matrices.
+\end{proof}
+
+\section{Same-parity Dirichlet characters}
+For a primitive real character of conductor $q$ and parity $a$,
+\[
+ W_{\chi_q}(r)=\log(q/\pi)+\Re\psi\left(\frac14+\frac a2+\frac{ir}{2}\right).
+\]
+If two characters have the same parity, the gamma-dependent part cancels.  Since
+\[
+ 2\sigma^2\int_0^\infty e^{-\sigma^2r^2}\cos((\mu_i-\mu_j)r)\,dr=B_{ij},
+\]
+the conductor change contributes $\log(q_2/q_1)B$.  Therefore
+\[
+ A_{\chi_2}-A_{\chi_1}
+ =\log(q_2/q_1)B
+ +\sum_{n\ge2}(\beta_{\chi_2}(n)-\beta_{\chi_1}(n))T_n(V).
+\]
+After whitening, the conductor contribution is the scalar matrix $\log(q_2/q_1)I$.
+
+\section{Scope}
+The results concern exact finite Gaussian compressions.  They do not imply RH or GRH.  Complex characters require a separately specified Hermitian pairing of an $L$-function with its dual.  The analytic convergence results are rigorous under their stated coefficient-growth assumption; the accompanying numerical audit is a floating-point regression layer.
+
+\end{document}

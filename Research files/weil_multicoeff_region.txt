@@ -1,0 +1,35 @@
+verified Simpson tree: 33282 nodes; error bounds <= 5.336e-09, 8.939e-11
+verified 17 distinct lag integrals [26.8s]
+tail radii: prime <= 3.086e-250, arch <= 8.203e-45
+
+CERTIFIED PARITY-SECTOR BOUNDS
+qmax  even interval                  odd interval                   winner   gap
+   2  [1.288655290857e-02, 1.301672133398e-02]  [1.972581578361e-01, 1.992506657052e-01]   even  1.842e-01
+   3  [2.816604271894e-03, 2.845058226168e-03]  [2.737824684461e-03, 2.765481282454e-03]    odd  5.112e-05
+   4  [2.740617479413e-03, 2.768304584725e-03]  [1.286959679860e-03, 1.299961378377e-03]    odd  1.441e-03
+   5  [2.065458317834e-06, 2.088815851944e-06]  [7.851843428610e-06, 7.932858298416e-06]   even  5.763e-06
+
+Certified early parity sequence: q<=2:E -> q<=3:O -> q<=4:O -> q<=5:E
+Certified crossings: q=3 (even to odd), q=5 (odd to even).
+Total runtime: 27.4s
+
+MULTI-COEFFICIENT WEIL POSITIVITY REGION
+truth lambdas {'even': 2.0863215331656016e-06, 'odd': 7.931154978393778e-06}
+
+First-order sensitivities d lambda_sector / d alpha_q:
+even {2: -0.15321598194506503, 3: -0.5225763336988052, 5: -0.4322648450909905, 7: -0.01385012336993043}
+odd {2: 0.0014912990377703125, 3: 0.33420233313618214, 5: 0.24866764578236658, 7: 0.0029064354219010624}
+
+Float joint axis intervals and rigorous boundary checks:
+2 [0.9974593778449425, 1.0000135935179846] active odd even checks True True True True
+3 [0.9999763997494207, 1.000003991735015] active odd even checks True True True True
+5 [0.9999681402101464, 1.0000048259215997] active odd even checks True True True True
+7 [0.9972794954924873, 1.0001505964886679] active odd even checks True True True True
+
+Conservative certified inner-box halfwidths:
+2 9.569846889590353e-07
+3 8.140903720776961e-07
+5 7.174096570746365e-07
+7 5.427725066823628e-06
+
+Random direction radii: min/median/max 3.0700754861605473e-06 1.938146839368486e-05 0.0037626325566844886

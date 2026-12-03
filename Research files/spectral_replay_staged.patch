@@ -1,0 +1,200 @@
+--- a/.github/workflows/native.yml
++++ b/.github/workflows/native.yml
+@@ -44,5 +44,5 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          lake env lean -DmaxErrors=1 "$PWD/NativeReplay.lean" | tee native-replay-axioms.txt
++          python3 -S scripts/replay_native_staged.py --stage-timeout 90 | tee native-replay-axioms.txt
+           python3 -S scripts/audit_native_replay.py native-replay-axioms.txt
+--- /dev/null
++++ b/scripts/replay_native_staged.py
+@@ -0,0 +1,124 @@
++#!/usr/bin/env python3
++"""Kernel-check every NativeReplay theorem in a fresh, bounded Lean process.
++
++This changes proof scheduling only: no certificate is parsed or accepted by
++Python. Each source segment is copied verbatim, and imports the kernel-checked
++segments before it. Original fixture paths remain relative to the repo root.
++The existing complete replay axiom audit must still run on this command's log.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import os
++from pathlib import Path
++import re
++import signal
++import subprocess
++import sys
++import tempfile
++import time
++
++NAMESPACE = "SpectralWitness.Native.Replay"
++DIRECTIVE = re.compile(r"^#print axioms ([A-Za-z0-9_.]+)\s*$", re.MULTILINE)
++
++
++def split_replay(source: str) -> tuple[str, str, list[tuple[str, str]]]:
++    opening, closing = f"namespace {NAMESPACE}\n", f"end {NAMESPACE}"
++    if source.count(opening) != 1 or source.count(closing) != 1:
++        raise ValueError("expected one explicit replay namespace")
++    header, body = source.split(opening, 1)
++    body, trailing = body.rsplit(closing, 1)
++    if trailing.strip():
++        raise ValueError("unexpected content after replay namespace")
++    options = "\n".join(re.findall(r"^set_option [^\n]+$", body, re.MULTILINE))
++    stages: list[tuple[str, str]] = []
++    cursor = 0
++    seen: set[str] = set()
++    for match in DIRECTIVE.finditer(body):
++        name = match.group(1)
++        if not name.startswith(NAMESPACE + ".") or name in seen:
++            raise ValueError(f"unexpected or duplicate replay audit name: {name}")
++        seen.add(name)
++        stages.append((name, body[cursor:match.end()]))
++        cursor = match.end()
++    if not stages or body[cursor:].strip():
++        raise ValueError("replay must end at its final axiom audit directive")
++    return header, options, stages
++
++
++def run_stage(command: list[str], root: Path, seconds: int) -> tuple[int, str]:
++    # A timeout must stop Lean too, not just its Lake parent. A temporary log
++    # avoids pipe deadlock and retains diagnostics when a proof times out.
++    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
++        proc = subprocess.Popen(command, cwd=root, stdout=log,
++                                stderr=subprocess.STDOUT, start_new_session=True)
++        try:
++            code = proc.wait(timeout=seconds)
++        except subprocess.TimeoutExpired:
++            os.killpg(proc.pid, signal.SIGKILL)
++            proc.wait()
++            code = 124
++        log.seek(0)
++        return code, log.read()
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--stage-timeout", type=int, default=90)
++    args = parser.parse_args()
++    if args.stage_timeout < 1:
++        parser.error("stage timeout must be positive")
++    root = Path(__file__).resolve().parents[1]
++    source_path = root / "NativeReplay.lean"
++    source = source_path.read_text(encoding="utf-8")
++    header, options, stages = split_replay(source)
++    out_dir = root / ".lake/build/lib/lean"
++    out_dir.mkdir(parents=True, exist_ok=True)
++    print("Replay source SHA256:", hashlib.sha256(source.encode()).hexdigest(), flush=True)
++    outputs: list[Path] = []
++    sources: list[Path] = []
++    previous: str | None = None
++    try:
++        for index, (name, segment) in enumerate(stages, 1):
++            # Unique module names prevent reuse of cached concrete proofs.
++            fd, filename = tempfile.mkstemp(prefix="SWReplayStage_", suffix=".lean", dir=root)
++            os.close(fd)
++            path = Path(filename)
++            sources.append(path)
++            module = path.stem
++            olean = out_dir / f"{module}.olean"
++            outputs.append(olean)
++            prefix = header if previous is None else f"import {previous}\n"
++            scoped_options = "" if previous is None else options + "\n"
++            path.write_text(prefix + f"\nnamespace {NAMESPACE}\n" + scoped_options +
++                            segment + f"\nend {NAMESPACE}\n", encoding="utf-8")
++            print(f"REPLAY START {index}/{len(stages)} {name} "
++                  f"(limit {args.stage_timeout}s)", flush=True)
++            started = time.monotonic()
++            code, log = run_stage(["lake", "env", "lean", "-DmaxErrors=1", "-o", str(olean),
++                                   str(path)], root, args.stage_timeout)
++            print(log, end="" if log.endswith("\n") else "\n", flush=True)
++            elapsed = time.monotonic() - started
++            if code != 0:
++                status = "TIMEOUT" if code == 124 else "FAILED"
++                print(f"REPLAY {status} {name} after {elapsed:.2f}s (exit {code})", flush=True)
++                return code
++            if not olean.is_file():
++                raise RuntimeError(f"Lean returned success without producing {olean.name}")
++            print(f"REPLAY PASS {name} in {elapsed:.2f}s", flush=True)
++            previous = module
++        print(f"All {len(stages)} concrete replay stages compiled; axiom audit still required.",
++              flush=True)
++        return 0
++    finally:
++        for path in sources + outputs:
++            path.unlink(missing_ok=True)
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, ValueError, RuntimeError) as exc:
++        print(f"Replay harness failed: {exc}", file=sys.stderr, flush=True)
++        raise SystemExit(2)
+--- /dev/null
++++ b/tests/test_replay_native_staged.py
+@@ -0,0 +1,61 @@
++"""Tests for proof-stage scheduling, not a substitute for Lean compilation."""
++import importlib.util
++from pathlib import Path
++import sys
++import unittest
++
++SCRIPT = Path(__file__).resolve().parents[1] / "scripts/replay_native_staged.py"
++spec = importlib.util.spec_from_file_location("replay_native_staged", SCRIPT)
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++
++PREFIX = "import SpectralWitness.NativeReplayData\nnamespace SpectralWitness.Native.Replay\n"
++BODY = ("set_option maxHeartbeats 1000\n"
++        "theorem first : True := True.intro\n"
++        "#print axioms SpectralWitness.Native.Replay.first\n"
++        "theorem second : True := first\n"
++        "#print axioms SpectralWitness.Native.Replay.second\n")
++SUFFIX = "end SpectralWitness.Native.Replay\n"
++
++
++class ReplayStagingTests(unittest.TestCase):
++    def test_keeps_source_segments_verbatim(self):
++        header, options, stages = module.split_replay(PREFIX + BODY + SUFFIX)
++        self.assertIn("import SpectralWitness.NativeReplayData", header)
++        self.assertEqual(options, "set_option maxHeartbeats 1000")
++        self.assertEqual(len(stages), 2)
++        self.assertEqual("".join(segment for _, segment in stages), BODY)
++
++    def test_no_audit_directives_rejected(self):
++        with self.assertRaises(ValueError):
++            module.split_replay(PREFIX + "theorem first : True := True.intro\n" + SUFFIX)
++
++    def test_trailing_declaration_rejected(self):
++        with self.assertRaises(ValueError):
++            module.split_replay(PREFIX + BODY + "axiom unseen : False\n" + SUFFIX)
++
++    def test_duplicate_directive_rejected(self):
++        with self.assertRaises(ValueError):
++            module.split_replay(PREFIX + BODY.replace("Replay.second", "Replay.first") + SUFFIX)
++
++    def test_wrong_namespace_rejected(self):
++        with self.assertRaises(ValueError):
++            module.split_replay(PREFIX + BODY.replace("Replay.first", "Other.first") + SUFFIX)
++
++    def test_content_after_namespace_rejected(self):
++        with self.assertRaises(ValueError):
++            module.split_replay(PREFIX + BODY + SUFFIX + "axiom unseen : False\n")
++
++    def test_subprocess_success_and_diagnostic(self):
++        code, log = module.run_stage([sys.executable, "-c", "print('proof log')"], Path.cwd(), 5)
++        self.assertEqual(code, 0)
++        self.assertIn("proof log", log)
++
++    def test_subprocess_timeout_is_failure(self):
++        code, _ = module.run_stage([sys.executable, "-c", "import time; time.sleep(10)"],
++                                   Path.cwd(), 1)
++        self.assertEqual(code, 124)
++
++
++if __name__ == "__main__":
++    unittest.main()

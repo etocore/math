@@ -1,0 +1,36 @@
+verified Simpson tree: 33282 nodes; error bounds <= 5.336e-09, 8.939e-11
+verified 17 distinct lag integrals [26.9s]
+tail radii: prime <= 3.086e-250, arch <= 8.203e-45
+
+CERTIFIED PARITY-SECTOR BOUNDS
+qmax  even interval                  odd interval                   winner   gap
+   2  [1.288655290857e-02, 1.301672133398e-02]  [1.972581578361e-01, 1.992506657052e-01]   even  1.842e-01
+   3  [2.816604271894e-03, 2.845058226168e-03]  [2.737824684461e-03, 2.765481282454e-03]    odd  5.112e-05
+   4  [2.740617479413e-03, 2.768304584725e-03]  [1.286959679860e-03, 1.299961378377e-03]    odd  1.441e-03
+   5  [2.065458317834e-06, 2.088815851944e-06]  [7.851843428610e-06, 7.932858298416e-06]   even  5.763e-06
+
+Certified early parity sequence: q<=2:E -> q<=3:O -> q<=4:O -> q<=5:E
+Certified crossings: q=3 (even to odd), q=5 (odd to even).
+Total runtime: 27.5s
+
+CERTIFIED LAMBDA(5)-COEFFICIENT RIGIDITY
+Parameter alpha multiplies only the n=5 prime contribution; alpha=1 is arithmetic truth.
+
+Joint positivity boundary checks:
+  lower_negative alpha=0.999968 sector=odd -> {'float': -3.4942039806406864e-08, 'rayleigh_lower': '-3.6642776888256095794e-8', 'rayleigh_upper': '-3.3241302741708926166e-8', 'certified_negative': True}
+  lower_positive alpha=0.999969 sector=odd -> {'ok': True, 's0': '9.9453450150302762367e-8', 'rho': '1.7360308074691413377e-9', 'eta': '2.163077302e-22'}
+  upper_positive alpha=1.000004 sector=even -> {'ok': True, 's0': '1.5962071185341738713e-7', 'rho': '1.7360308074691413466e-9', 'eta': '1.325556932e-22'}
+  upper_negative alpha=1.000005 sector=even -> {'float': -7.526598639464113e-08, 'rayleigh_lower': '-7.7760158717095331556e-8', 'rayleigh_upper': '-7.2771814187458230168e-8', 'certified_negative': True}
+
+Parity crossing bracket:
+  alpha=0.999991: even [5.916093341308e-06, 5.978346441831e-06], odd [5.635530322310e-06, 5.694157464165e-06] -> odd (gap 2.219e-07)
+  alpha=0.999992: even [5.488328448510e-06, 5.546260662404e-06], odd [5.881854908800e-06, 5.942970258431e-06] -> even (gap 3.356e-07)
+
+Certified conclusions:
+  * odd sector is negative at alpha=0.999968 and positive at alpha=0.999969
+  * even sector is positive at alpha=1.000004 and negative at alpha=1.000005
+  * therefore joint positivity can hold only inside a window bracketed by
+      alpha in (0.999968, 1.000005), width < 3.7e-5
+  * ground-state parity is odd at alpha=0.999991 and even at alpha=0.999992
+  * therefore the parity crossing lies in (0.999991, 0.999992),
+    within 9e-6 of the true coefficient alpha=1

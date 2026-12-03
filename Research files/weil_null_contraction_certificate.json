@@ -1,0 +1,192 @@
+{
+  "direction_components_alpha_2_3_4_5": [
+    0.5902091200553347,
+    -0.6260202118596472,
+    0.448410790532744,
+    0.24223883231329688
+  ],
+  "interpretation": "same frozen q<=5 first-order null direction, embedded with zero alpha_7 and alpha_8 components at q<=8",
+  "results": {
+    "5": {
+      "directions": {
+        "plus": {
+          "sign": 1,
+          "midpoint_boundary_estimate": 0.00045510274971037953,
+          "certified_inside_t": 0.0003185719247972657,
+          "inside_positive": {
+            "ok": true,
+            "sectors": {
+              "even": {
+                "ok": true,
+                "s0": "7.1243066728851403158e-7",
+                "rho": "1.7360308074691414516e-9",
+                "eta": "6.141816048e-23"
+              },
+              "odd": {
+                "ok": true,
+                "s0": "1.808987214787159565e-6",
+                "rho": "1.736030807469141446e-9",
+                "eta": "6.286572655e-23"
+              }
+            }
+          },
+          "certified_outside_t": 0.0006371438495945314,
+          "outside_negative": {
+            "ok": true,
+            "sectors": [
+              {
+                "parity": "even",
+                "midpoint_lambda": 4.335447855619999e-07,
+                "rayleigh_lower": 4.310710629161977e-07,
+                "rayleigh_upper": 4.3601850848505585e-07,
+                "negative": false
+              },
+              {
+                "parity": "odd",
+                "midpoint_lambda": -7.255078448844999e-06,
+                "rayleigh_lower": -7.256888305192284e-06,
+                "rayleigh_upper": -7.25326859265148e-06,
+                "negative": true
+              }
+            ]
+          }
+        },
+        "minus": {
+          "sign": -1,
+          "midpoint_boundary_estimate": 0.0004303750097966855,
+          "certified_inside_t": -0.0003012625068576798,
+          "inside_positive": {
+            "ok": true,
+            "sectors": {
+              "even": {
+                "ok": true,
+                "s0": "7.4370354230323686164e-7",
+                "rho": "1.7360308074691414549e-9",
+                "eta": "6.57608587e-23"
+              },
+              "odd": {
+                "ok": true,
+                "s0": "1.7889243874285679461e-6",
+                "rho": "1.7360308074691414524e-9",
+                "eta": "5.324975193e-23"
+              }
+            }
+          },
+          "certified_outside_t": -0.0006025250137153596,
+          "outside_negative": {
+            "ok": true,
+            "sectors": [
+              {
+                "parity": "even",
+                "midpoint_lambda": 7.293214805873035e-07,
+                "rayleigh_lower": 7.268106200671471e-07,
+                "rayleigh_upper": 7.31832341071268e-07,
+                "negative": false
+              },
+              {
+                "parity": "odd",
+                "midpoint_lambda": -7.941862801024634e-06,
+                "rayleigh_lower": -7.943682561504711e-06,
+                "rayleigh_upper": -7.940043040843103e-06,
+                "negative": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "8": {
+      "directions": {
+        "plus": {
+          "sign": 1,
+          "midpoint_boundary_estimate": 1.7038649180836505e-07,
+          "certified_inside_t": 1.1927054426585553e-07,
+          "inside_positive": {
+            "ok": true,
+            "sectors": {
+              "even": {
+                "ok": true,
+                "s0": "5.5943325868719814868e-9",
+                "rho": "2.6040462100544155505e-9",
+                "eta": "1.070578508e-21"
+              },
+              "odd": {
+                "ok": true,
+                "s0": "5.2498015922490228878e-8",
+                "rho": "2.6040462100544157686e-9",
+                "eta": "5.269140502e-22"
+              }
+            }
+          },
+          "certified_outside_t": 2.3854108853171106e-07,
+          "outside_negative": {
+            "ok": true,
+            "sectors": [
+              {
+                "parity": "even",
+                "midpoint_lambda": -2.991485481115984e-08,
+                "rayleigh_lower": -3.5295618768283074e-08,
+                "rayleigh_upper": -2.453409084532164e-08,
+                "negative": true
+              },
+              {
+                "parity": "odd",
+                "midpoint_lambda": 1.5341997275237e-07,
+                "rayleigh_lower": 1.50960620292736e-07,
+                "rayleigh_upper": 1.558793252708313e-07,
+                "negative": false
+              }
+            ]
+          }
+        },
+        "minus": {
+          "sign": -1,
+          "midpoint_boundary_estimate": 3.690468075197266e-07,
+          "certified_inside_t": -2.583327652638086e-07,
+          "inside_positive": {
+            "ok": true,
+            "sectors": {
+              "even": {
+                "ok": true,
+                "s0": "3.7698554698938468054e-8",
+                "rho": "2.6040462100544155485e-9",
+                "eta": "3.161897891e-22"
+              },
+              "odd": {
+                "ok": true,
+                "s0": "1.2746354450756066851e-8",
+                "rho": "2.6040462100544157492e-9",
+                "eta": "1.115246261e-21"
+              }
+            }
+          },
+          "certified_outside_t": -5.166655305276172e-07,
+          "outside_negative": {
+            "ok": true,
+            "sectors": [
+              {
+                "parity": "even",
+                "midpoint_lambda": 2.6734478879716226e-07,
+                "rayleigh_lower": 2.62103440849122e-07,
+                "rayleigh_upper": 2.725861366568599e-07,
+                "negative": false
+              },
+              {
+                "parity": "odd",
+                "midpoint_lambda": -3.7417927239276906e-08,
+                "rayleigh_lower": -3.988232793763651e-08,
+                "rayleigh_upper": -3.4953526682560594e-08,
+                "negative": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rigorous_inner_radius_q5": 0.0003012625068576798,
+  "rigorous_outer_radius_q8": 5.166655305276172e-07,
+  "certified_contraction_factor_lower_bound": 583.090005152911,
+  "runtime_seconds": 26.54289484024048,
+  "rigor_ladder": "outward mpmath.iv; verified Simpson/Binet and rigorous tails; one implementation"
+}

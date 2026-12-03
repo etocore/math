@@ -1,0 +1,170 @@
+{
+  "status": "CERTIFIED",
+  "theorem_scope": "finite 12-dimensional Gaussian packet space; same-parity real quadratic Dirichlet pair; no GRH implication",
+  "pair": {
+    "d1": -3,
+    "q1": 3,
+    "d2": -4,
+    "q2": 4,
+    "parity": 1
+  },
+  "sigma": "0.1",
+  "centers_q": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "dimension": 12,
+  "prime_cutoff": 1000,
+  "nonzero_prime_power_differences_through_cutoff": 105,
+  "max_abs_character_difference": 2,
+  "entrywise_prime_tail_bound": "4.8514288378806128790077290762e-254",
+  "conductor_shift_log_q2_over_q1": "0.2876820724517809274392190059938274313837",
+  "prime_difference_norm": {
+    "certified": {
+      "t": "2.965",
+      "ok": true,
+      "tB_plus_H": {
+        "ok": true,
+        "s0": "0.0000264925686056522067819086380233",
+        "rho": "9.65815545994361973734813157395e-35",
+        "eta": "1.3947945769116934655e-33",
+        "margin": "0.0000264925686056522067819086380232"
+      },
+      "tB_minus_H": {
+        "ok": true,
+        "s0": "0.00337636191639974242022637091044",
+        "rho": "9.59923380560865257601119865502e-35",
+        "eta": "7.1093898337731948482e-35",
+        "margin": "0.00337636191639974242022637091044"
+      }
+    },
+    "attempts": [
+      {
+        "t": "2.95",
+        "ok": false,
+        "tB_plus_H": {
+          "ok": false,
+          "reason": "midpoint Cholesky failed"
+        },
+        "tB_minus_H": {
+          "ok": true,
+          "s0": "0.00328599472361524016228804126144",
+          "rho": "9.67813886390759862498360009509e-35",
+          "eta": "7.2034293818389778488e-35",
+          "margin": "0.00328599472361524016228804126144"
+        }
+      },
+      {
+        "t": "2.96",
+        "ok": false,
+        "tB_plus_H": {
+          "ok": false,
+          "reason": "midpoint Cholesky failed"
+        },
+        "tB_minus_H": {
+          "ok": true,
+          "s0": "0.00334651318449869100278398182994",
+          "rho": "9.61289892743696166829133521727e-35",
+          "eta": "7.673627122167892852e-35",
+          "margin": "0.00334651318449869100278398182994"
+        }
+      },
+      {
+        "t": "2.965",
+        "ok": true,
+        "tB_plus_H": {
+          "ok": true,
+          "s0": "0.0000264925686056522067819086380233",
+          "rho": "9.65815545994361973734813157395e-35",
+          "eta": "1.3947945769116934655e-33",
+          "margin": "0.0000264925686056522067819086380232"
+        },
+        "tB_minus_H": {
+          "ok": true,
+          "s0": "0.00337636191639974242022637091044",
+          "rho": "9.59923380560865257601119865502e-35",
+          "eta": "7.1093898337731948482e-35",
+          "margin": "0.00337636191639974242022637091044"
+        }
+      }
+    ]
+  },
+  "full_difference_norm": {
+    "certified": {
+      "t": "2.933",
+      "ok": true,
+      "tB_plus_H": {
+        "ok": true,
+        "s0": "0.00224864121197399692496106758511",
+        "rho": "9.85813643637726139964131287735e-35",
+        "eta": "9.1594519816072642621e-35",
+        "margin": "0.00224864121197399692496106758511"
+      },
+      "tB_minus_H": {
+        "ok": true,
+        "s0": "0.0000143080606437716129416671123072",
+        "rho": "9.72133828130031769090145116283e-35",
+        "eta": "2.0004092664553359896e-33",
+        "margin": "0.0000143080606437716129416671123071"
+      }
+    },
+    "attempts": [
+      {
+        "t": "2.92",
+        "ok": false,
+        "tB_plus_H": {
+          "ok": true,
+          "s0": "0.00217505351821734961050688718093",
+          "rho": "9.81919818600627312593984847955e-35",
+          "eta": "1.028792655839666027e-34",
+          "margin": "0.00217505351821734961050688718093"
+        },
+        "tB_minus_H": {
+          "ok": false,
+          "reason": "midpoint Cholesky failed"
+        }
+      },
+      {
+        "t": "2.93",
+        "ok": false,
+        "tB_plus_H": {
+          "ok": true,
+          "s0": "0.0022317965389076551530671106128",
+          "rho": "9.84785086080756638394658643265e-35",
+          "eta": "9.0277966143151680612e-35",
+          "margin": "0.0022317965389076551530671106128"
+        },
+        "tB_minus_H": {
+          "ok": false,
+          "reason": "midpoint Cholesky failed"
+        }
+      },
+      {
+        "t": "2.933",
+        "ok": true,
+        "tB_plus_H": {
+          "ok": true,
+          "s0": "0.00224864121197399692496106758511",
+          "rho": "9.85813643637726139964131287735e-35",
+          "eta": "9.1594519816072642621e-35",
+          "margin": "0.00224864121197399692496106758511"
+        },
+        "tB_minus_H": {
+          "ok": true,
+          "s0": "0.0000143080606437716129416671123072",
+          "rho": "9.72133828130031769090145116283e-35",
+          "eta": "2.0004092664553359896e-33",
+          "margin": "0.0000143080606437716129416671123071"
+        }
+      }
+    ]
+  },
+  "triangle_full_bound_from_prime_certificate": "3.25268207245178092743921900599",
+  "certified_implication": "For every ordered generalized eigenvalue lambda_j on this packet space, |lambda_j(chi_d2)-lambda_j(chi_d1)| is at most the certified full-difference norm bound.",
+  "rigor_model": "mpmath.iv outward intervals; exact integer Kronecker values; finite prime-power sum; explicit absolute tail; two residual-Cholesky certificates tB+/-H>0",
+  "runtime_seconds": 0.9343373775482178
+}

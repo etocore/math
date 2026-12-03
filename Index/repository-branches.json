@@ -1,0 +1,152 @@
+[
+  {
+    "repository": "pequalnp-proofs",
+    "branch": "L-meta-2713",
+    "commit": "ba2f4e6e87807b220a52c8c107c2294bc01487f4",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "pequalnp-proofs",
+    "branch": "evidence-3773-flag-compiler",
+    "commit": "90b9060216b93de3d2b49d01b6d8a489ada5c639",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "pequalnp-proofs",
+    "branch": "main",
+    "commit": "66631acd0697b89301e043efe486dd983988a6bb",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "agent/deep-repository-consistency-audit",
+    "commit": "7d1c96c05f13f7d2b9876799d6689f95769f9ef6",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "agent/repo-cleanup-after-pole-correction",
+    "commit": "99bd7e4070d0caae1ef43c7710aad52b93bdb52e",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "claude/repo-math-analysis-w5dqbt",
+    "commit": "738fa9645ec3b1f7eadf6de2d2b684a64973a974",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "fix/convergence-whitening",
+    "commit": "463fcaaa5aad185e66d85388a59d5a641837abfc",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "main",
+    "commit": "2567605735e27e7fd11e464a34e8e31fc9a0e1b7",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "normalization/completed-dirichlet-data",
+    "commit": "71f9eff1d13f10ad81ed91ff4cb675e9f0fbe9e8",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/collision-filtration",
+    "commit": "294af97ea4dafa2411e82f5915604e75d0260f4a",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/finite-weil-commutant-proof",
+    "commit": "81cc3d89a97077a504ccfb36d70aef3bfb1de79d",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/finite-weil-structure",
+    "commit": "52fbf4e1062373e6ed3883e9f74f37658f4d7909",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/infinite-quadratic-form",
+    "commit": "acc2c7d78e26f18e273ee896b27ea0a299cf180d",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/minimizer-reconstruction",
+    "commit": "c7d9802e735e8bd76739f2a174f6999ed62195d7",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/packet-transform-theory",
+    "commit": "a0f3dd7a95a9a1e1977b15cfc590e00b7d1ceaca",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/phase-2-certified-high-band",
+    "commit": "a09c11ac54a5e6d4c28bb417d26c7bed74fae6cf",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/variational-foundation",
+    "commit": "c77b63b7bed83794b97547afca80add5d4f90f9a",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "finite-Weil",
+    "branch": "research/zeta-pole-term",
+    "commit": "f2b1fe373cfa5080bc176be8a68f144c017bd6ea",
+    "format": "Git bundle"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "formal/native-certificate-checker",
+    "commit": "51ae38be2bd510bbd560d3fa714a0819fa9b8d8b",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "foundation/certificate-core",
+    "commit": "3dde5c313a15398444ef6784ccbfb7c6d8a598bc",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "formal/full-two-state-soundness",
+    "commit": "c3ce5b8224688a706f3cefaf1f156278812f46c4",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "research/eft-crossing-angular-moment",
+    "commit": "d4f3ad5c98ea0888a00b72c94e5c15322b01eecd",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "main",
+    "commit": "e5ce418d1f3a90a27a38cf138980ce3004925f63",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "math-dot",
+    "branch": "main",
+    "commit": "41da52d1e365bfb9913cc0db7b0587315d6cb651",
+    "format": "branch snapshot"
+  },
+  {
+    "repository": "spectral-witness",
+    "branch": "research/seesaw-two-tower-resolution",
+    "commit": "bc46940c978ae78ec6cac09da2954d6879c94c77",
+    "format": "branch snapshot"
+  }
+]

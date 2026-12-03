@@ -1,0 +1,104 @@
+{
+  "maxima": {
+    "families": 32906,
+    "family_order_cases": 787218,
+    "repeated_family_order_cases": 1980,
+    "by_n": [
+      {
+        "n": 1,
+        "families": 2,
+        "orders": 1,
+        "max_vectors": 1
+      },
+      {
+        "n": 2,
+        "families": 8,
+        "orders": 2,
+        "max_vectors": 2
+      },
+      {
+        "n": 3,
+        "families": 128,
+        "orders": 6,
+        "max_vectors": 6
+      },
+      {
+        "n": 4,
+        "families": 32768,
+        "orders": 24,
+        "max_vectors": 24
+      }
+    ]
+  },
+  "schedule": {
+    "exhaustive_history_families": 3303,
+    "random_history_families": 90,
+    "worst_bad_count_at_selected_schedule": 1
+  },
+  "graphs": {
+    "calls": 3736,
+    "max_depth": 2,
+    "batch_edge_checks": 52533,
+    "error_free_edge_checks": 35238,
+    "root_instances": 2500,
+    "root_edges": 53195,
+    "projections": 1592,
+    "unsupported_edges": 663,
+    "first_invalid_returns": 662,
+    "lift_checks": 930
+  },
+  "transfer": {
+    "histogram_collision": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "weighted_contraction": [
+      1,
+      0
+    ],
+    "correction_cases": 500,
+    "native_kernel_matrices": [
+      [
+        [
+          -20,
+          -30
+        ],
+        [
+          -15,
+          -20
+        ]
+      ],
+      [
+        [
+          -20,
+          -15
+        ],
+        [
+          -30,
+          -20
+        ]
+      ]
+    ],
+    "native_kernel_values": [
+      300,
+      600
+    ],
+    "native_kernel_mod8": [
+      4,
+      0
+    ],
+    "sat_counts": [
+      13,
+      12
+    ],
+    "valuation_gap_cases": 500,
+    "subset_terms": 31416,
+    "pruned_terms": 28150
+  }
+}

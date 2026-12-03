@@ -1,0 +1,20 @@
+Exact rational certificates passed.
+spatial side=3, temporal blocks=3, max factor degree=50
+spatial side=3, temporal blocks=4, max factor degree=50
+spatial side=3, temporal blocks=5, max factor degree=50
+spatial side=4, temporal blocks=3, max factor degree=50
+spatial side=4, temporal blocks=4, max factor degree=50
+spatial side=4, temporal blocks=5, max factor degree=50
+spatial side=5, temporal blocks=3, max factor degree=50
+spatial side=5, temporal blocks=4, max factor degree=50
+spatial side=5, temporal blocks=5, max factor degree=50
+period=3: orders 0..2 cancel exactly; first allowed coefficient 0.0015
+period=4: orders 0..3 cancel exactly; first allowed coefficient 0.0003
+period=5: orders 0..4 cancel exactly; first allowed coefficient 7.5e-05
+period=6: orders 0..5 cancel exactly; first allowed coefficient 2.25e-05
+period=7: orders 0..6 cancel exactly; first allowed coefficient 7.875e-06
+period=8: orders 0..7 cancel exactly; first allowed coefficient 3.15e-06
+period=9: orders 0..8 cancel exactly; first allowed coefficient 1.4175e-06
+T=4096, L=79, m=51, s_new=7.7259691e-07, improvement=3.336e+07, pressure bound=1.9098e-07
+T=8192, L=85, m=96, s_new=7.1806066e-07, improvement=2.6555e+08, pressure bound=8.2325e-26
+T=16384, L=90, m=182, s_new=6.781684e-07, improvement=2.1387e+09, pressure bound=5.5859e-62

@@ -1,0 +1,31 @@
+# Benchmark 001 — bounded-drift optical phase recalibration
+
+## Scope
+Synthetic weighted path benchmark, not an imec hardware simulation or reproduction of its calibration algorithm. The motivation is Prost et al., *Optical phased array with on-chip phase calibration*, Optics Letters 47 (2022), 6081–6084, https://doi.org/10.1364/OL.467779. The phase-interrogator signal has a cosine dependence, but the actual device uses voltage sweeps and model fitting. We assume residual phases after an earlier calibration have known adjacent hard bound a with (n-1)a < pi/2. Additional signed differences can be measured between specified pairs, with at most one arbitrary erroneous signed reading. Base unsigned readings, if available, can be exact but are not required for the decoder. The model assumes real small-angle lifts, independently accessible signed measurements, and equal angular error budgets unless stated. These assumptions are not measured hardware facts.
+
+Math-dot reference: https://github.com/etocore/math-dot/blob/5a552a44974c841b64a64242b2b1e22f781db940/research/2026-11-25-phase-diameter-shortcuts.md and corresponding phase-silent-errors.md.
+
+## Run
+Python 3 with numpy and numba (no proprietary software). From this directory:
+
+```
+python -m pip install numpy numba
+python benchmark.py
+python decoder.py
+```
+
+`results.csv`: exact graph ambiguity in units of a, for all 15 two-label deletions of a six-link design (one arbitrary silent fault), plus zero/one known erasure. A chord with tolerance eps contributes weight eps; base edge has weight a. All calculations are exact in quarter-a integer units. The independent Floyd–Warshall cross-check covers 240 random small graphs. Random seed 20261125. Greedy and swap search are generic custom implementations, not published implementations. All 32-channel designs have six distinct signed links, degree <=3, total span <=76 pitches, maximum span <=23 pitches. Actual spans differ. Random generation is sequential constrained sampling, not uniform sampling of feasible designs. Three-start swap search uses greedy, robust greedy and best sampled design; at most five rounds of one-edge swaps per restart. Noise-sensitivity runs use layouts designed for zero noise, not re-optimized at each noise value. The slope stress (0.25a per pitch) is hypothetical, not an empirical optical-loss model. Scale tests at n=128,512,1024 compare only fixed K4/local designs; a normalized guarantee is not constant absolute accuracy at fixed a.
+
+`decoder_results.csv`: 10,000 reproducible synthetic bounded random walks, with one randomly chosen signed reading independently altered per method. Reports are otherwise exact. Error is half the oscillation of reconstruction minus true phase, i.e. max error after an optimal common shift. CPU timings are single vectorized batch measurements, not hardware timing or fair algorithmic optimization benchmarks. K4 mean and p95 errors are worse than the 25-local-link baseline; the proven worst-case errors tie. The decoder does not use unsigned measurements. Both routes use the same prior bound. No claim of practical accuracy, optical throughput, manufacturing cost, novelty or superiority to published photonic calibration follows.
+
+## Exact guarantee
+At n=32 use anchors 4,12,19,27 and measure all six edges of K4. For each of the other three anchors, there are three edge-disjoint paths from anchor 4 (direct and two 2-edge paths). At most one path is corrupted, so with exact honest signed readings the median recovers its true offset. For each vertex v, intersect intervals [theta_i-a*|i-v|, theta_i+a*|i-v|] over anchors i. Their midpoint has absolute error <= a times distance to nearest anchor, <=4a. Thus max error modulo a global rotation <=4a. For a sharp lower bound, f(v)=dist_Q(0,v) where Q contracts all anchors and base edges have length a. The two worlds f and -f have identical exact unsigned readings and zero signed readings, and their pair distance is 8a. Their indistinguishability forces error >=4a for at least one world. This is a minimax result for the specified design, not global optimality over all nonlocal designs. The decoder tests this sharp witness for every corrupt link position.
+
+For k>=2 distinct exact signed local links on the path, deleting two leaves a contracted path of length (31-k+2)a. By the reflected distance-potential construction, two indistinguishable worlds (each with at most one bad signed report; even with exact unsigned observations) can differ by (33-k)a modulo rotation. Thus the minimax error is at least (33-k)a/2. To attain it, clip the signed reports to [-a,a], fill unmeasured increments with zero, and cumulatively sum. The total absolute increment error is at most (31-k)a+2a, giving half that as gauge-aligned max error. To achieve error <=4a requires k>=25. The 25 local links have total span 25 pitches; K4 has span 76. So 76% fewer signed reads, but 3.04x span. Under this simple span/read cost model (c_read per signed reading; c_span per pitch), K4 wins against this local comparator only if 19*c_read > 51*c_span. This omits real waveguide routing, insertion loss, phase sweeps, detector and splitter costs, scheduling, and calibration time. The nonlocal multi-start search also finds 8a ambiguity with span 75, so the K4 placement does not beat the strongest tested layout in this metric.
+
+## Sources and next tests
+- Prost et al. above: real physical motivation; no matched reproduction yet.
+- Lerman and Shi, *Robust Group Synchronization via Cycle-Edge Message Passing* (2022), https://doi.org/10.1007/s10208-021-09532-w; https://github.com/yunpeng-shi/CEMP. Signed synchronization, not identical hybrid measurement model. Not run here.
+- Adriaens and Gionis, *Diameter Minimization by Shortcutting with Degree Constraints* (2022), https://arxiv.org/abs/2209.00370. Related established graph optimization; the fault-aware weighted objective here differs. No implementation from the paper run.
+
+Next: benchmark against full local signed recalibration including measured acquisition overhead, evaluate worst and typical error under realistic residual phase and detector noise, and search the measurement-count/span/accuracy Pareto frontier with 4–8 nonlocal links. Do not present this as an industrial breakthrough without matched validation.

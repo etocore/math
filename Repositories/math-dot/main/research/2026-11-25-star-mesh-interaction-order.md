@@ -1,0 +1,23 @@
+# One hidden center can force full-order boundary interactions
+
+November 25, 2026. This continues the degree-three star–triangle tests. A star with n≥4 boundary ports and one hidden center has costs F_i(x_i−z), F_i∈C³(R), F_i''>0 and F_i'(0)=0. Additive constants are immaterial. The exact reduced boundary energy E(x)=min_z Σ_i F_i(x_i−z) is a pairwise difference sum iff every F_i is quadratic. Evenness is not required. Further, one hidden center can produce a true interaction among all n ports for every n≥4: there need not be any representation even by arbitrary functions on proper subsets of the ports.
+
+## Rigidity proof
+
+Write s_i=F_i'(x_i−z), with Σ s_i=0. Every zero-sum tuple from the open current intervals (−m_i,p_i) is realized by taking x_i=(F_i')^(−1)(s_i) and z=0. Denote H_i(s_i)=F_i''((F_i')^(−1)(s_i)) and T=Σ H_i. By implicit differentiation, E_ij=−H_iH_j/T for i≠j. Pairwise costs force E_ij to depend only on x_i−x_j, by a mixed finite difference argument even if those costs are not smooth.
+
+Choose four distinct indices i,j,k,l. Keep s_i,s_j fixed and vary s_k,s_l by opposite amounts. The numerator and voltage difference stay fixed; hence H_k'(s_k)=H_l'(s_l). This works for any pair k,l at every admissible tuple. Each H_k' is locally constant throughout its reachable current interval: hold one other current fixed and compensate locally at a third, then use that equality. The interval is connected, and all slopes equal at the origin. Thus H_i(s)=a_i+b s on all reachable intervals for a common b. Their sum T is constant. Now vary the two physical voltage drops at i,j equally and let a third current balance; their voltage difference stays fixed. The derivative of log(H_iH_j/T) is 2b, so b=0.
+
+There are no unseen nonquadratic tails. The reachable interval for i is (−min(m_i,Σ_{j≠i}p_j),min(p_i,Σ_{j≠i}m_j)). If p_i is finite, one needs p_i>Σ_{j≠i}m_j, since otherwise U_i'=1/H_i is constant all the way to the finite endpoint, contradicting U_i→∞. Likewise any finite m_i must exceed Σ_{j≠i}p_j. One finite positive capacity therefore makes all other negative capacities finite, and two of those force all positive capacities finite; then all negative capacities too. Summing the two strict inequalities gives Σp>(n−1)Σm and Σm>(n−1)Σp, impossible. The same argument begins with any finite negative capacity. Thus the constants H_i hold on the full real current axes. Quadratic costs reduce by the usual positive complete-graph weights a_i a_j/T.
+
+## A finite quantitative witness, and arbitrary interaction order
+
+For n=4 take F(v)=v²/2+v⁴/4. On x_1,x_2∈{−1,1}, x_3=t, x_4=−t, t∈{0,1}, compare the mixed rectangle difference at the two t's. Every pairwise sum gives identical differences. For E each difference is −2D_t, where D_t is the energy decrease from moving the center at the aligned corner (1,1,t,−t); the opposite corner has center zero. At t=0 the aligned center is 1/2 and D_0=15/16. At t=1 the center decrease is max_z [4z−7z²−z²(z−1)²]≤4/7. Hence the two rectangle differences differ by at least 41/56. The maximum error of any pairwise model on these eight measurements is at least 41/448, with no regularity or convexity restriction on that model.
+
+More generally pick even degree d≥4, λ>0 and F(v)=v²/2+λv^d/d. Near the origin z=bar(x)+O(||x||^(d−1)). Since the quadratic energy changes only at order 2d−2 when z moves from bar(x), the first nonlinear homogeneous term is (λ/d)Σ_i(x_i−bar(x))^d. For an exponent tuple γ with total d, its derivative at zero is λ(d−1)! times
+```
+n^(−d) Σ_i (n−1)^(γ_i) (−1)^(d−γ_i).
+```
+If n is even, take d=n and all γ_i=1; the sum is −n(n−1). If n is odd, take d=n+3 and γ=(4,1,…,1); the sum is (n−1)^4−(n−1)^2. Either is nonzero although every coordinate is differentiated. Iterated finite differences in every coordinate vanish identically on any sum of functions of proper subsets, regardless of summand regularity. This proves full interaction arity for these examples. As a control with d=4 the four-distinct mixed derivative is −18λ/n³, checked exactly for n=4,…,1000.
+
+**Overlap and scope.** [Van der Schaft–Besselink–Huijzer, nonlinear Kron reduction, Thms. 1–2 and Eq. 24](https://arxiv.org/abs/2403.00400) derive general Schur-complement reductions and require integrability to retain independent nonlinear edges. This note solves that question for one star and exhibits exact certificates for the loss of separability. Statistical-mechanical elimination inducing many-body interactions is not a new concept. This is not a classification of networks with several hidden centers; separate components can have cancellations. Next test a two-center tree and track which higher-order certificate survives composition.

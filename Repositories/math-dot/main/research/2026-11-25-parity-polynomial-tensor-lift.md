@@ -1,0 +1,17 @@
+# Black-box lift of a binary tensor identity: exact, but loses the motif's energy guarantee
+
+## Result and scope
+
+Suppose a zero-one tensor T, such as the fixed six-party equality tensor in the [November 24 proof](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex), is a sum of l local-map images of supply wire tensors over F2. For any fixed P≥1 there is an explicit exact expansion over Z/2^P on the same supply graph. No base coefficient solve or nonsingular Jacobian is needed. The price of this black-box lift is a factor P on the energy norm, i.e. P² on the per-term quadratic energy bound. This does not preserve the published strict width savings once P≥2 as a consequence of that bound alone. It is not a lift of arbitrary F_(2^d)-valued base maps.
+
+## Proof
+
+Lift every binary map entry to 0 or 1 in the integers and evaluate the same contraction and sum formally, giving an integer tensor S with S≡T mod 2. For x an integer let f(x) be its parity bit. Define (x)_j=x(x−1)...(x−j+1), v_j=v_2(j!), and m_j=j!/2^v_j. The polynomial g_P=sum_(j=1)^P c_j (x)_j, with
+c_j=(-1)^(j−1) 2^(j−1−v_j) m_j^(-1) mod 2^P,
+has ordinary integer coefficient representatives because v_j≤j−1 and the m_j are odd. For every nonnegative x, the binomial theorem gives f(x)=sum_(j≥1)(−2)^(j−1) binom(x,j), with higher j>x terms zero. The j≤P terms agree with c_j (x)_j modulo 2^P; terms j>P vanish. Both functions are periodic modulo 2^P, which extends the identity to all integers. Its degree P is optimal among all scalar polynomial parity correctors working on arbitrary integers: the Pth forward difference at 0 is (−2)^(P−1), nonzero modulo 2^P, whereas every degree <P polynomial has zero Pth difference.
+
+Apply g_P entrywise to S. Each monomial S^j means an entrywise (Hadamard) product of j copies. A product of any j original summands is itself a local-map image of supply wires: concatenate their bit strings edge by edge, and multiply their local-map entries for the same output label. Put each scalar polynomial or multinomial coefficient into one party's map. Collecting equal multisets of original summands gives at most binom(l+P,P) terms. If each original width vector has norm ≤B, triangle inequality bounds every new vector by PB. In particular a bound H'E+O(1) on squared norm becomes P² H'E+O(P²). This upper bound does not exclude a cheaper lift for specific maps or an improved construction exploiting their structure. Digit-wise algorithms or field extensions require separate analysis.
+
+## Precedent, check and next test
+
+The scalar ingredient is known digit retention, not a novelty claim. [Kang's thesis](https://jiayikang2.github.io/files/phd_thesis_nopreface.pdf), Ch. 4 §4.1, attributes degree (p−1)(e−1)+1 to Chen–Han, specializing to degree P here. The application is to lift exact wire-contraction identities while recording term count and the norm penalty. Exact replay checked all 16,382 canonical residues for P=1,...,13, plus 1,024 two-term product samples mod 4. For P=2 one may use 2x−x²; the mixed term introduces the same doubled-width bottleneck. Next discriminating question: can correlated copies share enough internal wires to pay substantially less than twice the width, without changing the entrywise product? Treat the generic bound as a baseline, not a speedup.

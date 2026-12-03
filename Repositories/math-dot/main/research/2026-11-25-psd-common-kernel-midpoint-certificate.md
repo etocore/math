@@ -1,0 +1,13 @@
+# Spectral transfer of the midpoint test: exact distance to a common PSD kernel
+
+From the [polytope midpoint certificate](./2026-11-25-proofatlas-two-chord-precision.md), transfer the nonnegative slack idea to PSD Rayleigh quotients. This is a certificate for an unrestricted PSD cone; extra trace, partial-transpose, beam, moment or physical parameter constraints can obstruct the repair.
+
+Let P be the orthogonal projector onto a fixed subspace. For Hermitian A≥0, the operator-norm distance to the PSD face {B≥0: BP=0} is exactly ||AP||. Lower bound: (A−B)P=AP. For the reverse, in P⊕P-perp write A=[[E,F*],[F,G]] and take d>||AP||. Let S=dI−F(dI+E)^(-1)F*. It is PSD since E≥0 and ||F||≤d. The candidate B=diag(0,G+S) is PSD and kills P. To prove ||A−B||≤d, apply the Schur complement to dI±(A−B). The plus sign is tight by construction. The minus sign reduces to
+F[(dI−E)^(-1)+(dI+E)^(-1)]F* ≤ 2dI,
+equivalent to F(d²I−E²)^(-1)F*≤I. This holds because E²+F*F≤d²I. Send d down to ||AP||; the bounded S admit a convergent subsequence, proving attainability. This Schur completion is closely related to classical [Davis–Kahan–Weinberger norm-preserving dilation](https://doi.org/10.1137/0719029), not a novelty claim about operator extension.
+
+For an affine PSD segment A(t), exact uniform distance to an affine PSD segment with this fixed common kernel is max(||A(0)P||,||A(1)P||), by separately repairing the endpoints and interpolating. If the midpoint compression satisfies P A(1/2) P≤e P and endpoint norms are ≤M, the same P has Rayleigh energy ≤2e along the segment (each point is ≤2A(1/2) in Loewner order). Consequently ||A(t)P||≤sqrt(2Me), by A(t)^2≤M A(t). This gives an exact feasible common-nullspace repair at square-root accuracy, not just a small-eigenvalue claim at each point.
+
+The square root is unavoidable even if one may choose any common line. Take A_±=[[e,±sqrt(e)],[±sqrt(e),1]]. Each is PSD rank one and the midpoint is diag(e,1). For any unit u, the mean squared residual across endpoints is (1+e)(e|u_1|²+|u_2|²), at least e(1+e) for e≤1. e_1 attains this bound at both endpoints. Hence the optimum uniform distance to a common-kernel PSD pair is exactly sqrt(e(1+e)), although the midpoint's small Rayleigh value is e. Independent endpoint nullspaces exist and do not provide a common exact witness.
+
+Exact rational checks verified the completion inequalities on 256 PSD 4-by-4 Gram constructions (ranks of P one and two) and 127 rational members of the sharp 2-by-2 family. No spectral package or physical-feasibility claim. Next: impose a real normalization or moment constraint from the user's spectral/inverse project and test whether the same certificate is achievable or needs another conditioning parameter.

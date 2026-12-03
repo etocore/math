@@ -1,0 +1,65 @@
+name: Native certificate checker
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    name: native-${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [runtime, replay]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          build-args: '--wfail'
+      - name: Audit native typed and parsed-input soundness
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean NativeAudit.lean | tee native-core-axioms.txt
+          python3 -S scripts/audit_native_replay.py native-core-axioms.txt --core
+      - name: Direct native acceptance and adversarial input tests
+        if: matrix.check == 'runtime'
+        timeout-minutes: 12
+        run: python3 -S scripts/test_native_checker.py
+      - name: Kernel-check original fixture character encodings
+        if: matrix.check == 'replay'
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          rm -f .lake/build/lib/lean/NativeReplayChars.olean .lake/build/lib/lean/NativeReplayParse.olean
+          lake env lean -DmaxErrors=1 -o .lake/build/lib/lean/NativeReplayChars.olean "$PWD/NativeReplayChars.lean" | tee native-replay-chars-axioms.txt
+      - name: Kernel-check original fixture parsing
+        if: matrix.check == 'replay'
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DmaxErrors=1 -o .lake/build/lib/lean/NativeReplayParse.olean "$PWD/NativeReplayParse.lean" | tee native-replay-parse-axioms.txt
+      - name: Compose fixture acceptance and audit all replay stages
+        if: matrix.check == 'replay'
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DmaxErrors=1 "$PWD/NativeReplay.lean" | tee native-replay-final-axioms.txt
+          cat native-replay-chars-axioms.txt native-replay-parse-axioms.txt native-replay-final-axioms.txt > native-replay-axioms.txt
+          python3 -S scripts/audit_native_replay.py native-replay-axioms.txt

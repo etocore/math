@@ -1,0 +1,32 @@
+name: EFT crossing research
+
+on:
+  pull_request:
+    paths:
+      - 'research/eft_crossing/**'
+      - '.github/workflows/eft-crossing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact scalar matching and global witness tests
+        run: python3 -S -m unittest discover -s research/eft_crossing -v
+      - name: Replay noisy forward-versus-angular benchmark
+        run: python3 -S research/eft_crossing/run_benchmark.py
+      - name: Replay multi-state band bounds and missing-coefficient counterexample
+        run: python3 -S research/eft_crossing/run_multistate.py --out /tmp/multistate_results.json
+      - name: Replay spectral-cut subtraction with explicit error budgets
+        run: python3 -S research/eft_crossing/run_dispersion.py --out /tmp/dispersion_results.json
+      - name: Calculate leading light cut and audit tree-reference margins
+        run: python3 -S research/eft_crossing/run_light_cut.py --out /tmp/light_cut_results.json
+      - name: Audit unavoidable amplitude correction and phase-aware subtraction
+        run: python3 -S research/eft_crossing/run_amplitude_unitarity.py --out /tmp/amplitude_unitarity_results.json

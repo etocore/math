@@ -1,0 +1,16 @@
+{
+  "schema": "spectral-witness/two-state@1",
+  "assumed_state_count": 2,
+  "xmax": "1",
+  "observed_coefficients": [
+    [["1", "0"], ["0", "1"]],
+    [["1/4", "0"], ["0", "3/4"]],
+    [["1/16", "0"], ["0", "9/16"]],
+    [["1/64", "0"], ["0", "27/64"]]
+  ],
+  "coefficient_error_budgets": ["1/10000", "1/10000", "1/10000", "1/10000"],
+  "compression_basis": [["1", "0"], ["0", "1"], ["0", "0"], ["0", "0"]],
+  "metric_lower_bound": "1/2",
+  "discriminant_sqrt_interval": ["1/2", "1/2"],
+  "spectrum_intervals": [["623/2500", "627/2500"], ["1873/2500", "1877/2500"]]
+}

@@ -1,0 +1,942 @@
+diff --git a/research/seesaw_inverse/paired_support.py b/research/seesaw_inverse/paired_support.py
+new file mode 100644
+index 0000000..ab25ac1
+--- /dev/null
++++ b/research/seesaw_inverse/paired_support.py
+@@ -0,0 +1,237 @@
++"""Exact paired-tower support bounds and explicit A0 escape countermodels.
++
++Research calculation, not a Lean-verified checker or experimental analysis.
++Theory uses arbitrary phases and finite positive measures on (0,1] x the unit
++circle. Example generators use rational square roots; the theorem does not.
++"""
++from __future__ import annotations
++from dataclasses import dataclass
++from fractions import Fraction as F
++from math import isqrt, prod
++from typing import Mapping, Sequence
++
++Z = tuple[F, F]
++
++def rat(value) -> F:
++    if type(value) is int or isinstance(value, F):
++        return F(value)
++    raise ValueError("exact int/Fraction required; float/bool are not allowed")
++
++def zcheck(value) -> Z:
++    if not isinstance(value, (tuple, list)) or len(value) != 2:
++        raise ValueError("complex number must have two rational components")
++    return rat(value[0]), rat(value[1])
++
++def za(z: Z, w: Z) -> Z: return z[0]+w[0], z[1]+w[1]
++def zs(z: Z, w: Z) -> Z: return z[0]-w[0], z[1]-w[1]
++def zm(z: Z, w: Z) -> Z: return z[0]*w[0]-z[1]*w[1], z[0]*w[1]+z[1]*w[0]
++def zc(z: Z) -> Z: return z[0], -z[1]
++def scale(t: F, z: Z) -> Z: return t*z[0], t*z[1]
++def abs2(z: Z) -> F: return z[0]*z[0]+z[1]*z[1]
++def div(z: Z, w: Z) -> Z:
++    if abs2(w) == 0: raise ValueError("division by zero")
++    return scale(1/abs2(w), zm(z, zc(w)))
++
++def sqrt_upper(x: F, bits: int = 100) -> F:
++    x = rat(x)
++    if x < 0 or type(bits) is not int or bits < 1:
++        raise ValueError("nonnegative radicand and positive integer precision required")
++    n, d = isqrt(x.numerator), isqrt(x.denominator)
++    if n*n == x.numerator and d*d == x.denominator:
++        return F(n, d)
++    den = 1 << bits
++    k = isqrt((x.numerator*den*den)//x.denominator)
++    return F(k+1, den)
++
++def phase(t: F) -> Z:
++    t = rat(t)
++    return (1-t*t)/(1+t*t), 2*t/(1+t*t)
++
++@dataclass(frozen=True)
++class Atom:
++    x: F
++    sx: F
++    r: F
++    p: Z
++
++def validate_atoms(atoms: Sequence[Atom]) -> None:
++    if not atoms: raise ValueError("a nonempty example spectrum is required")
++    for a in atoms:
++        x, sx, r = rat(a.x), rat(a.sx), rat(a.r)
++        p = zcheck(a.p)
++        if not 0 < x <= 1 or sx <= 0 or sx*sx != x or r < 0 or abs2(p) != 1:
++            raise ValueError("invalid support, square root, residue, or unit phase")
++
++def moments(atoms: Sequence[Atom], order: int = 3) -> tuple[dict[int,F], dict[int,Z]]:
++    validate_atoms(atoms)
++    if type(order) is not int or order < 0: raise ValueError("invalid moment order")
++    B, A = {}, {}
++    for n in range(order+1):
++        B[n] = sum((s.r*s.x**n for s in atoms), F(0))
++        a = (F(0),F(0))
++        for s in atoms: a = za(a,scale(s.r*s.x**n/s.sx,s.p))
++        A[n] = a
++    return B, A
++
++@dataclass(frozen=True)
++class Data:
++    B: Mapping[int,F]
++    A: Mapping[int,Z]
++    eB: Mapping[int,F]
++    eA: Mapping[int,F]
++
++@dataclass(frozen=True)
++class Proposal:
++    a: F
++    b: F
++    sigma: Z
++    tau: Z
++    sigma_cap: F
++    tau_cap: F
++
++@dataclass(frozen=True)
++class Result:
++    residual_score: F
++    residual_penalty: F
++    residual_upper: F
++    quartic_upper: F
++    left_lower: F
++    right_lower: F
++
++def validate_proposal(p: Proposal) -> None:
++    a,b = rat(p.a),rat(p.b)
++    sigma,tau = zcheck(p.sigma),zcheck(p.tau)
++    sc,tc = rat(p.sigma_cap),rat(p.tau_cap)
++    if not 0<a<b<=1 or sc<0 or tc<0:
++        raise ValueError("proposal domain violation")
++    if abs2(tau)!=a*b or 2*tau[0]-abs2(sigma)!=-(a+b):
++        raise ValueError("the global quadratic identity is false")
++    if sc*sc<abs2(sigma) or tc*tc<abs2(tau):
++        raise ValueError("understated modulus upper bound")
++
++def residual_coefficients(p: Proposal):
++    validate_proposal(p)
++    # E = sum q_n B_n + Re(sum t_n A_n).
++    q = {0:abs2(p.tau),1:2*p.tau[0]+abs2(p.sigma),2:F(1)}
++    t = {1:scale(F(-2),zm(p.sigma,zc(p.tau))),2:scale(F(-2),p.sigma)}
++    return q,t
++
++def residual_value(B: Mapping[int,F], A: Mapping[int,Z], p: Proposal) -> F:
++    q,t = residual_coefficients(p)
++    return sum(q[n]*B[n] for n in q)+sum(zm(t[n],A[n])[0] for n in t)
++
++def certify(data: Data, p: Proposal) -> Result:
++    """Universal conditional absolute mu-weight bounds for two closed bands.
++
++    Receives measured moments/error bounds and a proposal, NOT hidden atoms,
++    assumed phases, a state count, or an inferred unmeasured coefficient.
++    B errors are absolute; A errors are complex moduli, all in fixed units.
++    """
++    validate_proposal(p)
++    if any(n not in data.B or n not in data.eB for n in (0,1,2)):
++        raise ValueError("B0,B1,B2 and their errors must be independently supplied")
++    if any(n not in data.A or n not in data.eA for n in (1,2)):
++        raise ValueError("A1,A2 and their errors must be independently supplied")
++    B={n:rat(data.B[n]) for n in (0,1,2)}
++    A={n:zcheck(data.A[n]) for n in (1,2)}
++    eb={n:rat(data.eB[n]) for n in (0,1,2)}
++    ea={n:rat(data.eA[n]) for n in (1,2)}
++    if any(v<0 for v in list(eb.values())+list(ea.values())):
++        raise ValueError("negative error budget")
++    q,t = residual_coefficients(p)
++    score = residual_value(B,A,p)
++    penalty = sum(abs(q[n])*eb[n] for n in q)
++    penalty += 2*p.sigma_cap*(p.tau_cap*ea[1]+ea[2])
++    upper = score+penalty
++    if upper<0:
++        raise ValueError("declared data inconsistent with this nonnegative residual")
++    K=(1+p.tau_cap+p.sigma_cap)**2
++    quartic_upper=K*upper
++    gap=p.b-p.a
++    width=gap/4
++    cap=F(25,16)
++    lows=[]
++    for other in (p.b,p.a):
++        gc={0:other*other/gap**2,1:-2*other/gap**2,2:1/gap**2}
++        gs=sum(gc[n]*B[n] for n in gc)
++        gp=sum(abs(gc[n])*eb[n] for n in gc)
++        lows.append((gs-gp-quartic_upper/(width**2*gap**2))/cap)
++    return Result(score,penalty,upper,quartic_upper,*lows)
++
++def accepts(data: Data,p:Proposal,left:F,right:F) -> bool:
++    r=certify(data,p)
++    return rat(left)<=r.left_lower and rat(right)<=r.right_lower
++
++def proposal_from_two(first: Atom, second: Atom) -> Proposal:
++    """Untrusted proposal generator, deliberately separate from certify."""
++    validate_atoms([first,second])
++    if first.x>=second.x: raise ValueError("two distinct ordered supports required")
++    w1,w2=scale(first.sx,first.p),scale(second.sx,second.p)
++    sigma=div((second.x-first.x,F(0)),zs(w2,w1))
++    tau=zs(zm(sigma,w1),(first.x,F(0)))
++    p=Proposal(first.x,second.x,sigma,tau,sqrt_upper(abs2(sigma)),sqrt_upper(abs2(tau)))
++    validate_proposal(p)
++    return p
++
++def band_weight(atoms:Sequence[Atom],center:F,width:F) -> F:
++    validate_atoms(atoms)
++    return sum((s.r for s in atoms if abs(s.x-center)<=width),F(0))
++
++def phase_mixture(z: Z) -> list[tuple[F,Z]]:
++    """Exactly realize any rational point of the unit disk by <=2 unit phases."""
++    z=zcheck(z)
++    if abs2(z)>1: raise ValueError("outside the unit disk")
++    if z==(1,0): return [(F(1),(F(1),F(0)))]
++    dx,dy=z[0]-1,z[1]
++    t=-2*dx/(dx*dx+dy*dy)
++    w=1/t
++    p=(1+t*dx,t*dy)
++    assert 0<w<=1 and abs2(p)==1
++    return [(r,p0) for r,p0 in ((1-w,(F(1),F(0))),(w,p)) if r>0]
++
++def rational_ambiguity():
++    """Two dephased vs six-state spectra, EXACT B0..B3,A1 agreement.
++
++    Generalized (nonuniform) divided-difference weights give rational square
++    support, avoiding claims that five equally spaced rational squares exist.
++    """
++    roots=[F(7,10)+(i-2)*F(1,100) for i in range(5)]
++    xs=[s*s for s in roots]
++    signed=[1/prod(xs[i]-xs[j] for j in range(5) if j!=i) for i in range(5)]
++    norm=sum(signed[::2])
++    weights=[abs(v)/norm for v in signed]
++    baseline=[Atom(xs[1],roots[1],weights[1],phase(F(-1,2500))),
++              Atom(xs[3],roots[3],weights[3],phase(F(1,2500)))]
++    B,A=moments(baseline)
++    S=sum(weights[i]*roots[i] for i in (0,2,4))
++    z=scale(1/S,A[1])
++    alternative=[Atom(xs[i],roots[i],weights[i]*r,p)
++                 for i in (0,2,4) for r,p in phase_mixture(z)]
++    B1,A1=moments(alternative)
++    assert B==B1 and A[1]==A1[1]
++    return baseline,alternative
++
++def repair_A0(atoms:Sequence[Atom],target:Z,eps:F,root_cap:F=F(1,100)):
++    """Correct A0 exactly by <=2 extremely heavy states.
++
++    Other finite nonnegative B moments change by <=eps/2; A_n for n>=1
++    changes by <=eps/2. No aggregate Yukawa-norm bound is imposed here.
++    """
++    validate_atoms(atoms)
++    eps,root_cap=rat(eps),rat(root_cap)
++    if eps<=0 or not 0<root_cap<=1: raise ValueError("invalid tail budget")
++    _,A=moments(atoms,0)
++    diff=zs(zcheck(target),A[0])
++    cost=abs(diff[0])+abs(diff[1])
++    if cost==0: return list(atoms),root_cap
++    delta=min(root_cap,eps/(2*cost))
++    tail=[]
++    for component,val in enumerate(diff):
++        if val==0: continue
++        sign=F(1 if val>0 else -1)
++        p=(sign,F(0)) if component==0 else (F(0),sign)
++        tail.append(Atom(delta**2,delta,abs(val)*delta,p))
++    out=list(atoms)+tail
++    validate_atoms(out)
++    assert moments(out,0)[1][0]==target
++    return out,delta
+diff --git a/research/seesaw_inverse/test_paired_support.py b/research/seesaw_inverse/test_paired_support.py
+new file mode 100644
+index 0000000..c487798
+--- /dev/null
++++ b/research/seesaw_inverse/test_paired_support.py
+@@ -0,0 +1,205 @@
++import random
++import unittest
++from dataclasses import replace
++from fractions import Fraction as F
++
++from paired_support import (
++    Atom, Data, Proposal, abs2, accepts, band_weight, certify, div, moments,
++    phase, phase_mixture, proposal_from_two, rational_ambiguity, rat, repair_A0,
++    residual_value, scale, sqrt_upper, validate_atoms, validate_proposal, za, zc, zm, zs
++)
++
++class PairedSupportTests(unittest.TestCase):
++    def setUp(self):
++        self.base,self.alt=rational_ambiguity()
++        self.proposal=proposal_from_two(*self.base)
++        self.B,self.A=moments(self.base)
++    def data(self,eps=F(0),B=None,A=None):
++        return Data(self.B if B is None else B,self.A if A is None else A,
++                    {n:eps for n in range(3)},{1:eps,2:eps})
++
++    def test_quadratic_identity_for_arbitrary_rational_phases(self):
++        for t1 in (F(0),F(1,10000),F(-3,5),F(1),F(50)):
++            for t2 in (F(0),F(1,7),F(-1),F(2,3)):
++                a=Atom(F(9,25),F(3,5),F(1,2),phase(t1))
++                b=Atom(F(16,25),F(4,5),F(1,2),phase(t2))
++                p=proposal_from_two(a,b)
++                for x in (F(0),F(1,9),a.x,b.x,F(1)):
++                    lhs=abs2(za((x,F(0)),p.tau))-abs2(p.sigma)*x
++                    self.assertEqual(lhs,(x-a.x)*(x-b.x))
++
++    def test_mixed_residual_exactly_equals_sum_of_squares(self):
++        rng=random.Random(310)
++        for count in range(1,13):
++            st=[Atom((s:=F(rng.randint(1,30),31))**2,s,F(rng.randint(0,20),21),
++                     phase(F(rng.randint(-20,20),17))) for _ in range(count)]
++            B,A=moments(st,2)
++            direct=sum((s.r*abs2(zs(za((s.x,F(0)),self.proposal.tau),
++                                   zm(self.proposal.sigma,scale(s.sx,s.p)))) for s in st),F(0))
++            self.assertEqual(residual_value(B,A,self.proposal),direct)
++            self.assertGreaterEqual(direct,0)
++
++    def test_baseline_residual_is_exact_zero(self):
++        self.assertEqual(residual_value(self.B,self.A,self.proposal),0)
++
++    def test_zero_noise_band_bounds_all_relative_phases(self):
++        for p in ((F(-1),F(0)),(F(0),F(1)),phase(F(1,1000)),phase(F(5,3))):
++            st=[replace(self.base[0],p=(F(1),F(0))),replace(self.base[1],p=p)]
++            B,A=moments(st)
++            pr=proposal_from_two(*st)
++            rr=certify(self.data(B=B,A=A),pr)
++            self.assertEqual(rr.residual_upper,0)
++            self.assertEqual(rr.left_lower,F(16,25)*st[0].r)
++            self.assertEqual(rr.right_lower,F(16,25)*st[1].r)
++
++    def test_phase_cancellation_really_defeats_old_inputs(self):
++        B,A=moments(self.alt)
++        self.assertEqual(B,self.B)
++        self.assertEqual(A[1],self.A[1])
++        width=(self.proposal.b-self.proposal.a)/4
++        self.assertEqual(band_weight(self.alt,self.proposal.a,width),0)
++        self.assertEqual(band_weight(self.alt,self.proposal.b,width),0)
++
++    def test_added_A2_detects_the_same_alternative(self):
++        B,A=moments(self.alt)
++        self.assertNotEqual(A[2],self.A[2])
++        self.assertGreater(residual_value(B,A,self.proposal),0)
++        self.assertGreater(abs2(zs(A[2],self.A[2])),F(1,10**12)**2)
++
++    def test_noisy_data_bounds_remain_positive(self):
++        eps=F(1,10**12)
++        B={n:self.B[n]+(-1)**n*eps/2 for n in range(3)}
++        A={n:za(self.A[n],(eps/2,-eps/2)) for n in (1,2)}
++        r=certify(self.data(eps,B,A),self.proposal)
++        self.assertGreater(r.left_lower,F(3,10))
++        self.assertGreater(r.right_lower,F(3,10))
++
++    def test_240_unknown_order_noisy_controls(self):
++        rng=random.Random(10290)
++        for iteration in range(240):
++            st=[Atom((s:=F(rng.randint(1,90),100))**2,s,
++                     F(rng.randint(1,25),50),phase(F(rng.randint(-10,10),11)))
++                for _ in range(1+iteration%12)]
++            B,A=moments(st,2)
++            eps=F(1,10**7)
++            noisyB={n:B[n]+rng.choice((-1,1))*eps/2 for n in range(3)}
++            noisyA={n:za(A[n],(rng.choice((-1,1))*eps/2,
++                               rng.choice((-1,1))*eps/2)) for n in (1,2)}
++            rr=certify(self.data(eps,noisyB,noisyA),self.proposal)
++            width=(self.proposal.b-self.proposal.a)/4
++            self.assertLessEqual(rr.left_lower,band_weight(st,self.proposal.a,width))
++            self.assertLessEqual(rr.right_lower,band_weight(st,self.proposal.b,width))
++
++    def test_pointwise_quartic_domination_and_closed_band_sign(self):
++        p=self.proposal
++        K=(1+p.tau_cap+p.sigma_cap)**2
++        gap=p.b-p.a
++        d=gap/4
++        for i in range(101):
++            sx=F(i,100);x=sx*sx
++            for pp in ((F(1),F(0)),(F(-1),F(0)),phase(F(3,8))):
++                e=abs2(zs(za((x,F(0)),p.tau),zm(p.sigma,scale(sx,pp))))
++                self.assertLessEqual(((x-p.a)*(x-p.b))**2,K*e)
++            for target,other in ((p.a,p.b),(p.b,p.a)):
++                q=(1-(x-target)**2/d**2)*((x-other)/gap)**2
++                self.assertLessEqual(q,F(25,16) if abs(x-target)<=d else F(0))
++
++    def test_A0_can_be_repaired_at_arbitrary_positive_precision(self):
++        for eps in (F(1,10**6),F(1,10**12),F(1,10**30)):
++            repaired,root=repair_A0(self.alt,self.A[0],eps)
++            B,A=moments(repaired,6)
++            self.assertEqual(A[0],self.A[0])
++            for n in range(4):self.assertLessEqual(abs(B[n]-self.B[n]),eps/2)
++            self.assertLessEqual(abs2(zs(A[1],self.A[1])),eps**2/4)
++            width=(self.proposal.b-self.proposal.a)/4
++            for a in (self.proposal.a,self.proposal.b):
++                self.assertEqual(band_weight(repaired,a,width),0)
++            self.assertGreater(1/root,1)
++
++    def test_A0_escape_does_not_repair_A2(self):
++        repaired,_=repair_A0(self.alt,self.A[0],F(1,10**12))
++        _,A=moments(repaired)
++        self.assertGreater(abs2(zs(A[2],self.A[2])),F(1,10**12)**2)
++
++    def test_total_yukawa_cost_grows_in_remote_construction(self):
++        costs=[]
++        for eps in (F(1,10**8),F(1,10**12)):
++            repaired,_=repair_A0(self.alt,self.A[0],eps)
++            tail=repaired[len(self.alt):]
++            costs.append(sum(s.r/s.x for s in tail))
++            B,A=moments(tail,0)
++            self.assertLessEqual(abs2(A[0]),costs[-1]*B[0])
++        self.assertGreater(costs[1],costs[0])
++
++    def test_rational_disk_factorizations(self):
++        for z in ((F(0),F(0)),(F(1),F(0)),(F(-1),F(0)),(F(1,3),F(2,5)),phase(F(1,4))):
++            pieces=phase_mixture(z)
++            self.assertEqual(sum(r for r,p in pieces),1)
++            self.assertEqual(tuple(sum(r*p[k] for r,p in pieces) for k in range(2)),z)
++            self.assertTrue(all(r>=0 and abs2(p)==1 for r,p in pieces))
++        with self.assertRaises(ValueError):phase_mixture((F(1),F(1)))
++
++    def test_uniform_constant_arithmetic(self):
++        self.assertEqual(F(9)*F(35,4),F(315,4))
++        self.assertLess(F(315,4)+1,80)
++        self.assertEqual((F(1,2)-80*F(1,320))/F(25,16),F(4,25))
++
++    def test_center_half_uniform_bounds_with_noncoherent_phases(self):
++        # Rational square-root pairs on a^2+b^2=1 approach each other.
++        for q in (F(2,5),F(7,17),F(12,29)):
++            sa=(1-q*q)/(1+q*q);sb=2*q/(1+q*q)
++            sa,sb=sorted((sa,sb))
++            a,b=sa*sa,sb*sb
++            h=(b-a)/2
++            self.assertEqual((a+b)/2,F(1,2))
++            for p2 in ((F(1),F(0)),(F(-1),F(0)),phase(F(1,11))):
++                st=[Atom(a,sa,F(1,2),(F(1),F(0))),Atom(b,sb,F(1,2),p2)]
++                p=proposal_from_two(*st)
++                self.assertLessEqual(abs2(p.sigma),2)
++                self.assertLessEqual(abs2(p.tau),F(1,4))
++                B,A=moments(st)
++                eps=h**4/320
++                # Use the analytic rational uniform modulus caps.
++                p=replace(p,sigma_cap=F(3,2),tau_cap=F(1,2))
++                rr=certify(self.data(eps,B,A),p)
++                self.assertGreaterEqual(rr.left_lower,F(4,25))
++                self.assertGreaterEqual(rr.right_lower,F(4,25))
++
++    def test_missing_A2_is_not_inferred(self):
++        with self.assertRaises(ValueError):
++            certify(replace(self.data(),A={1:self.A[1]}),self.proposal)
++    def test_missing_normal_and_errors_rejected(self):
++        for bad in (replace(self.data(),B={0:F(1),1:F(1,2)}),
++                    replace(self.data(),eA={1:F(0)})):
++            with self.assertRaises(ValueError):certify(bad,self.proposal)
++    def test_forged_polynomial_identity_rejected(self):
++        with self.assertRaises(ValueError):
++            certify(self.data(),replace(self.proposal,tau=za(self.proposal.tau,(F(1,100),F(0)))))
++    def test_understated_modulus_cap_rejected(self):
++        with self.assertRaises(ValueError):
++            certify(self.data(),replace(self.proposal,sigma_cap=F(0)))
++    def test_negative_and_inexact_error_rejected(self):
++        for e in (F(-1),True,1e-8):
++            with self.assertRaises(ValueError):certify(replace(self.data(),eB={0:e,1:F(0),2:F(0)}),self.proposal)
++    def test_claim_cannot_exceed_computed_bound(self):
++        rr=certify(self.data(),self.proposal)
++        self.assertTrue(accepts(self.data(),self.proposal,rr.left_lower,rr.right_lower))
++        self.assertFalse(accepts(self.data(),self.proposal,rr.left_lower+1,rr.right_lower))
++    def test_nonnegative_residual_inconsistency_is_not_clipped(self):
++        A={**self.A,2:za(self.A[2],zc(self.proposal.sigma))}
++        with self.assertRaises(ValueError):certify(self.data(A=A),self.proposal)
++    def test_sqrt_enclosures_and_type_guards(self):
++        for f in (F(0),F(2),F(441,841),F(7,10000)):
++            self.assertGreaterEqual(sqrt_upper(f)**2,f)
++        self.assertEqual(sqrt_upper(F(441,841)),F(21,29))
++        for bad in (True,0.1,"1/2"):
++            with self.assertRaises(ValueError):rat(bad)
++    def test_invalid_spectrum_and_domain_rejected(self):
++        for bad in (replace(self.base[0],p=(F(1),F(1))),
++                    replace(self.base[0],r=F(-1)),
++                    replace(self.base[0],sx=F(0))):
++            with self.assertRaises(ValueError):validate_atoms([bad])
++        with self.assertRaises(ValueError):repair_A0(self.alt,self.A[0],F(0))
++
++if __name__=="__main__":
++    unittest.main()
+diff --git a/research/seesaw_inverse/run_paired_support.py b/research/seesaw_inverse/run_paired_support.py
+new file mode 100644
+index 0000000..df21d6f
+--- /dev/null
++++ b/research/seesaw_inverse/run_paired_support.py
+@@ -0,0 +1,72 @@
++"""Reproduce paired-moment information contrast. Synthetic tree-kernel data only."""
++from dataclasses import asdict
++from fractions import Fraction as F
++from pathlib import Path
++import argparse
++import json
++
++from paired_support import (Data, abs2, band_weight, certify, moments,
++                            proposal_from_two, rational_ambiguity, repair_A0, za, zs)
++
++def encode(o):
++    if isinstance(o,F): return str(o)
++    if isinstance(o,dict): return {str(k):encode(v) for k,v in o.items()}
++    if isinstance(o,(tuple,list)): return [encode(v) for v in o]
++    return o
++
++def run():
++    base,alt=rational_ambiguity()
++    B,A=moments(base)
++    altB,altA=moments(alt)
++    p=proposal_from_two(*base)
++    d=(p.b-p.a)/4
++    assert B==altB and A[1]==altA[1]
++    assert all(band_weight(alt,a,d)==0 for a in (p.a,p.b))
++    escapes=[]
++    for eps in (F(1,10**12),F(1,10**24)):
++        other,delta=repair_A0(alt,A[0],eps)
++        BB,AA=moments(other)
++        assert AA[0]==A[0]
++        assert max(abs(BB[n]-B[n])for n in range(4))<=eps
++        assert abs2(zs(AA[1],A[1]))<=eps*eps
++        assert all(band_weight(other,a,d)==0 for a in (p.a,p.b))
++        escapes.append({
++            "epsilon":eps,"A0_matched_exactly":True,
++            "max_B0_to_B3_error":max(abs(BB[n]-B[n])for n in range(4)),
++            "A1_error_squared":abs2(zs(AA[1],A[1])),
++            "tail_mass_over_reference":1/delta,
++            "total_yukawa_norm_squared":sum(s.r/s.x for s in other),
++            "atoms":[asdict(s)for s in other]})
++    eps=F(1,10**12)
++    noisyB={n:B[n]+(-1)**n*eps/2 for n in range(3)}
++    noisyA={n:za(A[n],(eps/2,-eps/2))for n in (1,2)}
++    data=Data(noisyB,noisyA,{n:eps for n in range(3)},{1:eps,2:eps})
++    result=certify(data,p)
++    assert result.left_lower>F(3,10) and result.right_lower>F(3,10)
++    return {
++        "status":"Written conditional theorem and exact rational computation",
++        "full_QFT_or_experimental_result":False,
++        "new_Lean_proof":False,
++        "baseline":[asdict(s)for s in base],
++        "old_exact_alternative":[asdict(s)for s in alt],
++        "bands":[[p.a-d,p.a+d],[p.b-d,p.b+d]],
++        "A0_escape_examples":escapes,
++        "new_observation_set":"B0,B1,B2,A1,A2 (A errors are complex moduli)",
++        "new_data":asdict(data),"proposal":asdict(p),"bounds":asdict(result),
++        "old_alternative_A2_error_squared":abs2(zs(altA[2],A[2])),
++        "interpretation":"Absolute normal weights, not fractions or confidence levels"}
++
++if __name__=="__main__":
++    ap=argparse.ArgumentParser()
++    ap.add_argument("--out",default="paired_support_results.json")
++    args=ap.parse_args()
++    report=run()
++    Path(args.out).write_text(json.dumps(encode(report),indent=2)+"\n")
++    print("Exact original ambiguity: B0..B3 and A1 match.")
++    for e in report["A0_escape_examples"]:
++        print("A0 repaired at epsilon",e["epsilon"],"; both bands remain empty.")
++    r=report["bounds"]
++    print("Noisy A2-enabled universal weight bounds:",
++          float(r["left_lower"]),float(r["right_lower"]))
++    print("Tree-kernel benchmark only; no full-QFT or experimental certificate.")
++    print("Wrote",args.out)
+diff --git a/research/seesaw_inverse/PAIRED_PHASE_COMPLETION.md b/research/seesaw_inverse/PAIRED_PHASE_COMPLETION.md
+new file mode 100644
+index 0000000..a080e1f
+--- /dev/null
++++ b/research/seesaw_inverse/PAIRED_PHASE_COMPLETION.md
+@@ -0,0 +1,391 @@
++# Which extra paired seesaw coefficient repairs phase cancellation?
++
++Research derivation for review, 9 September 2026.
++Parent: Spectral Witness PR #7, `7bb9f47a3c24b6563dcaa84194d347ccb24e58f9`.
++
++## Status
++
++This addition answers the specific next question in the cross-paper research
++memorandum. It does NOT complete the general inverse-EFT problem.
++
++1. Adding A0 does not necessarily restore positive-noise band identification when
++   arbitrarily large masses and aggregate Yukawa norms are allowed. A finite,
++   explicit high-mass construction proves this limitation.
++2. Adding the independent A2 instead supplies a positive mixed residual. For a
++   two-location, one-active-flavor baseline it yields a band guarantee uniform
++   over ALL baseline phases, not merely arbitrary competitor phases.
++3. The resulting phase-uniform WORST-CASE precision has h^4 scaling. We do not
++   prove matching upper constants or rates for every fixed phase configuration.
++
++These are written mathematical arguments in the stated tree-source moment class,
++with exact arithmetic tests. Not Lean-formalized, independently refereed, a
++worldwide novelty determination, a loop calculation, or an experimental result.
++Lu's paired moments, mixed Nambu positivity and exact finite-rank mechanisms are
++prior work. The exact zero-noise argument below is a specialization of those
++mechanisms, not a claim to have invented Gram-rank reconstruction.
++
++## 1. Fixed units, observation model and baseline boundary
++
++Choose a fixed reference mass Mref. Write dimensionless variables and coefficients
++
++    x_i=(Mref/M_i)^2 in (0,1], r_i=|y_i|^2 x_i, |p_i|=1,
++    B_n=Mref^(2n+2) B_n^physical = sum_i r_i x_i^n,
++    A_n=Mref^(2n+1) A_n^physical = sum_i r_i p_i x_i^(n-1/2).
++
++The phase p_i is the phase of y_i^2, not of y_i. B_n is real and nonnegative;
++A_n is complex. r_i denotes normal spectral weight, not probability.
++
++The admissible mathematical class includes every finite positive measure on
++(0,1] times the unit phase circle with the required finite integrals. This covers
++arbitrary finite numbers of sterile states, arbitrary phases and arbitrary
++degenerate multiplicities, plus measure limits. The finite constructions can be
++realized by choosing |y_i|^2=r_i/x_i and half the argument of p_i as a Yukawa phase.
++No all-loop or nonperturbative realization of arbitrary continuum limits follows.
++
++The new baseline consists of TWO nonzero phase-pure contributions at DISTINCT
++a,b. It may have ANY relative phase. It is not a theorem uniform over baselines
++with arbitrary internal phase cancellation at each mass. Competitors, however,
++are unrestricted in phase and multiplicity.
++
++Normal-coefficient errors are absolute values. Anomalous-coefficient errors are
++COMPLEX MODULI in the fixed units above. Deriving both from experimental data or
++loop-corrected EFT matching remains outside this calculation.
++
++## 2. Why A0 can fail to close the ambiguity
++
++Suppose a baseline and a band-avoiding finite alternative already agree on
++B0,...,BN and A1,...,AP. Let d be the difference between their finite A0 values.
++
++At a new location x=delta^2, a state of phase d/|d| and normal weight |d| delta
++has contributions
++
++    Delta A0=d,
++    Delta B_n=|d| delta^(2n+1),
++    Delta A_n=d delta^(2n), n>=1.                            (1)
++
++Hence it corrects A0 EXACTLY, while the differences in every finite prefix of
++the other coefficients tend to zero with delta. Choose delta below the lower
++edge of every target band. The alternative still avoids all bands.
++
++For exact rational computation of a complex d, split its real and imaginary
++parts between two states at the same location, with phases +/-1 and +/-i.
++Their total weight is (|Re d|+|Im d|)delta. Put C=|Re d|+|Im d| and choose
++
++    delta=min(root_cap, epsilon/(2C)), 0<root_cap<=1.         (2)
++
++For every epsilon>0, all normal-prefix errors and all A_n errors for n>=1 are
++then <=epsilon/2, and A0 matches exactly. The construction is finite for each
++positive epsilon; no state is literally placed at infinite mass.
++
++**Consequence.** Whenever an exact old-data empty-band alternative exists, adding
++A0 cannot by itself give a strictly positive robustness threshold in this
++unrestricted class. This is an approximation/closure statement. It need not imply
++that an enlarged exact-data problem has an empty-band solution at epsilon=0.
++
++### 2.1 A fully rational example, not a floating-point fit
++
++Use five rational positive square roots
++
++    s_j = 7/10+(j-2)/100, j=0,...,4, x_j=s_j^2.
++
++Let c_j=1/prod_(ell!=j)(x_j-x_ell), Z=sum_(j even)c_j,
++and r_j=|c_j|/Z. The signed measure sum c_j delta_(x_j) annihilates every
++polynomial of degree <=3, by the leading-coefficient formula for interpolation.
++Thus odd and even parts, normalized by Z, have exactly equal B0,...,B3.
++
++The locations and weights are
++
++| j | x_j | r_j |
++|---|---|---|
++| 0 | 289/625 | 6721/51520 |
++| 1 | 4761/10000 | 143/280 |
++| 2 | 49/100 | 19591/26128 |
++| 3 | 5041/10000 | 137/280 |
++| 4 | 324/625 | 19043/159040 |
++
++Use j=1,3 as the two-state baseline. Its phases are
++
++    p_- = (1-t^2-2it)/(1+t^2),
++    p_+ = (1-t^2+2it)/(1+t^2), t=1/2500.
++
++Their relative squared-Yukawa phase is 4 arctan(t), about 0.0016 radians. Define
++S3=sum_(j even)r_j s_j and z=A1_baseline/S3. Exact rational arithmetic gives
++|z|<1. At each even location, realize z as a convex combination of two unit
++phases. An explicit rational construction is:
++
++    dx=Re z-1, dy=Im z,
++    T=-2dx/(dx^2+dy^2), w=1/T,
++    p=1+T(dx+i dy), z=(1-w)*1+w*p.                           (3)
++
++For z!=1 in the unit disk, T>=1, 0<w<=1 and |p|=1. The case z=1 is immediate.
++This gives <=6 genuine sterile columns at the three even locations, matching
++B0,...,B3 and A1 EXACTLY.
++
++The two closed target bands, with half-width (b-a)/4, are
++
++    [0.4691,0.4831], [0.4971,0.5111].
++
++All even locations avoid both. Equations (1)-(2) add at most two states at a
++fourth, much smaller x, match A0 exactly and approximate the rest to arbitrary
++positive precision. The executable demonstrates epsilon=10^-12 and 10^-24.
++
++This example has unequal weights and center 0.4901. It is an explicit information
++obstruction, not an invocation of the centered equal-weight theorem below.
++
++### 2.2 Essential physical qualification: the coupling budget
++
++This construction is NOT uniform in aggregate Yukawa strength. For the single-
++phase tail, sum |y|^2=|d|/delta diverges as delta->0. Even if individual columns
++are split to keep each coupling small, a uniform aggregate bound is not preserved.
++
++If a physical assumption supplies sum |y_i|^2<=Y for the added sector, then
++Cauchy-Schwarz gives
++
++    |Delta A0|^2 <= Y Delta B0.                             (4)
++
++That blocks arbitrary A0 correction with vanishing normal weight. A fixed upper
++mass bound also blocks the delta->0 route. Such restrictions can make A0 useful.
++The result is not that the Weinberg operator is useless; it is that omitted
++mass/coupling restrictions cannot be silently assumed. Earlier minimal-multiplicity
++reconstruction from dimension-five/six information concerns a different class.
++
++## 3. A2 completes a nonnegative residual without common phases
++
++The useful observation set is
++
++    B0, B1, B2, A1, A2.                                     (5)
++
++B3 may also be supplied but is NOT needed. A1,A2 are complex, so this is seven
++real numbers, not five real measurements. A0 is not required.
++
++For the two baseline atoms at a<b, define
++
++    w_- = sqrt(a)p_-, w_+ = sqrt(b)p_+,
++    sigma=(b-a)/(w_+-w_-), tau=sigma*w_- -a.                 (6)
++
++The denominator cannot vanish since |w_-|!=|w_+|. By construction,
++
++    a+tau=sigma*w_-, b+tau=sigma*w_+.
++
++Taking squared moduli at the two roots proves the exact quadratic identity
++
++    |x+tau|^2-|sigma|^2 x = (x-a)(x-b).                     (7)
++
++In particular,
++
++    |tau|^2=ab, 2 Re tau-|sigma|^2=-(a+b).                  (8)
++
++For EVERY admissible competing measure, define
++
++    E = integral |x+tau-sigma*p*sqrt(x)|^2 dmu(x,p) >=0.    (9)
++
++It is evaluated from (5):
++
++    E = B2+(2 Re tau+|sigma|^2)B1+|tau|^2 B0
++          -2 Re[sigma A2+sigma conjugate(tau) A1].          (10)
++
++The coefficients sigma,tau are a PROPOSAL. The finite checker takes them and the
++proposed endpoints as inputs, verifies (8), and evaluates (10) from observations.
++It does not receive the true states, a phase-alignment hypothesis or a state count.
++
++### 3.1 Exact data: support, not just a nonzero phase defect
++
++At the baseline E=0. Exact agreement on (5) forces E=0 for every competitor.
++A nonnegative integrand of zero integral vanishes almost everywhere. Then
++x+tau=sigma*p*sqrt(x); taking moduli and applying (7) gives
++
++    (x-a)(x-b)=0.
++
++All positive normal support is at a or b. B0 and B1 fix the aggregate normal
++weights at those two locations. This does not determine the number of identical
++columns realizing a residue.
++
++This differs from D1=B0 B1-|A1|^2, which can be positive at just one mass because
++of phases. E combines independent A1 and A2 and enforces a mass polynomial.
++
++In Lu's Nambu framework, the relevant 3-by-3 principal submatrix is
++
++    H = [[B1,A1,A2],
++         [conjugate(A1),B0,B1],
++         [conjugate(A2),B1,B2]]
++      = integral (p sqrt(x),1,x)(p sqrt(x),1,x)^dagger dmu.
++
++It is a principal submatrix of the r=1 mixed Hankel matrix. The residual (9) is
++its quadratic form. This identifies exactly which known Gram mechanism we use.
++We are not claiming that zero-noise rank-nullspace arguments are new.
++
++## 4. A universal finite-noise certificate
++
++Let |sigma|<=sbar and |tau|<=tbar be verified scalar bounds, and put
++
++    K=(1+sbar+tbar)^2.
++    P(x)=(x-a)(x-b).
++
++For 0<=x<=1, the reverse triangle inequality and (7) imply
++
++    P(x)^2
++      <= (|x+tau|+|sigma|sqrt(x))^2
++            |x+tau-sigma*p*sqrt(x)|^2
++      <= K |x+tau-sigma*p*sqrt(x)|^2.                       (11)
++
++Thus integral P^2 dmu <= K E. This argument holds for every unit phase, every
++multiplicity and the stated positive measure limits.
++
++Let Ehat be (10) evaluated on observations. With independent DECLARED norm
++bounds eB0,eB1,eB2,eA1,eA2, an upper bound on the true E is
++
++    Eupper=Ehat+|tau|^2 eB0+|2 Re tau+|sigma|^2|eB1+eB2
++                 +2 sbar(tbar eA1+eA2).                   (12)
++
++A negative Eupper indicates incompatibility with the positive residual and is
++reported, not clipped into an apparently successful bound.
++
++Let d=(b-a)/4 be each target half-width. For the left target use
++
++    L_a(x)=(x-b)/(a-b),
++    q_a(x)=[1-(x-a)^2/d^2] L_a(x)^2.
++
++Globally q_a<= (25/16) 1_[a-d,a+d]. Also
++
++    q_a = L_a^2 - P^2/[d^2(a-b)^2].                         (13)
++
++The right target is analogous. Let Ghat_a be the observed quadratic functional
++(B2-2bB1+b^2B0)/(a-b)^2, and eg_a its coefficientwise error bound. Then
++
++    mu([a-d,a+d]) >= (16/25) *
++       [Ghat_a-eg_a-K Eupper/(d^2(a-b)^2)].                 (14)
++
++This is a finite-data certificate for ARBITRARY input observations satisfying
++the model/error contract, not only the baseline used for the next rate theorem.
++It proves an absolute normal weight. Negative bounds are inconclusive.
++
++No missing moments, numerical rank decision, fitted phases, or PSD clipping are
++trusted. The global inequalities, not a sampled grid, justify the support bound.
++
++## 5. Phase-uniform lower rate and a matching WORST-CASE obstruction
++
++Fix a=1/2-h, b=1/2+h, 0<h<=1/8, with normal baseline weights 1/2 at each point.
++Let both baseline unit phases be arbitrary. Each of the five quantities (5) has
++error <=epsilon; for A1,A2 use complex modulus. The competitors are unrestricted
++as in Section 1.
++
++**Theorem.** If epsilon<=h^4/320, every compatible spectrum satisfies
++
++    mu(J_a)>=4/25, mu(J_b)>=4/25.                           (15)
++
++The constant is conservative and independent of BOTH baseline phases.
++
++Proof: reverse triangle inequality in (6) gives
++
++    |sigma| <= (b-a)/(sqrt(b)-sqrt(a))=sqrt(a)+sqrt(b)<=sqrt(2)<3/2,
++    |tau|=sqrt(ab)<=1/2.
++
++Consequently K<=9. From (8), 2 Re tau+|sigma|^2=2|sigma|^2-1 has absolute value
++<=3. The raw coefficient error cost in E is at most
++
++    N<=1/4+3+1+2(3/2)(1+1/2)=35/4.
++
++For a competitor epsilon-close to the BASELINE observations, E<=N epsilon,
++since E_baseline=0. Each Lagrange-square functional differs from its baseline
++value 1/2 by at most epsilon/h^2. Here d^2(a-b)^2=h^4. Thus (13) integrates to
++
++    integral q >= 1/2-epsilon/h^2-(315/4)epsilon/h^4
++                >= 1/2-80epsilon/h^4,
++
++where h<=1 suffices in the last step. At epsilon<=h^4/320 the expression is
++>=1/4; division by 25/16 proves (15).
++
++The theorem is baseline-centered. For a separately perturbed observed center,
++use the measured-score formula (12)-(14); one must not silently replace its
++error sum by the baseline-centered epsilon.
++
++**Worst-case upper bound.** At COMMON baseline phase choose the standard
++three-location alternative with weights 1/8,3/4,1/8 at c-2h,c,c+2h and the same
++phase. It matches B0,...,B3 exactly and avoids both bands. Its A1 and A2 errors
++are the fourth finite differences of sqrt(x) and x^(3/2), divided by eight.
++On [1/4,3/4],
++
++    |(sqrt x)^(4)|<=120,
++    |(x^(3/2))^(4)|<=18.
++
++Hence |Delta A1|<=15h^4 and |Delta A2|<=9h^4/4. It is a compatible empty-band
++spectrum at epsilon=15h^4. Finite tree-source Yukawa realizations exist.
++
++Writing epsilon*(h,p_-,p_+) for the threshold for the data (5), we have
++
++    epsilon*(h,p_-,p_+) >= h^4/320 for EVERY phase pair,
++    h^4/320 <= inf_(phase pair)epsilon*(h,p_-,p_+) <=15h^4.  (16)
++
++This is a PHASE-UNIFORM WORST-CASE h^4 law. It is not a matching h^4 upper rate
++for each fixed noncoherent phase pair. Some phases may be easier; that question
++remains open here. Nor is it a general growing-state-count law.
++
++## 6. Reproducible noisy comparison
++
++The rational baseline and exact old-data alternative are those in Section 2.1.
++At tolerance 10^-12, an A0 correction at a fourth, extremely heavy location
++still leaves both bands empty. It also works at tolerance 10^-24. This does not
++respect a fixed total-Yukawa cap; the report exposes the growing norm.
++
++For the A2-enabled experiment, supply B0,B1,B2,A1,A2 with nonzero rational
++perturbations in EVERY supplied coefficient and valid error budgets 10^-12.
++The universal formula (14) gives approximately
++
++    left normal weight >=0.32610007948232494,
++    right normal weight >=0.31238579380209863.
++
++The exact rational lower bounds, all observed data, the proposed sigma/tau,
++and all alternative states are stored in JSON. Decimal display is not acceptance.
++These are absolute weights with baseline B0=1, not confidence percentages or
++an experimentally determined sterile mass. The example uses center 0.4901 and
++unequal weights, so it invokes (14), not the symmetric constants in (15).
++
++## 7. Validation and physical implications
++
++The new test module has 24 test methods, including 240 noisy arbitrary-phase
++controls with 1-12 states, a direct sum-of-squares comparison, rational square
++and phase construction, phase-uniform constant checks, both A0 escape budgets,
++and rejection of missing A2, forged identities, understated bounds and inexact
++numerical inputs. Universal inequalities are the proof; tests supplement it.
++
++Separate SymPy checks reduce both identities in (8) to zero for arbitrary real
++square roots and independently parameterized rational-circle phases. Wolfram
++was attempted but its context connection failed and evaluator returned HTTP 502.
++No Wolfram check or new Lean proof is claimed.
++
++The meaningful new within-project comparison is:
++
++    A0: an unbounded x^(-1/2) kernel, susceptible to an arbitrarily-heavy tail
++        without an aggregate coupling bound;
++    A2: completes a B/A mixed squared residual with bounded kernels,
++        allowing a phase-uniform certificate for this two-location baseline.
++
++A1 and A2 are source-kernel coefficients at nominal dimensions seven and nine,
++while B0,B1,B2 are at six, eight and ten. These labels are not a derivation of
++a measured collider observable, a reduced operator-basis matching, or a loop-
++stable relation. No change to the existing certificate-core schema/Lean claims.
++
++This advance removes the prior need for aligned BASELINE phases in this
++particular one-flavor two-location problem. It does not resolve general flavor
++geometry, arbitrary baseline cancellation at degenerate masses, real data,
++loop corrections, or the sharp threshold as a function of each individual phase.
++
++## Sources and provenance
++
++- J. Lu, arXiv:2609.00888v1, paired moment definitions, Theorem 2 and equations
++  (37)-(44), plus finite-rank reconstruction in Sections V-VI. The 3-by-3 Gram
++  matrix above is a principal submatrix of that existing mixed construction.
++  https://arxiv.org/html/2609.00888v1
++- Spectral Witness `PHASE_ROBUST_SUPPORT.md` at parent 7bb9f47: its old h^4
++  result assumes common BASELINE phase and uses B0,...,B3,A1.
++- Cross-paper research memorandum, 9 September 2026: the finite dephasing
++  ambiguity, arbitrary-multiplicity aggregate realization, and the proposal
++  to compare adding A0 versus A2. That memorandum was exploratory, not a
++  repository theorem or external peer review.
++- E. Fernandez-Martinez et al., arXiv:2209.04461 / JHEP 03 (2023) 057,
++  physical motivation for phase cancellation. Our tail construction is a
++  separate algebraic argument, not an all-loop symmetry-protected model.
++  https://arxiv.org/abs/2209.04461
++
++Worldwide originality of (14)-(16) and this observation-contract comparison
++has not been established. An independent specialist review is still needed.
+diff --git a/.github/workflows/seesaw-inverse.yml b/.github/workflows/seesaw-inverse.yml
+index b51b575..296f114 100644
+--- a/.github/workflows/seesaw-inverse.yml
++++ b/.github/workflows/seesaw-inverse.yml
+@@ -20,4 +20,7 @@
+           persist-credentials: false
+       - name: Exact paired-tower algebra tests
+         working-directory: research/seesaw_inverse
+-        run: python3 -S -m unittest -v test_seesaw_resolution.py
++        run: python3 -S -m unittest discover -v
++      - name: Replay phase completion and A0 countermodels
++        working-directory: research/seesaw_inverse
++        run: python3 -S run_paired_support.py --out /tmp/paired_support_results.json

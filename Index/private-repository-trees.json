@@ -1,0 +1,4091 @@
+[
+  {
+    "repo": "spectral-witness",
+    "branch": "formal/native-certificate-checker",
+    "commit": "51ae38be2bd510bbd560d3fa714a0819fa9b8d8b",
+    "sha": "51ae38be2bd510bbd560d3fa714a0819fa9b8d8b",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/51ae38be2bd510bbd560d3fa714a0819fa9b8d8b",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f0a48eaf6cd730dc835d08f247236fa7c44eb450",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/f0a48eaf6cd730dc835d08f247236fa7c44eb450"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "76a0c66f75160462e13591b2c99198ba188a16e5",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/76a0c66f75160462e13591b2c99198ba188a16e5"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d6183d18e1b5f432fd529d6bede17105cade221",
+        "size": 1854,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d6183d18e1b5f432fd529d6bede17105cade221"
+      },
+      {
+        "path": ".github/workflows/native.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1354a523b8bef3fc39457e42910ad5310a858700",
+        "size": 2532,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1354a523b8bef3fc39457e42910ad5310a858700"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "304ed7164c8c847ee4ef1dd7c98f4d814d2377fe",
+        "size": 3709,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/304ed7164c8c847ee4ef1dd7c98f4d814d2377fe"
+      },
+      {
+        "path": "NativeAudit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1faaaf8668ae2064c1182527cb7c62f5496c9ceb",
+        "size": 748,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1faaaf8668ae2064c1182527cb7c62f5496c9ceb"
+      },
+      {
+        "path": "NativeMain.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7e8e834917ca6907a9416ae14d2e93c8b62a60a",
+        "size": 1805,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c7e8e834917ca6907a9416ae14d2e93c8b62a60a"
+      },
+      {
+        "path": "NativeReplay.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8b87bdafa19c02174c247ae6152a26cb1fb0270",
+        "size": 1211,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e8b87bdafa19c02174c247ae6152a26cb1fb0270"
+      },
+      {
+        "path": "NativeReplayChars.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d7d44b264b1a05616619b6c7802fff7a3368030",
+        "size": 2079,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4d7d44b264b1a05616619b6c7802fff7a3368030"
+      },
+      {
+        "path": "NativeReplayParse.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "733c6c5767f84a2c86b994a44937989eb127bdd3",
+        "size": 1224,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/733c6c5767f84a2c86b994a44937989eb127bdd3"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8",
+        "size": 5185,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "90953b4799c68edfd19f384285cc94e62833303c",
+        "size": 839,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/90953b4799c68edfd19f384285cc94e62833303c"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9cee157b4c3a3941a89724e967f915f0c1ecf4fa",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9cee157b4c3a3941a89724e967f915f0c1ecf4fa"
+      },
+      {
+        "path": "SpectralWitness/Compression.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4043616709ffbe901a135925712eb6e21ce58c2d",
+        "size": 1835,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4043616709ffbe901a135925712eb6e21ce58c2d"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/NativeCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7284d825e8c1d24041010a00a659e9ddbbfd1fb6",
+        "size": 10984,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7284d825e8c1d24041010a00a659e9ddbbfd1fb6"
+      },
+      {
+        "path": "SpectralWitness/NativeParser.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b9dc9893533181fbab1555d08f9af65ec0d64d4",
+        "size": 10173,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b9dc9893533181fbab1555d08f9af65ec0d64d4"
+      },
+      {
+        "path": "SpectralWitness/NativeReplayData.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dcdd01ff2746e770310b78357e5cec5bf3722bc8",
+        "size": 2492,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dcdd01ff2746e770310b78357e5cec5bf3722bc8"
+      },
+      {
+        "path": "SpectralWitness/NativeReplaySupport.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d8981b555b56a0e438563e7344307681cf4e2a1",
+        "size": 2390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0d8981b555b56a0e438563e7344307681cf4e2a1"
+      },
+      {
+        "path": "SpectralWitness/PencilRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23095d3038aa26e14ced30f409c9a33146a0f4a6",
+        "size": 3148,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/23095d3038aa26e14ced30f409c9a33146a0f4a6"
+      },
+      {
+        "path": "SpectralWitness/Perturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4a811d2c13005c445fa5019636c0849429cdff1",
+        "size": 3496,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/a4a811d2c13005c445fa5019636c0849429cdff1"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/QuadraticRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1672e45d58152e4ebfaccaca583112d5bb348389",
+        "size": 3433,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1672e45d58152e4ebfaccaca583112d5bb348389"
+      },
+      {
+        "path": "SpectralWitness/QuadraticWitnessRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fd97081ffebbdbf6112b735930f60ebf049cbcb",
+        "size": 3265,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1fd97081ffebbdbf6112b735930f60ebf049cbcb"
+      },
+      {
+        "path": "SpectralWitness/RawCertificateExamples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370f2b9055c1794faf42f0b97dd6283f7099b7d4",
+        "size": 4136,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/370f2b9055c1794faf42f0b97dd6283f7099b7d4"
+      },
+      {
+        "path": "SpectralWitness/RawHankel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da",
+        "size": 2556,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da"
+      },
+      {
+        "path": "SpectralWitness/RawTwoChannel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "023611bf3722df2ff00b6a6ed22d98f365fd4880",
+        "size": 7455,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/023611bf3722df2ff00b6a6ed22d98f365fd4880"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5e6f98f73e5041a1e947ad24367b9a73725784",
+        "size": 6683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fc5e6f98f73e5041a1e947ad24367b9a73725784"
+      },
+      {
+        "path": "SpectralWitness/TwoChannelCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c47909748d1734360d9612702eca851af7637f99",
+        "size": 7459,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c47909748d1734360d9612702eca851af7637f99"
+      },
+      {
+        "path": "SpectralWitness/TwoState.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3c410aeb909484edce4ec525e55c49163995fc3",
+        "size": 6970,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c3c410aeb909484edce4ec525e55c49163995fc3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebc336de91bcad38c5159acd034c10831d966ba6",
+        "size": 8398,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ebc336de91bcad38c5159acd034c10831d966ba6"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePairing.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b6fb6de05789588e7372f4be5637abdaa9eeb0c",
+        "size": 5973,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b6fb6de05789588e7372f4be5637abdaa9eeb0c"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePerturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97d8d8e40a832e0b2df175024e0e8fe1262202d3",
+        "size": 3012,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/97d8d8e40a832e0b2df175024e0e8fe1262202d3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRawModel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a0f01910e33517d035cbd47f3baa6b6cff4f672",
+        "size": 5049,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7a0f01910e33517d035cbd47f3baa6b6cff4f672"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRoot.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb",
+        "size": 4418,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb"
+      },
+      {
+        "path": "SpectralWitness/VerifiedRank.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41e3726b39f888ac45dd9d0bc5b40fd2df9caae1",
+        "size": 1537,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/41e3726b39f888ac45dd9d0bc5b40fd2df9caae1"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "33bb0e31ec075402492c0ad5c77eae9c409762ca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/33bb0e31ec075402492c0ad5c77eae9c409762ca"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "certificates/two_state_sheared.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2",
+        "size": 565,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "308d2527d7e08499a39d11b1038452536dd13035",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/308d2527d7e08499a39d11b1038452536dd13035"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b",
+        "size": 3681,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "131492b70ab6009a3950bf80a9db89701b79e761",
+        "size": 2466,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/131492b70ab6009a3950bf80a9db89701b79e761"
+      },
+      {
+        "path": "docs/NATIVE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60f4e931efa0393f17d04dc799b88193a5f0c8da",
+        "size": 6624,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/60f4e931efa0393f17d04dc799b88193a5f0c8da"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37ecb1ee090ee907c511fef7177056fc2c3fab10",
+        "size": 3127,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/37ecb1ee090ee907c511fef7177056fc2c3fab10"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "265d5d5c5639e4537fb015277655b45f62efff51",
+        "size": 4972,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/265d5d5c5639e4537fb015277655b45f62efff51"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc0fac7c942a2ef7878bc5d118f0d59fc82b8c99",
+        "size": 323,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/bc0fac7c942a2ef7878bc5d118f0d59fc82b8c99"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "96de46363634905302f0477ca8dad5317c061381",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/96de46363634905302f0477ca8dad5317c061381"
+      },
+      {
+        "path": "scripts/audit_native_replay.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c89cb26493acea951ada2309a7fca2d0e40b3c14",
+        "size": 2488,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c89cb26493acea951ada2309a7fca2d0e40b3c14"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f7345616ce75422317d08fe71a337e0bc21eb2",
+        "size": 2905,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d2f7345616ce75422317d08fe71a337e0bc21eb2"
+      },
+      {
+        "path": "scripts/emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "223aa543abec42d5b577ca1457daf6165b90f6e8",
+        "size": 7295,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/223aa543abec42d5b577ca1457daf6165b90f6e8"
+      },
+      {
+        "path": "scripts/test_native_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1da0cd0907eaaccb346d0e983096cd2a3fc63209",
+        "size": 5098,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1da0cd0907eaaccb346d0e983096cd2a3fc63209"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4dcb9af0540f2384ff73258dbe4bf2c45e94bca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d4dcb9af0540f2384ff73258dbe4bf2c45e94bca"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a2efb6e630485d9b32f66d8cc48c76555205ac",
+        "size": 6135,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/06a2efb6e630485d9b32f66d8cc48c76555205ac"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "056a028126c4ce7e2c6dae31a500d25d739eef1d",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/056a028126c4ce7e2c6dae31a500d25d739eef1d"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edb4e362a25f01e6e010f3f5638bb68379f72bfd",
+        "size": 3391,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/edb4e362a25f01e6e010f3f5638bb68379f72bfd"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      },
+      {
+        "path": "tests/test_emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69aa2179abfec7bcab24b83e64c3b30a410ca344",
+        "size": 3431,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/69aa2179abfec7bcab24b83e64c3b30a410ca344"
+      },
+      {
+        "path": "tests/test_native_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fcc042dd6f8836fd6cfc51ecee54db6e5aa05056",
+        "size": 1713,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fcc042dd6f8836fd6cfc51ecee54db6e5aa05056"
+      },
+      {
+        "path": "tests/test_reference_metric.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57ed7dd0cb3fca528d644847930f4bcdb66d4cd4",
+        "size": 2898,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/57ed7dd0cb3fca528d644847930f4bcdb66d4cd4"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "spectral-witness",
+    "branch": "foundation/certificate-core",
+    "commit": "3dde5c313a15398444ef6784ccbfb7c6d8a598bc",
+    "sha": "3dde5c313a15398444ef6784ccbfb7c6d8a598bc",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/3dde5c313a15398444ef6784ccbfb7c6d8a598bc",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2b0742dbfb64bae0e158a42d653dbb7cd56f0ad4",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/2b0742dbfb64bae0e158a42d653dbb7cd56f0ad4"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fd39ed696f16778c3b041557342358ce16f27c33",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/fd39ed696f16778c3b041557342358ce16f27c33"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ad6f9be6464e8dc0673845fe0a04bfad5ee9892f",
+        "size": 1348,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ad6f9be6464e8dc0673845fe0a04bfad5ee9892f"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93b33d022369600a260eb458fb5e7d180e6a6638",
+        "size": 237,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/93b33d022369600a260eb458fb5e7d180e6a6638"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b24cb033bff795306719f2bdb107112a2055fce",
+        "size": 3458,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b24cb033bff795306719f2bdb107112a2055fce"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f23652712f4ef43be86089aa61cc5026ff466319",
+        "size": 99,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f23652712f4ef43be86089aa61cc5026ff466319"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9a2b9d90655741e227f236d6ad2d4223829105ba",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9a2b9d90655741e227f236d6ad2d4223829105ba"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9cac9fc5178a2efec2b505c936551f93a50e5b58",
+        "size": 1494,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9cac9fc5178a2efec2b505c936551f93a50e5b58"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f39cea0bd7fcbb9d85ae10f41e4a46525cd78725",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/f39cea0bd7fcbb9d85ae10f41e4a46525cd78725"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "df7e93c4a3ac1066365466995dc168ec11b74c39",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/df7e93c4a3ac1066365466995dc168ec11b74c39"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c742d5b78824097ba9cfe0745e77c216b95d6fe",
+        "size": 3536,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3c742d5b78824097ba9cfe0745e77c216b95d6fe"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d5c332889af80bf0fb0f2fa9a69b6078f04cdab",
+        "size": 1586,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/6d5c332889af80bf0fb0f2fa9a69b6078f04cdab"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f93cd6af9d87f4d419be22cce4260221e48cf542",
+        "size": 2246,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f93cd6af9d87f4d419be22cce4260221e48cf542"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3bcbf1da0ef65dd5c4b2f0b601ab79d6a48d067",
+        "size": 2270,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/b3bcbf1da0ef65dd5c4b2f0b601ab79d6a48d067"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43557ea0a52be7fe24a29ba5af429280221c7cc7",
+        "size": 259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/43557ea0a52be7fe24a29ba5af429280221c7cc7"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2b2b7bfca102188aa893b67c440374842bcf10e8",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/2b2b7bfca102188aa893b67c440374842bcf10e8"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d5cdf65317efceb9849fb9c103fa858dafbd67f",
+        "size": 1365,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4d5cdf65317efceb9849fb9c103fa858dafbd67f"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9bf51a9773a084dfd4f815d655f3244a9c9d40c0",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9bf51a9773a084dfd4f815d655f3244a9c9d40c0"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4cc3911420aebe09ea32d42b433ef67b6b4971cc",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/4cc3911420aebe09ea32d42b433ef67b6b4971cc"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96c29b4e2d155b8033ab38db8f228c5a33e57b62",
+        "size": 6082,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/96c29b4e2d155b8033ab38db8f228c5a33e57b62"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f7e7cf1d5f1f2e70b721e1bfe36d36b526c47dfe",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/f7e7cf1d5f1f2e70b721e1bfe36d36b526c47dfe"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50f79c43234688405fc592bfc2ff2f118e61402d",
+        "size": 1008,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50f79c43234688405fc592bfc2ff2f118e61402d"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "spectral-witness",
+    "branch": "formal/full-two-state-soundness",
+    "commit": "c3ce5b8224688a706f3cefaf1f156278812f46c4",
+    "sha": "c3ce5b8224688a706f3cefaf1f156278812f46c4",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/c3ce5b8224688a706f3cefaf1f156278812f46c4",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "606b627af57d0cc497fe9d5642b28b480bf44083",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/606b627af57d0cc497fe9d5642b28b480bf44083"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b7acde7d59f9e610a1eed65c09a263c127c7be40",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/b7acde7d59f9e610a1eed65c09a263c127c7be40"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d6183d18e1b5f432fd529d6bede17105cade221",
+        "size": 1854,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d6183d18e1b5f432fd529d6bede17105cade221"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "304ed7164c8c847ee4ef1dd7c98f4d814d2377fe",
+        "size": 3709,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/304ed7164c8c847ee4ef1dd7c98f4d814d2377fe"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8",
+        "size": 5185,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e438a532e5954a08785b4234dc41e5859bf91d24",
+        "size": 679,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e438a532e5954a08785b4234dc41e5859bf91d24"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92c35f2e86cd37b0c112733b7ce6560cee8bb089",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/92c35f2e86cd37b0c112733b7ce6560cee8bb089"
+      },
+      {
+        "path": "SpectralWitness/Compression.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4043616709ffbe901a135925712eb6e21ce58c2d",
+        "size": 1835,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4043616709ffbe901a135925712eb6e21ce58c2d"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/PencilRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23095d3038aa26e14ced30f409c9a33146a0f4a6",
+        "size": 3148,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/23095d3038aa26e14ced30f409c9a33146a0f4a6"
+      },
+      {
+        "path": "SpectralWitness/Perturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4a811d2c13005c445fa5019636c0849429cdff1",
+        "size": 3496,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/a4a811d2c13005c445fa5019636c0849429cdff1"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/QuadraticRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1672e45d58152e4ebfaccaca583112d5bb348389",
+        "size": 3433,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1672e45d58152e4ebfaccaca583112d5bb348389"
+      },
+      {
+        "path": "SpectralWitness/QuadraticWitnessRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fd97081ffebbdbf6112b735930f60ebf049cbcb",
+        "size": 3265,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1fd97081ffebbdbf6112b735930f60ebf049cbcb"
+      },
+      {
+        "path": "SpectralWitness/RawCertificateExamples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370f2b9055c1794faf42f0b97dd6283f7099b7d4",
+        "size": 4136,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/370f2b9055c1794faf42f0b97dd6283f7099b7d4"
+      },
+      {
+        "path": "SpectralWitness/RawHankel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da",
+        "size": 2556,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da"
+      },
+      {
+        "path": "SpectralWitness/RawTwoChannel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "023611bf3722df2ff00b6a6ed22d98f365fd4880",
+        "size": 7455,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/023611bf3722df2ff00b6a6ed22d98f365fd4880"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5e6f98f73e5041a1e947ad24367b9a73725784",
+        "size": 6683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fc5e6f98f73e5041a1e947ad24367b9a73725784"
+      },
+      {
+        "path": "SpectralWitness/TwoChannelCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c47909748d1734360d9612702eca851af7637f99",
+        "size": 7459,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c47909748d1734360d9612702eca851af7637f99"
+      },
+      {
+        "path": "SpectralWitness/TwoState.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3c410aeb909484edce4ec525e55c49163995fc3",
+        "size": 6970,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c3c410aeb909484edce4ec525e55c49163995fc3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebc336de91bcad38c5159acd034c10831d966ba6",
+        "size": 8398,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ebc336de91bcad38c5159acd034c10831d966ba6"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePairing.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b6fb6de05789588e7372f4be5637abdaa9eeb0c",
+        "size": 5973,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b6fb6de05789588e7372f4be5637abdaa9eeb0c"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePerturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97d8d8e40a832e0b2df175024e0e8fe1262202d3",
+        "size": 3012,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/97d8d8e40a832e0b2df175024e0e8fe1262202d3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRawModel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a0f01910e33517d035cbd47f3baa6b6cff4f672",
+        "size": 5049,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7a0f01910e33517d035cbd47f3baa6b6cff4f672"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRoot.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb",
+        "size": 4418,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb"
+      },
+      {
+        "path": "SpectralWitness/VerifiedRank.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41e3726b39f888ac45dd9d0bc5b40fd2df9caae1",
+        "size": 1537,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/41e3726b39f888ac45dd9d0bc5b40fd2df9caae1"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "33bb0e31ec075402492c0ad5c77eae9c409762ca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/33bb0e31ec075402492c0ad5c77eae9c409762ca"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "certificates/two_state_sheared.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2",
+        "size": 565,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "798b74594674655af49e817f81e2d03e55d7ec99",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/798b74594674655af49e817f81e2d03e55d7ec99"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b",
+        "size": 3681,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "131492b70ab6009a3950bf80a9db89701b79e761",
+        "size": 2466,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/131492b70ab6009a3950bf80a9db89701b79e761"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37ecb1ee090ee907c511fef7177056fc2c3fab10",
+        "size": 3127,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/37ecb1ee090ee907c511fef7177056fc2c3fab10"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "265d5d5c5639e4537fb015277655b45f62efff51",
+        "size": 4972,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/265d5d5c5639e4537fb015277655b45f62efff51"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43557ea0a52be7fe24a29ba5af429280221c7cc7",
+        "size": 259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/43557ea0a52be7fe24a29ba5af429280221c7cc7"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d6c8b89aa0866e80f0250d9f7484e866adda638e",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d6c8b89aa0866e80f0250d9f7484e866adda638e"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f7345616ce75422317d08fe71a337e0bc21eb2",
+        "size": 2905,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d2f7345616ce75422317d08fe71a337e0bc21eb2"
+      },
+      {
+        "path": "scripts/emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "223aa543abec42d5b577ca1457daf6165b90f6e8",
+        "size": 7295,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/223aa543abec42d5b577ca1457daf6165b90f6e8"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4dcb9af0540f2384ff73258dbe4bf2c45e94bca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d4dcb9af0540f2384ff73258dbe4bf2c45e94bca"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a2efb6e630485d9b32f66d8cc48c76555205ac",
+        "size": 6135,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/06a2efb6e630485d9b32f66d8cc48c76555205ac"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "17c90b7e2c17d683cb7076cfdd5b413a580dbf61",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/17c90b7e2c17d683cb7076cfdd5b413a580dbf61"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edb4e362a25f01e6e010f3f5638bb68379f72bfd",
+        "size": 3391,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/edb4e362a25f01e6e010f3f5638bb68379f72bfd"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      },
+      {
+        "path": "tests/test_emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69aa2179abfec7bcab24b83e64c3b30a410ca344",
+        "size": 3431,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/69aa2179abfec7bcab24b83e64c3b30a410ca344"
+      },
+      {
+        "path": "tests/test_reference_metric.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57ed7dd0cb3fca528d644847930f4bcdb66d4cd4",
+        "size": 2898,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/57ed7dd0cb3fca528d644847930f4bcdb66d4cd4"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "spectral-witness",
+    "branch": "research/eft-crossing-angular-moment",
+    "commit": "d4f3ad5c98ea0888a00b72c94e5c15322b01eecd",
+    "sha": "d4f3ad5c98ea0888a00b72c94e5c15322b01eecd",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d4f3ad5c98ea0888a00b72c94e5c15322b01eecd",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "62f3f3ad499f433f53e3ea2292ef83c5e22dfc32",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/62f3f3ad499f433f53e3ea2292ef83c5e22dfc32"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9794f6b48c5ad13edd9fc315898aeb7fdef81ef3",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9794f6b48c5ad13edd9fc315898aeb7fdef81ef3"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d6183d18e1b5f432fd529d6bede17105cade221",
+        "size": 1854,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d6183d18e1b5f432fd529d6bede17105cade221"
+      },
+      {
+        "path": ".github/workflows/eft-crossing.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa44edb188463c30501839a7c491328499087dc8",
+        "size": 1383,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/aa44edb188463c30501839a7c491328499087dc8"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "304ed7164c8c847ee4ef1dd7c98f4d814d2377fe",
+        "size": 3709,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/304ed7164c8c847ee4ef1dd7c98f4d814d2377fe"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8",
+        "size": 5185,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e438a532e5954a08785b4234dc41e5859bf91d24",
+        "size": 679,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e438a532e5954a08785b4234dc41e5859bf91d24"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92c35f2e86cd37b0c112733b7ce6560cee8bb089",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/92c35f2e86cd37b0c112733b7ce6560cee8bb089"
+      },
+      {
+        "path": "SpectralWitness/Compression.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4043616709ffbe901a135925712eb6e21ce58c2d",
+        "size": 1835,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4043616709ffbe901a135925712eb6e21ce58c2d"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/PencilRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23095d3038aa26e14ced30f409c9a33146a0f4a6",
+        "size": 3148,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/23095d3038aa26e14ced30f409c9a33146a0f4a6"
+      },
+      {
+        "path": "SpectralWitness/Perturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4a811d2c13005c445fa5019636c0849429cdff1",
+        "size": 3496,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/a4a811d2c13005c445fa5019636c0849429cdff1"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/QuadraticRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1672e45d58152e4ebfaccaca583112d5bb348389",
+        "size": 3433,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1672e45d58152e4ebfaccaca583112d5bb348389"
+      },
+      {
+        "path": "SpectralWitness/QuadraticWitnessRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fd97081ffebbdbf6112b735930f60ebf049cbcb",
+        "size": 3265,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1fd97081ffebbdbf6112b735930f60ebf049cbcb"
+      },
+      {
+        "path": "SpectralWitness/RawCertificateExamples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370f2b9055c1794faf42f0b97dd6283f7099b7d4",
+        "size": 4136,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/370f2b9055c1794faf42f0b97dd6283f7099b7d4"
+      },
+      {
+        "path": "SpectralWitness/RawHankel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da",
+        "size": 2556,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da"
+      },
+      {
+        "path": "SpectralWitness/RawTwoChannel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "023611bf3722df2ff00b6a6ed22d98f365fd4880",
+        "size": 7455,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/023611bf3722df2ff00b6a6ed22d98f365fd4880"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5e6f98f73e5041a1e947ad24367b9a73725784",
+        "size": 6683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fc5e6f98f73e5041a1e947ad24367b9a73725784"
+      },
+      {
+        "path": "SpectralWitness/TwoChannelCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c47909748d1734360d9612702eca851af7637f99",
+        "size": 7459,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c47909748d1734360d9612702eca851af7637f99"
+      },
+      {
+        "path": "SpectralWitness/TwoState.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3c410aeb909484edce4ec525e55c49163995fc3",
+        "size": 6970,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c3c410aeb909484edce4ec525e55c49163995fc3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebc336de91bcad38c5159acd034c10831d966ba6",
+        "size": 8398,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ebc336de91bcad38c5159acd034c10831d966ba6"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePairing.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b6fb6de05789588e7372f4be5637abdaa9eeb0c",
+        "size": 5973,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b6fb6de05789588e7372f4be5637abdaa9eeb0c"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePerturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97d8d8e40a832e0b2df175024e0e8fe1262202d3",
+        "size": 3012,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/97d8d8e40a832e0b2df175024e0e8fe1262202d3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRawModel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a0f01910e33517d035cbd47f3baa6b6cff4f672",
+        "size": 5049,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7a0f01910e33517d035cbd47f3baa6b6cff4f672"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRoot.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb",
+        "size": 4418,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb"
+      },
+      {
+        "path": "SpectralWitness/VerifiedRank.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41e3726b39f888ac45dd9d0bc5b40fd2df9caae1",
+        "size": 1537,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/41e3726b39f888ac45dd9d0bc5b40fd2df9caae1"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "33bb0e31ec075402492c0ad5c77eae9c409762ca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/33bb0e31ec075402492c0ad5c77eae9c409762ca"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "certificates/two_state_sheared.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2",
+        "size": 565,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "798b74594674655af49e817f81e2d03e55d7ec99",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/798b74594674655af49e817f81e2d03e55d7ec99"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b",
+        "size": 3681,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "131492b70ab6009a3950bf80a9db89701b79e761",
+        "size": 2466,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/131492b70ab6009a3950bf80a9db89701b79e761"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37ecb1ee090ee907c511fef7177056fc2c3fab10",
+        "size": 3127,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/37ecb1ee090ee907c511fef7177056fc2c3fab10"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "265d5d5c5639e4537fb015277655b45f62efff51",
+        "size": 4972,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/265d5d5c5639e4537fb015277655b45f62efff51"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43557ea0a52be7fe24a29ba5af429280221c7cc7",
+        "size": 259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/43557ea0a52be7fe24a29ba5af429280221c7cc7"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "research",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ca5e570b76df64f4e4e1614b73a125617c1a1c0c",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/ca5e570b76df64f4e4e1614b73a125617c1a1c0c"
+      },
+      {
+        "path": "research/eft_crossing",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "af6f5aee83809170e1853c202065f1509931c29a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/af6f5aee83809170e1853c202065f1509931c29a"
+      },
+      {
+        "path": "research/eft_crossing/AMPLITUDE_UNITARITY_AUDIT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1567849d0be5d6a812f7c11d3247a7bd750b108",
+        "size": 16778,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f1567849d0be5d6a812f7c11d3247a7bd750b108"
+      },
+      {
+        "path": "research/eft_crossing/COMMON_SPECTATOR_DISPERSION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2071390668961d7b22cc7656b41c722dde41f03b",
+        "size": 17512,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2071390668961d7b22cc7656b41c722dde41f03b"
+      },
+      {
+        "path": "research/eft_crossing/DISPERSIVE_EXTENSION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50c6702de55dd0dc3a9ba8fb055b5bcc1ec7d550",
+        "size": 4228,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50c6702de55dd0dc3a9ba8fb055b5bcc1ec7d550"
+      },
+      {
+        "path": "research/eft_crossing/EVEN_JET_HIERARCHY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11de1a86305deb708afe8e8b1dbf1f4d2a4a3b12",
+        "size": 8381,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/11de1a86305deb708afe8e8b1dbf1f4d2a4a3b12"
+      },
+      {
+        "path": "research/eft_crossing/FOURTH_JET_THEOREM.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ff0137e8d75fe16a7fe71e5a595d630f596ba88",
+        "size": 8979,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1ff0137e8d75fe16a7fe71e5a595d630f596ba88"
+      },
+      {
+        "path": "research/eft_crossing/LIGHT_CUT_CALCULATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec8150d5e450c665efcd8e25fe5ccc88ca9e0c40",
+        "size": 14618,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ec8150d5e450c665efcd8e25fe5ccc88ca9e0c40"
+      },
+      {
+        "path": "research/eft_crossing/MATRIX_JET_HIERARCHY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50d1af9b5edb43258def53d28d0d659cdb53a263",
+        "size": 7948,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50d1af9b5edb43258def53d28d0d659cdb53a263"
+      },
+      {
+        "path": "research/eft_crossing/MULTISTATE_LOWER_BOUND.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8ad2a3129ec8dd13b0d8465122184ec77ab8838",
+        "size": 17554,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d8ad2a3129ec8dd13b0d8465122184ec77ab8838"
+      },
+      {
+        "path": "research/eft_crossing/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03dbde45b0bf40031716c5e2125b4b485d54e756",
+        "size": 4533,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/03dbde45b0bf40031716c5e2125b4b485d54e756"
+      },
+      {
+        "path": "research/eft_crossing/RESEARCH.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e26820b9da3193f08a92e68b132b480810205a48",
+        "size": 15117,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e26820b9da3193f08a92e68b132b480810205a48"
+      },
+      {
+        "path": "research/eft_crossing/amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f2ef577463f9eb019e0cfc5195ddc7ff499db77",
+        "size": 13054,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3f2ef577463f9eb019e0cfc5195ddc7ff499db77"
+      },
+      {
+        "path": "research/eft_crossing/dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2eb80d6dc0692e057ce1ffbfcd0132e665e133fe",
+        "size": 6667,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2eb80d6dc0692e057ce1ffbfcd0132e665e133fe"
+      },
+      {
+        "path": "research/eft_crossing/independent_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62981a739f11deab6848f7d123c2d48789aa67ee",
+        "size": 2620,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/62981a739f11deab6848f7d123c2d48789aa67ee"
+      },
+      {
+        "path": "research/eft_crossing/light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1c6ad09f7ca51f383b983695d9db70987dce6a1",
+        "size": 12172,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e1c6ad09f7ca51f383b983695d9db70987dce6a1"
+      },
+      {
+        "path": "research/eft_crossing/matching.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ecbe8e15048d7ce659d35a3848f1e1c9372bf10",
+        "size": 7852,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7ecbe8e15048d7ce659d35a3848f1e1c9372bf10"
+      },
+      {
+        "path": "research/eft_crossing/multistate_lower.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f53ab5b2734d6b57ae10560a9d8f8657f6b04b9",
+        "size": 8928,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4f53ab5b2734d6b57ae10560a9d8f8657f6b04b9"
+      },
+      {
+        "path": "research/eft_crossing/run_amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3268623a6c5cea9aa7ceb4bab8b6944d761db757",
+        "size": 6824,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3268623a6c5cea9aa7ceb4bab8b6944d761db757"
+      },
+      {
+        "path": "research/eft_crossing/run_benchmark.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ab8aa143aaff55e32a581f82543b811555c87f8",
+        "size": 2583,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9ab8aa143aaff55e32a581f82543b811555c87f8"
+      },
+      {
+        "path": "research/eft_crossing/run_dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0703159bed8dcf697246ec6bc3e4681305190291",
+        "size": 3297,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0703159bed8dcf697246ec6bc3e4681305190291"
+      },
+      {
+        "path": "research/eft_crossing/run_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e9eadb849c3f31e20a4410f47eb1bc2135fe767",
+        "size": 6953,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7e9eadb849c3f31e20a4410f47eb1bc2135fe767"
+      },
+      {
+        "path": "research/eft_crossing/run_multistate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc9d81f850f833327ab0980258ccff88023e282f",
+        "size": 2749,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dc9d81f850f833327ab0980258ccff88023e282f"
+      },
+      {
+        "path": "research/eft_crossing/test_amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53b0dd51704d4a4a26b92d0bf6b8a05fad5c9df3",
+        "size": 11158,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/53b0dd51704d4a4a26b92d0bf6b8a05fad5c9df3"
+      },
+      {
+        "path": "research/eft_crossing/test_dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30bdcc0f4da6c38da31ebce3f22bfb1439b3d059",
+        "size": 6259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/30bdcc0f4da6c38da31ebce3f22bfb1439b3d059"
+      },
+      {
+        "path": "research/eft_crossing/test_even_jet_hierarchy.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7faec9725445d3ccb65419f8961c0988268d01f",
+        "size": 3094,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e7faec9725445d3ccb65419f8961c0988268d01f"
+      },
+      {
+        "path": "research/eft_crossing/test_fourth_jet.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49750d87f004a2c46e371c824d595bf2ae46674d",
+        "size": 2527,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/49750d87f004a2c46e371c824d595bf2ae46674d"
+      },
+      {
+        "path": "research/eft_crossing/test_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b2f696e802f02f54e812b3334e47d24b75e1a20",
+        "size": 7683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4b2f696e802f02f54e812b3334e47d24b75e1a20"
+      },
+      {
+        "path": "research/eft_crossing/test_matching.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "808d6ad0c23d5968ad2512cc4dcc50f7439d2df0",
+        "size": 8517,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/808d6ad0c23d5968ad2512cc4dcc50f7439d2df0"
+      },
+      {
+        "path": "research/eft_crossing/test_matrix_jet_hierarchy.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9631ee25661fdfefbd04375b5b574a2b9dd482ca",
+        "size": 4770,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9631ee25661fdfefbd04375b5b574a2b9dd482ca"
+      },
+      {
+        "path": "research/eft_crossing/test_multistate_lower.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "395e2d4edf01e0b255e60bed31dea4314ff99dbb",
+        "size": 10190,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/395e2d4edf01e0b255e60bed31dea4314ff99dbb"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d6c8b89aa0866e80f0250d9f7484e866adda638e",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d6c8b89aa0866e80f0250d9f7484e866adda638e"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f7345616ce75422317d08fe71a337e0bc21eb2",
+        "size": 2905,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d2f7345616ce75422317d08fe71a337e0bc21eb2"
+      },
+      {
+        "path": "scripts/emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "223aa543abec42d5b577ca1457daf6165b90f6e8",
+        "size": 7295,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/223aa543abec42d5b577ca1457daf6165b90f6e8"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4dcb9af0540f2384ff73258dbe4bf2c45e94bca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d4dcb9af0540f2384ff73258dbe4bf2c45e94bca"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a2efb6e630485d9b32f66d8cc48c76555205ac",
+        "size": 6135,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/06a2efb6e630485d9b32f66d8cc48c76555205ac"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "17c90b7e2c17d683cb7076cfdd5b413a580dbf61",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/17c90b7e2c17d683cb7076cfdd5b413a580dbf61"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edb4e362a25f01e6e010f3f5638bb68379f72bfd",
+        "size": 3391,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/edb4e362a25f01e6e010f3f5638bb68379f72bfd"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      },
+      {
+        "path": "tests/test_emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69aa2179abfec7bcab24b83e64c3b30a410ca344",
+        "size": 3431,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/69aa2179abfec7bcab24b83e64c3b30a410ca344"
+      },
+      {
+        "path": "tests/test_reference_metric.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57ed7dd0cb3fca528d644847930f4bcdb66d4cd4",
+        "size": 2898,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/57ed7dd0cb3fca528d644847930f4bcdb66d4cd4"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "spectral-witness",
+    "branch": "main",
+    "commit": "e5ce418d1f3a90a27a38cf138980ce3004925f63",
+    "sha": "e5ce418d1f3a90a27a38cf138980ce3004925f63",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/e5ce418d1f3a90a27a38cf138980ce3004925f63",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2b0742dbfb64bae0e158a42d653dbb7cd56f0ad4",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/2b0742dbfb64bae0e158a42d653dbb7cd56f0ad4"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fd39ed696f16778c3b041557342358ce16f27c33",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/fd39ed696f16778c3b041557342358ce16f27c33"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ad6f9be6464e8dc0673845fe0a04bfad5ee9892f",
+        "size": 1348,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ad6f9be6464e8dc0673845fe0a04bfad5ee9892f"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93b33d022369600a260eb458fb5e7d180e6a6638",
+        "size": 237,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/93b33d022369600a260eb458fb5e7d180e6a6638"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b24cb033bff795306719f2bdb107112a2055fce",
+        "size": 3458,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b24cb033bff795306719f2bdb107112a2055fce"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f23652712f4ef43be86089aa61cc5026ff466319",
+        "size": 99,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f23652712f4ef43be86089aa61cc5026ff466319"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9a2b9d90655741e227f236d6ad2d4223829105ba",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9a2b9d90655741e227f236d6ad2d4223829105ba"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9cac9fc5178a2efec2b505c936551f93a50e5b58",
+        "size": 1494,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9cac9fc5178a2efec2b505c936551f93a50e5b58"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f39cea0bd7fcbb9d85ae10f41e4a46525cd78725",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/f39cea0bd7fcbb9d85ae10f41e4a46525cd78725"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "df7e93c4a3ac1066365466995dc168ec11b74c39",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/df7e93c4a3ac1066365466995dc168ec11b74c39"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c742d5b78824097ba9cfe0745e77c216b95d6fe",
+        "size": 3536,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3c742d5b78824097ba9cfe0745e77c216b95d6fe"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d5c332889af80bf0fb0f2fa9a69b6078f04cdab",
+        "size": 1586,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/6d5c332889af80bf0fb0f2fa9a69b6078f04cdab"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f93cd6af9d87f4d419be22cce4260221e48cf542",
+        "size": 2246,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f93cd6af9d87f4d419be22cce4260221e48cf542"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3bcbf1da0ef65dd5c4b2f0b601ab79d6a48d067",
+        "size": 2270,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/b3bcbf1da0ef65dd5c4b2f0b601ab79d6a48d067"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43557ea0a52be7fe24a29ba5af429280221c7cc7",
+        "size": 259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/43557ea0a52be7fe24a29ba5af429280221c7cc7"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2b2b7bfca102188aa893b67c440374842bcf10e8",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/2b2b7bfca102188aa893b67c440374842bcf10e8"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d5cdf65317efceb9849fb9c103fa858dafbd67f",
+        "size": 1365,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4d5cdf65317efceb9849fb9c103fa858dafbd67f"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9bf51a9773a084dfd4f815d655f3244a9c9d40c0",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/9bf51a9773a084dfd4f815d655f3244a9c9d40c0"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4cc3911420aebe09ea32d42b433ef67b6b4971cc",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/4cc3911420aebe09ea32d42b433ef67b6b4971cc"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96c29b4e2d155b8033ab38db8f228c5a33e57b62",
+        "size": 6082,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/96c29b4e2d155b8033ab38db8f228c5a33e57b62"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f7e7cf1d5f1f2e70b721e1bfe36d36b526c47dfe",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/f7e7cf1d5f1f2e70b721e1bfe36d36b526c47dfe"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50f79c43234688405fc592bfc2ff2f118e61402d",
+        "size": 1008,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50f79c43234688405fc592bfc2ff2f118e61402d"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "math-dot",
+    "branch": "main",
+    "commit": "41da52d1e365bfb9913cc0db7b0587315d6cb651",
+    "sha": "41da52d1e365bfb9913cc0db7b0587315d6cb651",
+    "url": "https://api.github.com/repos/etocore/math-dot/git/trees/41da52d1e365bfb9913cc0db7b0587315d6cb651",
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b617544de8313b322753ae75c8f963199914a2c",
+        "size": 10,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7b617544de8313b322753ae75c8f963199914a2c"
+      },
+      {
+        "path": "checks",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "67f29d469e6f8d22b220df759dfef30f8c0030e4",
+        "url": "https://api.github.com/repos/etocore/math-dot/git/trees/67f29d469e6f8d22b220df759dfef30f8c0030e4"
+      },
+      {
+        "path": "checks/cauchy_mixed_offset_budget.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb2cd9b26ba60ffa6ca90a85393b4cc9bc4f9851",
+        "size": 1881,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/cb2cd9b26ba60ffa6ca90a85393b4cc9bc4f9851"
+      },
+      {
+        "path": "checks/cauchy_nonlinear_basis_work.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2c95a65d983261e80e29c58215e4991df65f19e",
+        "size": 4919,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a2c95a65d983261e80e29c58215e4991df65f19e"
+      },
+      {
+        "path": "checks/cauchy_pivot_modes.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1560e15f12a45205f689175399222deae17bcac",
+        "size": 2734,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/f1560e15f12a45205f689175399222deae17bcac"
+      },
+      {
+        "path": "checks/cauchy_tier_budget.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8704e1ebddba83a3813162ea1117593c82116a4e",
+        "size": 2195,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/8704e1ebddba83a3813162ea1117593c82116a4e"
+      },
+      {
+        "path": "checks/cauchy_tile_matvec_work.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3381ea92940a2820a79bcf9e14268976e64387d",
+        "size": 4005,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a3381ea92940a2820a79bcf9e14268976e64387d"
+      },
+      {
+        "path": "checks/cauchy_tree_smith.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b6f286bce58a6ccec55f4e8d9cb93097627e196",
+        "size": 3466,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/4b6f286bce58a6ccec55f4e8d9cb93097627e196"
+      },
+      {
+        "path": "checks/newton_mode_budgets.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4c45661b66ab2b662a4204fdb3220edb064da4a",
+        "size": 1427,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d4c45661b66ab2b662a4204fdb3220edb064da4a"
+      },
+      {
+        "path": "checks/newton_multi_sample_cost.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "19bd9af384d6b9ef7edf5c37b2fca3c721820b3a",
+        "size": 4404,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/19bd9af384d6b9ef7edf5c37b2fca3c721820b3a"
+      },
+      {
+        "path": "checks/newton_two_mode_slice.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8e7edbc9f757fe066f96e00286d0c9c49833cc6",
+        "size": 3257,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/e8e7edbc9f757fe066f96e00286d0c9c49833cc6"
+      },
+      {
+        "path": "checks/newton_whole_node.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cc8e1f927865b5b400ed02a408a21447ec4865a4",
+        "size": 3729,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/cc8e1f927865b5b400ed02a408a21447ec4865a4"
+      },
+      {
+        "path": "checks/read_caps_weighted_formulas.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "27d5f675f2265eadb0a9e0835c643f6b5e8d8b63",
+        "size": 1447,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/27d5f675f2265eadb0a9e0835c643f6b5e8d8b63"
+      },
+      {
+        "path": "checks/tapered_hermite_replay.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d7c03446134f5a11b632637edc8c2c8b591d3cc",
+        "size": 4176,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7d7c03446134f5a11b632637edc8c2c8b591d3cc"
+      },
+      {
+        "path": "research",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f26225f4ff792ad33c3f58e779af68c345a87376",
+        "url": "https://api.github.com/repos/etocore/math-dot/git/trees/f26225f4ff792ad33c3f58e779af68c345a87376"
+      },
+      {
+        "path": "research/2026-11-25-anchored-three-moment-repair.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96a0d746bddda78f954fb7a482febc5e9832c94b",
+        "size": 3548,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/96a0d746bddda78f954fb7a482febc5e9832c94b"
+      },
+      {
+        "path": "research/2026-11-25-archived-triangle-guard-null.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e1a4038d0cd25952b10c0a5a4839d307e98616b",
+        "size": 2438,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/1e1a4038d0cd25952b10c0a5a4839d307e98616b"
+      },
+      {
+        "path": "research/2026-11-25-balanced-ring-probes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d89963d01082ade3f9bfc755a1ba1677ca4fb13e",
+        "size": 4384,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d89963d01082ade3f9bfc755a1ba1677ca4fb13e"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-cluster-smith.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea0d50ff84bbc94491783d59cef908ca11bca046",
+        "size": 3195,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ea0d50ff84bbc94491783d59cef908ca11bca046"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-mixed-offset-budget.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23282cc1acd93b735caae3a2d9ebac9eb5e8d34f",
+        "size": 3486,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/23282cc1acd93b735caae3a2d9ebac9eb5e8d34f"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-nonlinear-basis-work.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fe9129c07d865254cda1e0bc8a1e4df8ca38e80",
+        "size": 2555,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/0fe9129c07d865254cda1e0bc8a1e4df8ca38e80"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-pivot-modes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "12c14942f9e1888dd7dd4bd9f1507196beb7c85e",
+        "size": 3786,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/12c14942f9e1888dd7dd4bd9f1507196beb7c85e"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-tile-factorization-plateau.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88a9b96ad9dd17cda30c02fa398dcc80ec05a7b5",
+        "size": 3073,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/88a9b96ad9dd17cda30c02fa398dcc80ec05a7b5"
+      },
+      {
+        "path": "research/2026-11-25-cauchy-tile-matvec-work.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "769ba601ed3bc0531c7aaac7493a33f808bc2090",
+        "size": 2573,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/769ba601ed3bc0531c7aaac7493a33f808bc2090"
+      },
+      {
+        "path": "research/2026-11-25-channel-separation-reduces-moment-degree.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37ec60130099f8c11a850877a137f46466dcb909",
+        "size": 8547,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/37ec60130099f8c11a850877a137f46466dcb909"
+      },
+      {
+        "path": "research/2026-11-25-child-copy-leakage-bound.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c208639e6ba1ef0ffb49bd1ffc992e1e8df647c",
+        "size": 3169,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7c208639e6ba1ef0ffb49bd1ffc992e1e8df647c"
+      },
+      {
+        "path": "research/2026-11-25-collar-trace-degree-precision.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ce47e7cd5e81f93384690eda93a329fa34f998a3",
+        "size": 5871,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ce47e7cd5e81f93384690eda93a329fa34f998a3"
+      },
+      {
+        "path": "research/2026-11-25-copy-aware-before-mode-enumeration.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b394923b7a40123a48f12336f5968d53d0237928",
+        "size": 3755,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/b394923b7a40123a48f12336f5968d53d0237928"
+      },
+      {
+        "path": "research/2026-11-25-copy-aware-shuffle-null.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3c2cc57979714b9b811eb955e0bfb39f05a387f",
+        "size": 2966,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d3c2cc57979714b9b811eb955e0bfb39f05a387f"
+      },
+      {
+        "path": "research/2026-11-25-copy-pair-child-fusion.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b739275cfaaa4df7890e056cbc3658feb46adf6",
+        "size": 3138,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/8b739275cfaaa4df7890e056cbc3658feb46adf6"
+      },
+      {
+        "path": "research/2026-11-25-cycle-quartic-identifiability.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d31b5c69d98f0e6db8db9a4b457204f2f08a082c",
+        "size": 5157,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d31b5c69d98f0e6db8db9a4b457204f2f08a082c"
+      },
+      {
+        "path": "research/2026-11-25-degree-65-window-filter.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dcf547e9e9c4b7f44cf8a08c5163fccc86d9bfec",
+        "size": 3363,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/dcf547e9e9c4b7f44cf8a08c5163fccc86d9bfec"
+      },
+      {
+        "path": "research/2026-11-25-diophantine-frequency-guard.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "443d8017adf3403e5578c74edbbc12406f89b4a0",
+        "size": 3374,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/443d8017adf3403e5578c74edbbc12406f89b4a0"
+      },
+      {
+        "path": "research/2026-11-25-erasure-robust-prime-ladders.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4dd1168a8f1d76b6437d6059333181b6b576f101",
+        "size": 3932,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/4dd1168a8f1d76b6437d6059333181b6b576f101"
+      },
+      {
+        "path": "research/2026-11-25-erasure-tolerant-spectral-design.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef014d3f96c8bc91c9e8cef62aeae0400d41d7e3",
+        "size": 4623,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ef014d3f96c8bc91c9e8cef62aeae0400d41d7e3"
+      },
+      {
+        "path": "research/2026-11-25-exact-two-root-mixed-compatibility.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73e469510957e662911d599a212c045aba830b2c",
+        "size": 3473,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/73e469510957e662911d599a212c045aba830b2c"
+      },
+      {
+        "path": "research/2026-11-25-filtered-window-inversion-audit.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38f9065e649302fcca3a84ab98ef002e393c6c22",
+        "size": 4689,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/38f9065e649302fcca3a84ab98ef002e393c6c22"
+      },
+      {
+        "path": "research/2026-11-25-finite-separation-probe-blind-spot.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fceba8fa0c10a4237698759850eabdede634a39b",
+        "size": 5472,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/fceba8fa0c10a4237698759850eabdede634a39b"
+      },
+      {
+        "path": "research/2026-11-25-finite-weil-character-cancellation-tail.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6814acdb4921ce95014e3d50af66a7304b8946dd",
+        "size": 11661,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/6814acdb4921ce95014e3d50af66a7304b8946dd"
+      },
+      {
+        "path": "research/2026-11-25-finite-weil-directional-tail-lower-bound.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "55b33ed686f3a7fc7ec57c86cf00be7e7a9138c8",
+        "size": 14640,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/55b33ed686f3a7fc7ec57c86cf00be7e7a9138c8"
+      },
+      {
+        "path": "research/2026-11-25-finite-weil-intrinsic-signed-tail.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a47180aa733564ab29e6b7da96403cc21d8c17d9",
+        "size": 14179,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a47180aa733564ab29e6b7da96403cc21d8c17d9"
+      },
+      {
+        "path": "research/2026-11-25-finite-weil-parity-tail-at-native-cutoffs.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd90d8d1c401fdc542570a3d2cb937e1dfa78e5c",
+        "size": 10482,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/bd90d8d1c401fdc542570a3d2cb937e1dfa78e5c"
+      },
+      {
+        "path": "research/2026-11-25-fixed-price-formula-hardness.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "369fddd07da1b532c35fe3af814bd829975989af",
+        "size": 4351,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/369fddd07da1b532c35fe3af814bd829975989af"
+      },
+      {
+        "path": "research/2026-11-25-fourier-quotient-chain-ring-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "009d16ed12b22327b37949ccfcbece14c61c0b8c",
+        "size": 4821,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/009d16ed12b22327b37949ccfcbece14c61c0b8c"
+      },
+      {
+        "path": "research/2026-11-25-frequency-quantization.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5fefbaf08671def9698a563da5e2a98519625cbb",
+        "size": 3985,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/5fefbaf08671def9698a563da5e2a98519625cbb"
+      },
+      {
+        "path": "research/2026-11-25-frozen-label-coordinate-copy-packing.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "827c92090f7fb8286a87fd93ae91ddec4a2fc891",
+        "size": 4327,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/827c92090f7fb8286a87fd93ae91ddec4a2fc891"
+      },
+      {
+        "path": "research/2026-11-25-gauge-locality-stability.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f360ed0d47449b2d606c06cb8d8c4eb2c4803b0d",
+        "size": 5323,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/f360ed0d47449b2d606c06cb8d8c4eb2c4803b0d"
+      },
+      {
+        "path": "research/2026-11-25-gct-257-reciprocal-certificate.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ceedededb989d6e2a2ac569656464793e318203",
+        "size": 4968,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/9ceedededb989d6e2a2ac569656464793e318203"
+      },
+      {
+        "path": "research/2026-11-25-gct-reciprocal-cubic-open-family.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0f5d1ed8b37e5975504a2a1f984392c364e10d1",
+        "size": 6287,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/f0f5d1ed8b37e5975504a2a1f984392c364e10d1"
+      },
+      {
+        "path": "research/2026-11-25-hankel-kernel-sharp-repair.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "379557c9caa70ce25a42cb24a95baeb25b7bbde3",
+        "size": 3330,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/379557c9caa70ce25a42cb24a95baeb25b7bbde3"
+      },
+      {
+        "path": "research/2026-11-25-heterogeneous-star-triangle.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a7dd89499d78ff2ff8f27b1c4c56cca3129e70a",
+        "size": 4826,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/0a7dd89499d78ff2ff8f27b1c4c56cca3129e70a"
+      },
+      {
+        "path": "research/2026-11-25-independent-frequency-drift.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33d070180f2e320b245b9ad1b87edf7012dbd021",
+        "size": 3776,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/33d070180f2e320b245b9ad1b87edf7012dbd021"
+      },
+      {
+        "path": "research/2026-11-25-independent-valuation-history-in-horn-counting.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef341e70ef3dae7d74552396eed8d8bc73918ccc",
+        "size": 3572,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ef341e70ef3dae7d74552396eed8d8bc73918ccc"
+      },
+      {
+        "path": "research/2026-11-25-integral-six-party-routing.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fd40c0a092d8fe5dff5d1ce62791d02da19ac163",
+        "size": 4278,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/fd40c0a092d8fe5dff5d1ce62791d02da19ac163"
+      },
+      {
+        "path": "research/2026-11-25-lattice-shared-node-dual-witness.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "695e677df3afba98f186235e443f1ac405a23714",
+        "size": 7327,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/695e677df3afba98f186235e443f1ac405a23714"
+      },
+      {
+        "path": "research/2026-11-25-linked-moment-inversion.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21fa1e74edfb5d39a7f5340f81e303bad2b0e905",
+        "size": 5042,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/21fa1e74edfb5d39a7f5340f81e303bad2b0e905"
+      },
+      {
+        "path": "research/2026-11-25-loop-chain-stable-minimal-probes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d10e78878e8bd7c13a9191605ee56a2461a4f8ac",
+        "size": 4820,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d10e78878e8bd7c13a9191605ee56a2461a4f8ac"
+      },
+      {
+        "path": "research/2026-11-25-loop-sixth-order-conditioning.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77d755494258a6f72b768b637788c00e395a90f3",
+        "size": 4118,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/77d755494258a6f72b768b637788c00e395a90f3"
+      },
+      {
+        "path": "research/2026-11-25-minimal-ring-measurements.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a7dc62013a178373492f1852c2fcde29a4b864d",
+        "size": 4241,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/9a7dc62013a178373492f1852c2fcde29a4b864d"
+      },
+      {
+        "path": "research/2026-11-25-minimal-threshold-erasure-preserver.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f75266cebc71bcbc890993fd844ab03ac6e6f81d",
+        "size": 6425,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/f75266cebc71bcbc890993fd844ab03ac6e6f81d"
+      },
+      {
+        "path": "research/2026-11-25-mst-threshold-lifting-audit.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "977fb256ab861fe7f096e0b8a8eea3b12a2c5b13",
+        "size": 4117,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/977fb256ab861fe7f096e0b8a8eea3b12a2c5b13"
+      },
+      {
+        "path": "research/2026-11-25-multiflavor-common-support-rank.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d15c27be62d816575ffa34741c25e1a567785c1",
+        "size": 7082,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7d15c27be62d816575ffa34741c25e1a567785c1"
+      },
+      {
+        "path": "research/2026-11-25-native-copy-pair-slot-criterion.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d53959775fcffc19b00517d4548d4ec23625ff5",
+        "size": 3369,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/6d53959775fcffc19b00517d4548d4ec23625ff5"
+      },
+      {
+        "path": "research/2026-11-25-newton-mode-budget-controls.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c031d556d892e86e2451a14d38c8b5f4edc8e8fa",
+        "size": 3129,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/c031d556d892e86e2451a14d38c8b5f4edc8e8fa"
+      },
+      {
+        "path": "research/2026-11-25-newton-multi-sample-work.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc9113b0c89260c0dc1c2e7fa0533e9f34b66aed",
+        "size": 2372,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/fc9113b0c89260c0dc1c2e7fa0533e9f34b66aed"
+      },
+      {
+        "path": "research/2026-11-25-newton-nonzero-two-mode-slice.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cc3e516c30b8e3463582aa4761cd388e0074bc61",
+        "size": 2755,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/cc3e516c30b8e3463582aa4761cd388e0074bc61"
+      },
+      {
+        "path": "research/2026-11-25-newton-whole-node-replay.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95fc79f2ce36b6a2b6304fc83840e800dcdf523b",
+        "size": 3056,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/95fc79f2ce36b6a2b6304fc83840e800dcdf523b"
+      },
+      {
+        "path": "research/2026-11-25-noisy-action-fingerprints.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4099bc49fe306da4aa55a3bed93728c7ec8253f3",
+        "size": 3792,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/4099bc49fe306da4aa55a3bed93728c7ec8253f3"
+      },
+      {
+        "path": "research/2026-11-25-nonlinear-star-triangle.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a72286cfe3dad18e1a530f2fe2d4e83f8b45bb0d",
+        "size": 5037,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a72286cfe3dad18e1a530f2fe2d4e83f8b45bb0d"
+      },
+      {
+        "path": "research/2026-11-25-null-polynomial-safe-multipliers.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d9d7c00e4d8fede63f47452b25ac3ac64b11124",
+        "size": 7136,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7d9d7c00e4d8fede63f47452b25ac3ac64b11124"
+      },
+      {
+        "path": "research/2026-11-25-optimal-bandlimited-moment-probes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2ab63cf296c4016eb318cd8c9cea61234447680",
+        "size": 7058,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/b2ab63cf296c4016eb318cd8c9cea61234447680"
+      },
+      {
+        "path": "research/2026-11-25-optimal-direct-moment-filter.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b8b02e61776dde256dadcdad17d3ccbeb877240",
+        "size": 4525,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7b8b02e61776dde256dadcdad17d3ccbeb877240"
+      },
+      {
+        "path": "research/2026-11-25-optimal-four-phase-chords.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3e39c475622f613ef20956bcd297605bcfc2d54a",
+        "size": 5560,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/3e39c475622f613ef20956bcd297605bcfc2d54a"
+      },
+      {
+        "path": "research/2026-11-25-parity-lift-width-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf9d4de5993509bc14e4620f2069ae8cc91db5c1",
+        "size": 2657,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/bf9d4de5993509bc14e4620f2069ae8cc91db5c1"
+      },
+      {
+        "path": "research/2026-11-25-parity-polynomial-tensor-lift.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d08158b4a9ae7bdec42d8effcc38fc3bdfafdbf5",
+        "size": 3475,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d08158b4a9ae7bdec42d8effcc38fc3bdfafdbf5"
+      },
+      {
+        "path": "research/2026-11-25-phase-calibrated-interface.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ebc462cd36bc0986420f2b19f012a4350f377cb",
+        "size": 4705,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/2ebc462cd36bc0986420f2b19f012a4350f377cb"
+      },
+      {
+        "path": "research/2026-11-25-phase-diameter-shortcuts.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb9b104dda9e4599d91c00f828f1227893305e4b",
+        "size": 6540,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/bb9b104dda9e4599d91c00f828f1227893305e4b"
+      },
+      {
+        "path": "research/2026-11-25-phase-hardware-noise-budget.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84e3f203b67a7d6f7a67e180f645cb35968d9b71",
+        "size": 4569,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/84e3f203b67a7d6f7a67e180f645cb35968d9b71"
+      },
+      {
+        "path": "research/2026-11-25-phase-linked-moment-preserving-face.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af870b2ec752d2366007151678ed9ed83b042b0f",
+        "size": 3151,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/af870b2ec752d2366007151678ed9ed83b042b0f"
+      },
+      {
+        "path": "research/2026-11-25-phase-silent-errors.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be1e28c3ed995a16d45d35ddcb4371d75e8b017f",
+        "size": 5723,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/be1e28c3ed995a16d45d35ddcb4371d75e8b017f"
+      },
+      {
+        "path": "research/2026-11-25-phase-third-mass-capacity.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "246ca89237d75de9b17d1155e35649250b285a49",
+        "size": 6524,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/246ca89237d75de9b17d1155e35649250b285a49"
+      },
+      {
+        "path": "research/2026-11-25-phaseless-spectral-noise.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3bf558567414edcf2f995a6fb3e351f724ffe61",
+        "size": 4940,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a3bf558567414edcf2f995a6fb3e351f724ffe61"
+      },
+      {
+        "path": "research/2026-11-25-physical-singular-phase-arc.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1832d2b40279038aaf274794845ef0974a3fc8ed",
+        "size": 2936,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/1832d2b40279038aaf274794845ef0974a3fc8ed"
+      },
+      {
+        "path": "research/2026-11-25-planar-threshold-erasure-and-recourse.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6fa5502182658d484aa95bc138c35245f4261782",
+        "size": 6066,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/6fa5502182658d484aa95bc138c35245f4261782"
+      },
+      {
+        "path": "research/2026-11-25-precision-pruned-boundary-width.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb5117a5c3a5c1ad03c7ebdfb5fd9e5a27b7d925",
+        "size": 3918,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/cb5117a5c3a5c1ad03c7ebdfb5fd9e5a27b7d925"
+      },
+      {
+        "path": "research/2026-11-25-proofatlas-019-critical-collar-roots.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ab0541f771c5e27b9f25797491fc0c7e5ba986b",
+        "size": 5754,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/5ab0541f771c5e27b9f25797491fc0c7e5ba986b"
+      },
+      {
+        "path": "research/2026-11-25-proofatlas-tensor-filter-audit.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "24d9e5610c45aeaf89150a8fcecfed80deb849c4",
+        "size": 4756,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/24d9e5610c45aeaf89150a8fcecfed80deb849c4"
+      },
+      {
+        "path": "research/2026-11-25-proofatlas-two-chord-precision.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de0af4a6f8ace16d580a5fe333a0a2a0761fd0d4",
+        "size": 3690,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/de0af4a6f8ace16d580a5fe333a0a2a0761fd0d4"
+      },
+      {
+        "path": "research/2026-11-25-proofatlas-valuation-dissociation.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "421648bc0793f9282ffccecdd5b4a46c079d5ab5",
+        "size": 3286,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/421648bc0793f9282ffccecdd5b4a46c079d5ab5"
+      },
+      {
+        "path": "research/2026-11-25-psd-common-kernel-midpoint-certificate.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be23443f20fc5d2e94a929025b3ea63f30f7ad27",
+        "size": 2804,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/be23443f20fc5d2e94a929025b3ea63f30f7ad27"
+      },
+      {
+        "path": "research/2026-11-25-quadratic-certificate-transport-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d91db0019e77e0291dd7f88a7811233a3aa057ac",
+        "size": 3361,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d91db0019e77e0291dd7f88a7811233a3aa057ac"
+      },
+      {
+        "path": "research/2026-11-25-quadratic-phase-agnostic-graphs.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0521e4f82975cc16f037aabf7a209ae4de8df3a",
+        "size": 4737,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/f0521e4f82975cc16f037aabf7a209ae4de8df3a"
+      },
+      {
+        "path": "research/2026-11-25-quartic-probe-collision-constants.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7866637da7236176946608de7b5aa1280999ce3a",
+        "size": 6595,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/7866637da7236176946608de7b5aa1280999ce3a"
+      },
+      {
+        "path": "research/2026-11-25-quiver-peirce-partition-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5b15bd1f00b4918fe7a44322ed9742e8e949b2d",
+        "size": 7682,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/d5b15bd1f00b4918fe7a44322ed9742e8e949b2d"
+      },
+      {
+        "path": "research/2026-11-25-rank-one-spectral-denoising-open-basin.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4babd87078e9df4db52c02e0dab4c28a140d6cb9",
+        "size": 7919,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/4babd87078e9df4db52c02e0dab4c28a140d6cb9"
+      },
+      {
+        "path": "research/2026-11-25-read-caps-weighted-formulas.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a34820104aed79daffe82c40d8e3cfc85529b932",
+        "size": 4153,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a34820104aed79daffe82c40d8e3cfc85529b932"
+      },
+      {
+        "path": "research/2026-11-25-rh-determinant-slope-obligation.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dbdd596c7ba5ea4ab38f20dfe0ee9d3c98ec552b",
+        "size": 7215,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/dbdd596c7ba5ea4ab38f20dfe0ee9d3c98ec552b"
+      },
+      {
+        "path": "research/2026-11-25-ring-product-graph.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b98bda8572ad7dd833d7d93e5bb640d7cc73aa04",
+        "size": 5181,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/b98bda8572ad7dd833d7d93e5bb640d7cc73aa04"
+      },
+      {
+        "path": "research/2026-11-25-robust-cycle-signs.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd0a169d6b4c35de7ba2f2c8932e0fe988374f50",
+        "size": 3862,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/cd0a169d6b4c35de7ba2f2c8932e0fe988374f50"
+      },
+      {
+        "path": "research/2026-11-25-saturated-nonlinear-tree-inverse.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "837d77c800f83f91ca76bf21a2fff13a036fbb9b",
+        "size": 4851,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/837d77c800f83f91ca76bf21a2fff13a036fbb9b"
+      },
+      {
+        "path": "research/2026-11-25-seedless-spectral-graphs.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37a48f1a90897ce1e379f354e5fac5d5fd47aa80",
+        "size": 5001,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/37a48f1a90897ce1e379f354e5fac5d5fd47aa80"
+      },
+      {
+        "path": "research/2026-11-25-self-calibrating-spectral-chain.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0497a17c42d0068c095ca1f2475a6de0357dc3f",
+        "size": 5083,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/b0497a17c42d0068c095ca1f2475a6de0357dc3f"
+      },
+      {
+        "path": "research/2026-11-25-smith-profile-composition-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b759841b7a5889af27b0cc17bd21a30408fd612",
+        "size": 2827,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/8b759841b7a5889af27b0cc17bd21a30408fd612"
+      },
+      {
+        "path": "research/2026-11-25-spherical-terrace-locality-audit.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab0a86c55acb55759f8ea83d521d2fe652d1447c",
+        "size": 4035,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ab0a86c55acb55759f8ea83d521d2fe652d1447c"
+      },
+      {
+        "path": "research/2026-11-25-spherical-terrace-optimal-order.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "85d670e50058f8a6ca1c45445d9a5010d15d517e",
+        "size": 4734,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/85d670e50058f8a6ca1c45445d9a5010d15d517e"
+      },
+      {
+        "path": "research/2026-11-25-stable-matroid-union-preserver.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f8e39bdacd6fb9c3737d1ab3b871d4126636eba",
+        "size": 5296,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/6f8e39bdacd6fb9c3737d1ab3b871d4126636eba"
+      },
+      {
+        "path": "research/2026-11-25-star-mesh-interaction-order.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2819fd8bce9108f4da8621c420b1239e21d66cac",
+        "size": 4850,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/2819fd8bce9108f4da8621c420b1239e21d66cac"
+      },
+      {
+        "path": "research/2026-11-25-tame-collar-obstruction-restriction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81ee4e62fb138853b762ed86911157e1e38981c0",
+        "size": 7908,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/81ee4e62fb138853b762ed86911157e1e38981c0"
+      },
+      {
+        "path": "research/2026-11-25-tapered-hermite-exact-precision.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ebe8a43ef7421177e8e6b2dee490336215b7768",
+        "size": 3101,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/8ebe8a43ef7421177e8e6b2dee490336215b7768"
+      },
+      {
+        "path": "research/2026-11-25-tapered-hermite-matched-replay.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7e2bf4fadea6e72e440bdb777f8fabb5e4e49f4",
+        "size": 2386,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/a7e2bf4fadea6e72e440bdb777f8fabb5e4e49f4"
+      },
+      {
+        "path": "research/2026-11-25-tensor-participation-noise-tradeoff.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8047a8971be0f99a45f4f73472f284aa99e64e7f",
+        "size": 4853,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/8047a8971be0f99a45f4f73472f284aa99e64e7f"
+      },
+      {
+        "path": "research/2026-11-25-third-mass-normal-obstruction.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a31bdcacae2041c8f7391c2c51e5df93e9ed650",
+        "size": 6492,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/6a31bdcacae2041c8f7391c2c51e5df93e9ed650"
+      },
+      {
+        "path": "research/2026-11-25-three-sparse-erasure-boundary.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec5969cffa832be192efe748b060cde2b7a089aa",
+        "size": 5400,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/ec5969cffa832be192efe748b060cde2b7a089aa"
+      },
+      {
+        "path": "research/2026-11-25-trace-preserving-psd-kernel-distance.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03c706459e13f8a6739023c41e267073381ae44e",
+        "size": 2994,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/03c706459e13f8a6739023c41e267073381ae44e"
+      },
+      {
+        "path": "research/2026-11-25-unequal-residue-support-threshold.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "91abbaa72ebd5588a831e8ff3b4912a345fe9dd7",
+        "size": 3286,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/91abbaa72ebd5588a831e8ff3b4912a345fe9dd7"
+      },
+      {
+        "path": "research/2026-11-25-valuation-history-scheduling.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a823202a6c25b7d6ed5c0e627a08ff9339c8f1f",
+        "size": 3692,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/2a823202a6c25b7d6ed5c0e627a08ff9339c8f1f"
+      },
+      {
+        "path": "research/2026-11-25-window-filter-degree-frontier.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2194a99cb76688b6714df2f6c3ddda7faed93fbd",
+        "size": 4017,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/2194a99cb76688b6714df2f6c3ddda7faed93fbd"
+      },
+      {
+        "path": "research/2026-11-25-window-moment-noise-redundancy.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ca04e8a101900567dcc593385f4aeed554b1605",
+        "size": 6636,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/4ca04e8a101900567dcc593385f4aeed554b1605"
+      },
+      {
+        "path": "research/2026-11-25-wire-motif-cancellation-budget.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fd613e4f64872a75d542d1dbd156ba2a5cd695da",
+        "size": 4033,
+        "url": "https://api.github.com/repos/etocore/math-dot/git/blobs/fd613e4f64872a75d542d1dbd156ba2a5cd695da"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "repo": "spectral-witness",
+    "branch": "research/seesaw-two-tower-resolution",
+    "commit": "bc46940c978ae78ec6cac09da2954d6879c94c77",
+    "sha": "bc46940c978ae78ec6cac09da2954d6879c94c77",
+    "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/bc46940c978ae78ec6cac09da2954d6879c94c77",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fa4637f95a7cbef158bdb3c987e64f21ce4de0b2",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/fa4637f95a7cbef158bdb3c987e64f21ce4de0b2"
+      },
+      {
+        "path": ".github/workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "768e9c29f190f5a9276d90cfcbd29d5865e33646",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/768e9c29f190f5a9276d90cfcbd29d5865e33646"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d6183d18e1b5f432fd529d6bede17105cade221",
+        "size": 1854,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d6183d18e1b5f432fd529d6bede17105cade221"
+      },
+      {
+        "path": ".github/workflows/eft-crossing.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa44edb188463c30501839a7c491328499087dc8",
+        "size": 1383,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/aa44edb188463c30501839a7c491328499087dc8"
+      },
+      {
+        "path": ".github/workflows/seesaw-inverse.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05fa7ae3e6d6f3d636e3916cbabf04096d90bd3c",
+        "size": 703,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/05fa7ae3e6d6f3d636e3916cbabf04096d90bd3c"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78cb9436673cbba2bb00dab0dcc67c5a24ee103f",
+        "size": 90,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/78cb9436673cbba2bb00dab0dcc67c5a24ee103f"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d35a9f0097e6a86f60640cebdf0d9db9caa714b",
+        "size": 1150,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1d35a9f0097e6a86f60640cebdf0d9db9caa714b"
+      },
+      {
+        "path": "Audit.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "304ed7164c8c847ee4ef1dd7c98f4d814d2377fe",
+        "size": 3709,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/304ed7164c8c847ee4ef1dd7c98f4d814d2377fe"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8",
+        "size": 5185,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/05a7f8c2cb0ae7c0d766325a6b45b29fe30375e8"
+      },
+      {
+        "path": "SpectralWitness.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e438a532e5954a08785b4234dc41e5859bf91d24",
+        "size": 679,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e438a532e5954a08785b4234dc41e5859bf91d24"
+      },
+      {
+        "path": "SpectralWitness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92c35f2e86cd37b0c112733b7ce6560cee8bb089",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/92c35f2e86cd37b0c112733b7ce6560cee8bb089"
+      },
+      {
+        "path": "SpectralWitness/Compression.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4043616709ffbe901a135925712eb6e21ce58c2d",
+        "size": 1835,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4043616709ffbe901a135925712eb6e21ce58c2d"
+      },
+      {
+        "path": "SpectralWitness/Examples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81e384272581bb23baca86803545c246945ce2fe",
+        "size": 1133,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/81e384272581bb23baca86803545c246945ce2fe"
+      },
+      {
+        "path": "SpectralWitness/PencilRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23095d3038aa26e14ced30f409c9a33146a0f4a6",
+        "size": 3148,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/23095d3038aa26e14ced30f409c9a33146a0f4a6"
+      },
+      {
+        "path": "SpectralWitness/Perturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4a811d2c13005c445fa5019636c0849429cdff1",
+        "size": 3496,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/a4a811d2c13005c445fa5019636c0849429cdff1"
+      },
+      {
+        "path": "SpectralWitness/Quadratic.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f84e75a36f62d35ec050308e7b0b0579b798ec75",
+        "size": 3367,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f84e75a36f62d35ec050308e7b0b0579b798ec75"
+      },
+      {
+        "path": "SpectralWitness/QuadraticRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1672e45d58152e4ebfaccaca583112d5bb348389",
+        "size": 3433,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1672e45d58152e4ebfaccaca583112d5bb348389"
+      },
+      {
+        "path": "SpectralWitness/QuadraticWitnessRoots.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fd97081ffebbdbf6112b735930f60ebf049cbcb",
+        "size": 3265,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1fd97081ffebbdbf6112b735930f60ebf049cbcb"
+      },
+      {
+        "path": "SpectralWitness/RawCertificateExamples.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370f2b9055c1794faf42f0b97dd6283f7099b7d4",
+        "size": 4136,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/370f2b9055c1794faf42f0b97dd6283f7099b7d4"
+      },
+      {
+        "path": "SpectralWitness/RawHankel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da",
+        "size": 2556,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ab0b7d8aff1961a83b3fbf4fe4d27ed9d44a20da"
+      },
+      {
+        "path": "SpectralWitness/RawTwoChannel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "023611bf3722df2ff00b6a6ed22d98f365fd4880",
+        "size": 7455,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/023611bf3722df2ff00b6a6ed22d98f365fd4880"
+      },
+      {
+        "path": "SpectralWitness/Symmetric2.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5e6f98f73e5041a1e947ad24367b9a73725784",
+        "size": 6683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fc5e6f98f73e5041a1e947ad24367b9a73725784"
+      },
+      {
+        "path": "SpectralWitness/TwoChannelCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c47909748d1734360d9612702eca851af7637f99",
+        "size": 7459,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c47909748d1734360d9612702eca851af7637f99"
+      },
+      {
+        "path": "SpectralWitness/TwoState.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3c410aeb909484edce4ec525e55c49163995fc3",
+        "size": 6970,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c3c410aeb909484edce4ec525e55c49163995fc3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateCertificate.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebc336de91bcad38c5159acd034c10831d966ba6",
+        "size": 8398,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ebc336de91bcad38c5159acd034c10831d966ba6"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePairing.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b6fb6de05789588e7372f4be5637abdaa9eeb0c",
+        "size": 5973,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b6fb6de05789588e7372f4be5637abdaa9eeb0c"
+      },
+      {
+        "path": "SpectralWitness/TwoStatePerturbation.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97d8d8e40a832e0b2df175024e0e8fe1262202d3",
+        "size": 3012,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/97d8d8e40a832e0b2df175024e0e8fe1262202d3"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRawModel.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a0f01910e33517d035cbd47f3baa6b6cff4f672",
+        "size": 5049,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7a0f01910e33517d035cbd47f3baa6b6cff4f672"
+      },
+      {
+        "path": "SpectralWitness/TwoStateRoot.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb",
+        "size": 4418,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dd445eddd3ae7a1842d1c12eb5aeb2667f4c3dfb"
+      },
+      {
+        "path": "SpectralWitness/VerifiedRank.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41e3726b39f888ac45dd9d0bc5b40fd2df9caae1",
+        "size": 1537,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/41e3726b39f888ac45dd9d0bc5b40fd2df9caae1"
+      },
+      {
+        "path": "certificates",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "33bb0e31ec075402492c0ad5c77eae9c409762ca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/33bb0e31ec075402492c0ad5c77eae9c409762ca"
+      },
+      {
+        "path": "certificates/legacy_two_channel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "540b40ce8c19e6160fd82b4c78300bac7f65562b",
+        "size": 2087,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/540b40ce8c19e6160fd82b4c78300bac7f65562b"
+      },
+      {
+        "path": "certificates/two_state_demo.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b7a7346f4909f7484c6fee86f09266d44e73988",
+        "size": 569,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1b7a7346f4909f7484c6fee86f09266d44e73988"
+      },
+      {
+        "path": "certificates/two_state_sheared.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2",
+        "size": 565,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0c0ac23bfc47b69bad48c7e72108c178d5fe5dc2"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "798b74594674655af49e817f81e2d03e55d7ec99",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/798b74594674655af49e817f81e2d03e55d7ec99"
+      },
+      {
+        "path": "docs/CERTIFICATE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b",
+        "size": 3681,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d69e791fd80a70d3c2a62dacc469cdf3e43c9b8b"
+      },
+      {
+        "path": "docs/CLAIMS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "131492b70ab6009a3950bf80a9db89701b79e761",
+        "size": 2466,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/131492b70ab6009a3950bf80a9db89701b79e761"
+      },
+      {
+        "path": "docs/PROVENANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11",
+        "size": 1707,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f51ddcd3534fc61c39ddab9ffecb1bb1ea3cba11"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37ecb1ee090ee907c511fef7177056fc2c3fab10",
+        "size": 3127,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/37ecb1ee090ee907c511fef7177056fc2c3fab10"
+      },
+      {
+        "path": "docs/TRUST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "265d5d5c5639e4537fb015277655b45f62efff51",
+        "size": 4972,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/265d5d5c5639e4537fb015277655b45f62efff51"
+      },
+      {
+        "path": "lake-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613451bff917e8e85b5cea7d92cda329ec8688cd",
+        "size": 2711,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/613451bff917e8e85b5cea7d92cda329ec8688cd"
+      },
+      {
+        "path": "lakefile.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43557ea0a52be7fe24a29ba5af429280221c7cc7",
+        "size": 259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/43557ea0a52be7fe24a29ba5af429280221c7cc7"
+      },
+      {
+        "path": "lean-toolchain",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b61957be5f4986fcc464cb4f62322f2d6ca3dfc",
+        "size": 25,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2b61957be5f4986fcc464cb4f62322f2d6ca3dfc"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4",
+        "size": 390,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/5b8e3f4f41ecf2bee079933592e3c8e3ed45cef4"
+      },
+      {
+        "path": "research",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bfaafd156ede0ef7e2bafc0a6b353760dae4cd71",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/bfaafd156ede0ef7e2bafc0a6b353760dae4cd71"
+      },
+      {
+        "path": "research/eft_crossing",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "af6f5aee83809170e1853c202065f1509931c29a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/af6f5aee83809170e1853c202065f1509931c29a"
+      },
+      {
+        "path": "research/eft_crossing/AMPLITUDE_UNITARITY_AUDIT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1567849d0be5d6a812f7c11d3247a7bd750b108",
+        "size": 16778,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/f1567849d0be5d6a812f7c11d3247a7bd750b108"
+      },
+      {
+        "path": "research/eft_crossing/COMMON_SPECTATOR_DISPERSION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2071390668961d7b22cc7656b41c722dde41f03b",
+        "size": 17512,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2071390668961d7b22cc7656b41c722dde41f03b"
+      },
+      {
+        "path": "research/eft_crossing/DISPERSIVE_EXTENSION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50c6702de55dd0dc3a9ba8fb055b5bcc1ec7d550",
+        "size": 4228,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50c6702de55dd0dc3a9ba8fb055b5bcc1ec7d550"
+      },
+      {
+        "path": "research/eft_crossing/EVEN_JET_HIERARCHY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11de1a86305deb708afe8e8b1dbf1f4d2a4a3b12",
+        "size": 8381,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/11de1a86305deb708afe8e8b1dbf1f4d2a4a3b12"
+      },
+      {
+        "path": "research/eft_crossing/FOURTH_JET_THEOREM.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ff0137e8d75fe16a7fe71e5a595d630f596ba88",
+        "size": 8979,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/1ff0137e8d75fe16a7fe71e5a595d630f596ba88"
+      },
+      {
+        "path": "research/eft_crossing/LIGHT_CUT_CALCULATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec8150d5e450c665efcd8e25fe5ccc88ca9e0c40",
+        "size": 14618,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/ec8150d5e450c665efcd8e25fe5ccc88ca9e0c40"
+      },
+      {
+        "path": "research/eft_crossing/MATRIX_JET_HIERARCHY.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50d1af9b5edb43258def53d28d0d659cdb53a263",
+        "size": 7948,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/50d1af9b5edb43258def53d28d0d659cdb53a263"
+      },
+      {
+        "path": "research/eft_crossing/MULTISTATE_LOWER_BOUND.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8ad2a3129ec8dd13b0d8465122184ec77ab8838",
+        "size": 17554,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d8ad2a3129ec8dd13b0d8465122184ec77ab8838"
+      },
+      {
+        "path": "research/eft_crossing/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03dbde45b0bf40031716c5e2125b4b485d54e756",
+        "size": 4533,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/03dbde45b0bf40031716c5e2125b4b485d54e756"
+      },
+      {
+        "path": "research/eft_crossing/RESEARCH.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e26820b9da3193f08a92e68b132b480810205a48",
+        "size": 15117,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e26820b9da3193f08a92e68b132b480810205a48"
+      },
+      {
+        "path": "research/eft_crossing/amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f2ef577463f9eb019e0cfc5195ddc7ff499db77",
+        "size": 13054,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3f2ef577463f9eb019e0cfc5195ddc7ff499db77"
+      },
+      {
+        "path": "research/eft_crossing/dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2eb80d6dc0692e057ce1ffbfcd0132e665e133fe",
+        "size": 6667,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/2eb80d6dc0692e057ce1ffbfcd0132e665e133fe"
+      },
+      {
+        "path": "research/eft_crossing/independent_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62981a739f11deab6848f7d123c2d48789aa67ee",
+        "size": 2620,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/62981a739f11deab6848f7d123c2d48789aa67ee"
+      },
+      {
+        "path": "research/eft_crossing/light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1c6ad09f7ca51f383b983695d9db70987dce6a1",
+        "size": 12172,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e1c6ad09f7ca51f383b983695d9db70987dce6a1"
+      },
+      {
+        "path": "research/eft_crossing/matching.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ecbe8e15048d7ce659d35a3848f1e1c9372bf10",
+        "size": 7852,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7ecbe8e15048d7ce659d35a3848f1e1c9372bf10"
+      },
+      {
+        "path": "research/eft_crossing/multistate_lower.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f53ab5b2734d6b57ae10560a9d8f8657f6b04b9",
+        "size": 8928,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4f53ab5b2734d6b57ae10560a9d8f8657f6b04b9"
+      },
+      {
+        "path": "research/eft_crossing/run_amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3268623a6c5cea9aa7ceb4bab8b6944d761db757",
+        "size": 6824,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3268623a6c5cea9aa7ceb4bab8b6944d761db757"
+      },
+      {
+        "path": "research/eft_crossing/run_benchmark.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ab8aa143aaff55e32a581f82543b811555c87f8",
+        "size": 2583,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9ab8aa143aaff55e32a581f82543b811555c87f8"
+      },
+      {
+        "path": "research/eft_crossing/run_dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0703159bed8dcf697246ec6bc3e4681305190291",
+        "size": 3297,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0703159bed8dcf697246ec6bc3e4681305190291"
+      },
+      {
+        "path": "research/eft_crossing/run_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e9eadb849c3f31e20a4410f47eb1bc2135fe767",
+        "size": 6953,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7e9eadb849c3f31e20a4410f47eb1bc2135fe767"
+      },
+      {
+        "path": "research/eft_crossing/run_multistate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc9d81f850f833327ab0980258ccff88023e282f",
+        "size": 2749,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/dc9d81f850f833327ab0980258ccff88023e282f"
+      },
+      {
+        "path": "research/eft_crossing/test_amplitude_unitarity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53b0dd51704d4a4a26b92d0bf6b8a05fad5c9df3",
+        "size": 11158,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/53b0dd51704d4a4a26b92d0bf6b8a05fad5c9df3"
+      },
+      {
+        "path": "research/eft_crossing/test_dispersion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30bdcc0f4da6c38da31ebce3f22bfb1439b3d059",
+        "size": 6259,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/30bdcc0f4da6c38da31ebce3f22bfb1439b3d059"
+      },
+      {
+        "path": "research/eft_crossing/test_even_jet_hierarchy.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7faec9725445d3ccb65419f8961c0988268d01f",
+        "size": 3094,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e7faec9725445d3ccb65419f8961c0988268d01f"
+      },
+      {
+        "path": "research/eft_crossing/test_fourth_jet.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49750d87f004a2c46e371c824d595bf2ae46674d",
+        "size": 2527,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/49750d87f004a2c46e371c824d595bf2ae46674d"
+      },
+      {
+        "path": "research/eft_crossing/test_light_cut.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b2f696e802f02f54e812b3334e47d24b75e1a20",
+        "size": 7683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/4b2f696e802f02f54e812b3334e47d24b75e1a20"
+      },
+      {
+        "path": "research/eft_crossing/test_matching.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "808d6ad0c23d5968ad2512cc4dcc50f7439d2df0",
+        "size": 8517,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/808d6ad0c23d5968ad2512cc4dcc50f7439d2df0"
+      },
+      {
+        "path": "research/eft_crossing/test_matrix_jet_hierarchy.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9631ee25661fdfefbd04375b5b574a2b9dd482ca",
+        "size": 4770,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/9631ee25661fdfefbd04375b5b574a2b9dd482ca"
+      },
+      {
+        "path": "research/eft_crossing/test_multistate_lower.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "395e2d4edf01e0b255e60bed31dea4314ff99dbb",
+        "size": 10190,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/395e2d4edf01e0b255e60bed31dea4314ff99dbb"
+      },
+      {
+        "path": "research/seesaw_inverse",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "21591e7504fb64bc7a60d95018cebe07a8c56bdb",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/21591e7504fb64bc7a60d95018cebe07a8c56bdb"
+      },
+      {
+        "path": "research/seesaw_inverse/MULTIFLAVOR_PROJECTION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1b6067ea649bde1de1825e2ab9f032659e8de41",
+        "size": 5452,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d1b6067ea649bde1de1825e2ab9f032659e8de41"
+      },
+      {
+        "path": "research/seesaw_inverse/PHASE_LINKED_SUPPORT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3903f8b592843b18461dad7fca363a8978f2e037",
+        "size": 15416,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/3903f8b592843b18461dad7fca363a8978f2e037"
+      },
+      {
+        "path": "research/seesaw_inverse/PHASE_ROBUST_SUPPORT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87faf104288120350388273ab4e8b1366de05eae",
+        "size": 7034,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/87faf104288120350388273ab4e8b1366de05eae"
+      },
+      {
+        "path": "research/seesaw_inverse/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9a618933f29bc494c879d5dc06bd122bb77d490",
+        "size": 4635,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/a9a618933f29bc494c879d5dc06bd122bb77d490"
+      },
+      {
+        "path": "research/seesaw_inverse/paired_phase.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc57fa011543b7359067f6da7686beb592e23ec9",
+        "size": 8385,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fc57fa011543b7359067f6da7686beb592e23ec9"
+      },
+      {
+        "path": "research/seesaw_inverse/run_paired_phase.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e154eced8000567899bb827a24536e0db8b0aeda",
+        "size": 4067,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/e154eced8000567899bb827a24536e0db8b0aeda"
+      },
+      {
+        "path": "research/seesaw_inverse/seesaw_resolution.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "000b23e2d3d30ce34f7aa8a4e711d2d921eccc99",
+        "size": 6342,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/000b23e2d3d30ce34f7aa8a4e711d2d921eccc99"
+      },
+      {
+        "path": "research/seesaw_inverse/test_paired_phase.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d609786bae03193151533fd84eaf05fa823317e",
+        "size": 10145,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/7d609786bae03193151533fd84eaf05fa823317e"
+      },
+      {
+        "path": "research/seesaw_inverse/test_seesaw_resolution.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4c5206969a9e9d5cf6fd86dd53161893cc18d73",
+        "size": 5947,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/c4c5206969a9e9d5cf6fd86dd53161893cc18d73"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d6c8b89aa0866e80f0250d9f7484e866adda638e",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d6c8b89aa0866e80f0250d9f7484e866adda638e"
+      },
+      {
+        "path": "scripts/check_axioms.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f7345616ce75422317d08fe71a337e0bc21eb2",
+        "size": 2905,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/d2f7345616ce75422317d08fe71a337e0bc21eb2"
+      },
+      {
+        "path": "scripts/emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "223aa543abec42d5b577ca1457daf6165b90f6e8",
+        "size": 7295,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/223aa543abec42d5b577ca1457daf6165b90f6e8"
+      },
+      {
+        "path": "scripts/verify_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9",
+        "size": 267,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/fb10edec17c8ebdd31c9f4ee1a2fc0fb6dd846e9"
+      },
+      {
+        "path": "src",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4dcb9af0540f2384ff73258dbe4bf2c45e94bca",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d4dcb9af0540f2384ff73258dbe4bf2c45e94bca"
+      },
+      {
+        "path": "src/spectral_witness",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/d1081f2d50e1ea92f63ed6f623c0aa4e06fef91a"
+      },
+      {
+        "path": "src/spectral_witness/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4",
+        "size": 234,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/8f3adc1ed1a091f9702a04cd98f68d2c3d757bf4"
+      },
+      {
+        "path": "src/spectral_witness/__main__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "594920c90c5d75c71c790fdeeeb5b73fdf9258b5",
+        "size": 734,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/594920c90c5d75c71c790fdeeeb5b73fdf9258b5"
+      },
+      {
+        "path": "src/spectral_witness/checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a2efb6e630485d9b32f66d8cc48c76555205ac",
+        "size": 6135,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/06a2efb6e630485d9b32f66d8cc48c76555205ac"
+      },
+      {
+        "path": "src/spectral_witness/exact.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "47578ead7e73319c27b0885e096a6590b2a2d70b",
+        "size": 2683,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/47578ead7e73319c27b0885e096a6590b2a2d70b"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "17c90b7e2c17d683cb7076cfdd5b413a580dbf61",
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/trees/17c90b7e2c17d683cb7076cfdd5b413a580dbf61"
+      },
+      {
+        "path": "tests/test_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edb4e362a25f01e6e010f3f5638bb68379f72bfd",
+        "size": 3391,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/edb4e362a25f01e6e010f3f5638bb68379f72bfd"
+      },
+      {
+        "path": "tests/test_checker.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcaa53fbd68b8c7ac686e6a3f183636571b7169",
+        "size": 8546,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/0dcaa53fbd68b8c7ac686e6a3f183636571b7169"
+      },
+      {
+        "path": "tests/test_emit_lean_certificate.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69aa2179abfec7bcab24b83e64c3b30a410ca344",
+        "size": 3431,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/69aa2179abfec7bcab24b83e64c3b30a410ca344"
+      },
+      {
+        "path": "tests/test_reference_metric.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57ed7dd0cb3fca528d644847930f4bcdb66d4cd4",
+        "size": 2898,
+        "url": "https://api.github.com/repos/etocore/spectral-witness/git/blobs/57ed7dd0cb3fca528d644847930f4bcdb66d4cd4"
+      }
+    ],
+    "truncated": false
+  }
+]

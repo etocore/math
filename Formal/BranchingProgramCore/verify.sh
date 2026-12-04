@@ -5,7 +5,7 @@ if ! command -v lake >/dev/null 2>&1; then
   echo 'BLOCKED: lake not installed. Install Elan and the pinned Lean toolchain.' >&2
   exit 127
 fi
-if grep -En '\b(sorry|admit|sorryAx|native_decide)\b|^[[:space:]]*axiom\b' BranchingProgramCore.lean StructuralPaths.lean SingleCut.lean PositiveException.lean; then
+if grep -En '\b(sorry|admit|sorryAx|native_decide)\b|^[[:space:]]*axiom\b' BranchingProgramCore.lean StructuralPaths.lean SingleCut.lean PositiveException.lean QuadraticRectangle.lean; then
   echo 'Forbidden proof shortcut in source.' >&2
   exit 1
 fi

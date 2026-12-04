@@ -70,30 +70,48 @@ theorem pivotMaskVolume_scaled_le (U I : Finset V) (h z : ℕ)
       intro M _
       by_cases hm : M.card ≤ h <;> simp [hm]
 
-/-- The exact 10500-coordinate certificate is obtained by repeating
-a small block 100 times, avoiding a giant normalization proof. -/
+/-- Amplify a small ratio certificate using only symbolic arithmetic.
+The variable bases prevent simplification from expanding large powers. -/
+private theorem amplify_ratio_shift
+    (a b c d e : ℕ) (p q u k j P Q U v J E : ℕ)
+    (ha : 0 < a) (hp : p*k=P) (hq : q*k=Q) (hu : u*k=U)
+    (he : e=2^v) (hshift : j+v*U=J+v*E)
+    (hs : a*b^p*c^q ≤ d*e^u)
+    (hc : d^k ≤ 2^j*a^k) :
+    b^P*c^Q ≤ 2^J*e^E := by
+  have hk : a^k*b^P*c^Q ≤ d^k*e^U := by
+    have hh := pow_le_pow_left' hs k
+    simpa only [mul_pow, ← pow_mul,hp,hq,hu] using hh
+  have hscaled : a^k*(b^P*c^Q) ≤ a^k*(2^j*e^U) := by
+    calc
+      _ = a^k*b^P*c^Q := by ac_rfl
+      _ ≤ d^k*e^U := hk
+      _ ≤ (2^j*a^k)*e^U := Nat.mul_le_mul_right _ hc
+      _ = _ := by ac_rfl
+  have h : b^P*c^Q ≤ 2^j*e^U := by
+    by_contra! hn
+    exact (not_lt_of_ge hscaled) (Nat.mul_lt_mul_of_pos_left hn (pow_pos ha _))
+  have hfinal : (2 : ℕ)^j*e^U = 2^J*e^E := by
+    simp only [he, ← pow_mul, ← pow_add,hshift]
+  exact h.trans (le_of_eq hfinal)
+
+/-- The 10500-coordinate certificate is obtained from two small exact
+integer comparisons and the symbolic amplification lemma. -/
 theorem pivot_volume_block_certificate :
     (514 : ℕ)^500 * 513^10000 ≤ 2^220 * 512^10479 := by
   have hs : (2000 : ℕ)*514^5*513^100 ≤ 2479*512^105 := by norm_num
-  have hp : (2000 : ℕ)^100*514^500*513^10000 ≤ 2479^100*512^10500 := by
-    simpa only [mul_pow, ← pow_mul, show (5:ℕ)*100=500 by decide,
-      show (100:ℕ)*100=10000 by decide, show (105:ℕ)*100=10500 by decide]
-      using (pow_le_pow_left' hs 100)
   have hc : (2479 : ℕ)^100 ≤ 2^31*2000^100 := by norm_num
-  have hscaled : (2000 : ℕ)^100 * (514^500*513^10000) ≤
-      2000^100 * (2^31*512^10500) := by
-    calc
-      _ = 2000^100*514^500*513^10000 := by ac_rfl
-      _ ≤ 2479^100*512^10500 := hp
-      _ ≤ (2^31*2000^100)*512^10500 := Nat.mul_le_mul_right _ hc
-      _ = _ := by ac_rfl
-  have h : (514 : ℕ)^500*513^10000 ≤ 2^31*512^10500 := by
-    by_contra! hn
-    exact (not_lt_of_ge hscaled) (Nat.mul_lt_mul_of_pos_left hn (by positivity))
-  have he : (2 : ℕ)^31*512^10500 = 2^220*512^10479 := by
-    rw [show (512 : ℕ) = 2^9 by norm_num]
-    simp only [← pow_mul, ← pow_add]
-  exact h.trans (le_of_eq he)
+  exact amplify_ratio_shift 2000 514 513 2479 512
+    5 100 105 100 31 500 10000 10500 9 220 10479
+    (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) hs hc
+
+/-- Raise a product inequality to an arbitrary power without simplifying
+any of the concrete bases or block exponents. -/
+private theorem repeat_product_certificate
+    (a b c d p q r s t : ℕ) (h : a^p*b^q ≤ c^r*d^s) :
+    a^(p*t)*b^(q*t) ≤ c^(r*t)*d^(s*t) := by
+  simpa only [mul_pow, ← pow_mul] using (pow_le_pow_left' h t)
 
 /-- Each balanced shore with 500t marked pivots and at most 21t
 exceptions has weighted volume at most 2^(220t). -/
@@ -109,9 +127,9 @@ theorem pivotMaskVolume_degree_six_block (U I : Finset V) (t h : ℕ)
   rw [hinter,hIc,hdiff] at hvol
   change (512 : ℕ)^(U.card-h) * pivotMaskVolume U I h ≤
     514^(500*t)*513^(10000*t) at hvol
-  have hp : ((514 : ℕ)^500*513^10000)^t ≤ (2^220*512^10479)^t :=
-    pow_le_pow_left' pivot_volume_block_certificate t
-  simp only [mul_pow, ← pow_mul] at hp
+  have hp : (514 : ℕ)^(500*t)*513^(10000*t) ≤ 2^(220*t)*512^(10479*t) :=
+    repeat_product_certificate 514 513 2 512 500 10000 220 10479 t
+      pivot_volume_block_certificate
   have he : 10479*t ≤ U.card-h := by omega
   have hz : (512 : ℕ)^(10479*t) ≤ 512^(U.card-h) :=
     pow_le_pow_right' (by decide : 1 ≤ (512 : ℕ)) he

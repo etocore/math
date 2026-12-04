@@ -23,3 +23,7 @@ QuadraticRectangle.lean adds eight candidate theorems, including the finite-dime
 ## Concrete graph quadratic bridge
 
 PR #4 passed all 43 audits in [run 47264027870](https://github.com/etocore/math/actions/runs/47264027870) and was merged. GraphQuadratic.lean now proposes ten additional audited theorems. It uses an edge-once coefficient matrix (the symmetric quadratic expression would vanish in characteristic two). See CENTERED_CUT_RANK.md for the stronger written degree-six rank estimate and the exact 0.1% baseline-one target. The graph spectral estimate, acceptance density and final aggregation are not yet kernel-verified. Do not equate the 53-theorem audit target with verification of the full exponential theorem.
+
+## Complementary rank and weighted fibers
+
+ComplementaryRank.lean adds eight candidate declarations to the 53-theorem baseline. The retained and inverse-complement kernels are explicitly linearly equivalent, giving the additive rank identity over arbitrary fields. Weighted fiber summation and pivot-mask products have separate explicit premises. This does not yet connect the fixed-coordinate graph rectangle bound to those premises, formalize the binomial expression, or prove the full weighted NBP theorem. All 61 named audits must pass; PR #6 remains separate.

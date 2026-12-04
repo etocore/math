@@ -30,15 +30,15 @@ theorem symmetric_zero_sum_eigen_bound
   classical
   let n := Module.finrank ℝ (EuclideanSpace ℝ V)
   let b := hT.eigenvectorBasis (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n)
-  let λ := hT.eigenvalues (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n)
-  have hdiag (i : Fin n) : b.repr (T x) i = λ i * b.repr x i :=
+  let eig := hT.eigenvalues (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n)
+  have hdiag (i : Fin n) : b.repr (T x) i = eig i * b.repr x i :=
     hT.eigenvectorBasis_apply_self_apply
       (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n) x i
   have hterm (i : Fin n) : (b.repr (T x) i)^2 ≤ K * (b.repr x i)^2 := by
-    have he : T (b i) = λ i • b i :=
+    have he : T (b i) = eig i • b i :=
       hT.apply_eigenvectorBasis
         (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n) i
-    rcases hλ (λ i) (b i) he with hgood | ⟨c,hc⟩
+    rcases hλ (eig i) (b i) he with hgood | ⟨c,hc⟩
     · rw [hdiag,mul_pow]
       exact mul_le_mul_of_nonneg_right hgood (sq_nonneg _)
     · have hz : b.repr x i = 0 := by

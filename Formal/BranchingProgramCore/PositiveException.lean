@@ -195,9 +195,12 @@ theorem positive_exception_state_lower_bound (P : Program V S)
         exact equal_probe_codes_hybrid P f hcomp L z x m (w z hz1) (w x hx1)
           (hz2.trans hx2.symm) (congrArg Prod.fst hcodes) (congrArg Prod.snd hcodes)
       have hY : Y.card ≤ signedVolume (Fintype.card V - m) h * signedVolume m h := by
-        dsimp only [Y]
-        rw [Finset.card_product, ← hU, ← hL]
-        exact Nat.mul_le_mul (probeBook_card_le U h) (probeBook_card_le L h)
+        calc
+          Y.card = (probeBook U h).card * (probeBook L h).card :=
+            Finset.card_product (probeBook U h) (probeBook L h)
+          _ ≤ signedVolume U.card h * signedVolume L.card h :=
+            Nat.mul_le_mul (probeBook_card_le U h) (probeBook_card_le L h)
+          _ = _ := by rw [hU, hL]
       exact le_trans (card_le_fiber_bound (F q) Y g R hmap hfiber)
         (Nat.mul_le_mul_right R hY)
     · have he : F q = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne

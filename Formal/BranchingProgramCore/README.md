@@ -43,3 +43,7 @@ PivotRank.lean proposes eleven additional audited theorems: general composition-
 ## Rank-sized minor existence (stacked draft)
 
 RankSizedMinor.lean proposes six additional audited theorems. Selecting a coordinate basis of the image, trimming to a prescribed rank, and selecting again after transposition produces a square minor of exactly that rank. The graph-state corollary then requires uniform cut rank and weighted shore-volume estimates, not a separate selected-minor existence premise. The target is 91 named audits. The numerical graph rank and volume estimates and final exponential statement remain separate obligations.
+
+## Exact weighted-volume and block aggregation (stacked draft)
+
+WeightedVolume.lean proposes six additional audited theorems, including a powerset generating-function identity, an integer-scaled truncated volume bound, a small-block exact certificate, and the fully aggregated state-size inequality 2^(60t) <= 8|S| for n=21000t, h<=21t, and mixed cut rank at least 500t on every balanced cut. The latter rank hypothesis is explicit and is not yet derived from the graph spectral assumptions. The target is 97 named audits, including the pending RankSizedMinor module. This proves neither unrestricted branching-program lower bounds nor P versus NP. The block-length restriction avoids rounding; the all-n extension and graph rank theorem remain separate.

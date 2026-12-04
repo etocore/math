@@ -25,7 +25,9 @@ theorem mem_quadraticZeros (B : X →ₗ[F] Module.Dual F X) (x : X) :
   simp [quadraticZeros]
 
 private theorem field_nonzero_eq_one (a : F) (ha : a ≠ 0) : a = 1 := by
-  fin_cases a <;> simp_all
+  fin_cases a
+  · exact False.elim (ha rfl)
+  · rfl
 
 /-- Four translations suffice to cover the space by translates of the
 zero level of a homogeneous quadratic form. -/

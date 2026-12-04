@@ -162,7 +162,7 @@ theorem selectMixed_rank_bounds (L R I J : Finset V)
     rfl
   rw [he,hR,Subspace.dual_finrank_eq,shore_finrank] at hq
   rw [hL,shore_finrank] at hp
-  exact ⟨hq.1.trans hp.2,by omega⟩
+  exact ⟨hq.1.trans hp.2.1,by omega⟩
 
 /-- Only deleted coordinates in the selected minor can be charged.
 A selected rank-r submatrix may be chosen separately for every cut. -/
@@ -215,7 +215,7 @@ theorem maskRankCost_le_pivot (L I J : Finset V)
     have h := selected_minor_rank_loss L R I J D E T hI hJ r hr
     calc
       _ ≤ 2^((Fintype.card V-r)+(E∩J).card+(D∩I).card) := by gcongr <;> omega
-      _ = _ := by rw [pow_add,pow_add]; rfl
+      _ = _ := by rw [pow_add,pow_add]
   calc
     maskRankCost L T h ≤ ∑ E ∈ maskBook R h, ∑ D ∈ maskBook L h, b * p E * q D := by
       unfold maskRankCost

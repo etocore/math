@@ -172,7 +172,8 @@ theorem weight_flip [Fintype V] (x : V → Bool) (v : V) :
     (fun u => bit (x u)) (Finset.mem_univ v)
   simp only [weight]
   rw [← h1, ← h2, hs]
-  simp [flip, Nat.add_left_comm]
+  simp only [flip, if_pos rfl]
+  omega
 
 theorem parityGuard_isolated [Fintype V] (f : (V → Bool) → Bool) (b : ℕ) :
     Isolated (parityGuard f b) := by

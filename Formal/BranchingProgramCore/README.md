@@ -35,3 +35,7 @@ PR #6 passed all 60 named audits in run 47274089945 and was merged. Complementar
 ## Mask-sensitive quadratic rectangles
 
 PR #7 passed 68 named axiom audits (run 47274753155) and was merged. MaskedQuadratic.lean proposes six additional audited theorems. Zero extension and affine reconstruction give the retained mixed bilinear form. Summing signed answer fibers cancels the fixed-coordinate dimension. The exact surviving-rank sum bounds each cut-state class in the structural signed program, and the graph specialization uses the verified acceptance-density theorem. The pivot-minor estimate for that sum, uniform graph cut ranks, and final asymptotic constants remain to be established in Lean. All 74 named audits must pass before merging.
+
+## Selected-minor weighted rank bound (stacked draft)
+
+PivotRank.lean proposes eleven additional audited theorems: general composition-rank inequalities, coordinate embeddings, nested restrictions, selected-minor rank loss, weighted mask-rank cost, and the graph-state bound with explicit selected-minor and volume hypotheses. The target is 85 named audits. The existence of rank-sized pivot minors for concrete mixed matrices, their weighted-volume estimate, and uniform graph cut rank remain distinct formal obligations. The inverse-credit improvement is not included in this bound.

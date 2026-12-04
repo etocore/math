@@ -39,3 +39,7 @@ PR #7 passed 68 named axiom audits (run 47274753155) and was merged. MaskedQuadr
 ## Selected-minor weighted rank bound (stacked draft)
 
 PivotRank.lean proposes eleven additional audited theorems: general composition-rank inequalities, coordinate embeddings, nested restrictions, selected-minor rank loss, weighted mask-rank cost, and the graph-state bound with explicit selected-minor and volume hypotheses. The target is 85 named audits. The existence of rank-sized pivot minors for concrete mixed matrices, their weighted-volume estimate, and uniform graph cut rank remain distinct formal obligations. The inverse-credit improvement is not included in this bound.
+
+## Rank-sized minor existence (stacked draft)
+
+RankSizedMinor.lean proposes six additional audited theorems. Selecting a coordinate basis of the image, trimming to a prescribed rank, and selecting again after transposition produces a square minor of exactly that rank. The graph-state corollary then requires uniform cut rank and weighted shore-volume estimates, not a separate selected-minor existence premise. The target is 91 named audits. The numerical graph rank and volume estimates and final exponential statement remain separate obligations.

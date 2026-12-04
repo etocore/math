@@ -55,3 +55,7 @@ GraphCutRank.lean proposes eight additional audited declarations, deriving a deg
 ## Verified baseline and spectral bridge
 
 The 105-declaration baseline passed PR #12 (run 47425908026) and merged-main run 47426376444. SpectralMixing.lean adds nine candidate declarations deriving the exact zero-edge mixing condition from six-regularity and the squared real adjacency-action bound on every zero-sum vector. The proof uses unnormalized centered indicators, symmetry, finite Cauchy–Schwarz and positive-factor cancellation. The final candidate theorem concludes 2^(60t)<=8|S| at n=21000t, h<=21t under these spectral and program premises. A standard eigenvalue-to-operator-norm argument and a concrete infinite graph-family existence theorem are not yet kernel-verified. The audit target is 114. Do not count the additional declarations as verified before CI succeeds.
+
+## Eigenvalue-to-norm bridge (draft)
+
+PR #13 passed all 114 named theorem audits in run 47428849592 and was merged. EigenvalueBridge.lean adds six candidate audited declarations, including the symmetric Euclidean spectral argument, the actual graph adjacency bridge, the final block bound with an eigenvector premise, and LPS order arithmetic. The classical LPS graph existence/spectral theorem is external, not formalized by this module. The target is 120 named audits; count the new declarations only after CI succeeds.

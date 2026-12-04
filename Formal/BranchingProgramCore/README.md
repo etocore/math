@@ -23,3 +23,7 @@ QuadraticRectangle.lean adds eight candidate theorems, including the finite-dime
 ## Concrete graph quadratic bridge
 
 PR #4 passed all 43 audits in [run 47264027870](https://github.com/etocore/math/actions/runs/47264027870) and was merged. GraphQuadratic.lean now proposes ten additional audited theorems. It uses an edge-once coefficient matrix (the symmetric quadratic expression would vanish in characteristic two). See CENTERED_CUT_RANK.md for the stronger written degree-six rank estimate and the exact 0.1% baseline-one target. The graph spectral estimate, acceptance density and final aggregation are not yet kernel-verified. Do not equate the 53-theorem audit target with verification of the full exponential theorem.
+
+## Acceptance density (stacked draft)
+
+QuadraticDensity.lean proposes seven additional audited statements, including the graph acceptance density 2^n <= 8 * |A|. It uses four translates in the even-parity subspace and handles degenerate quadratic forms. This branch depends on the graph-quadratic PR and is pending all 60 named axiom audits. The graph cut-rank estimate and signed-volume aggregation remain separate obligations. No end-to-end exponential lower bound is claimed by this branch.

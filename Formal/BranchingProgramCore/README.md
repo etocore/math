@@ -31,3 +31,7 @@ QuadraticDensity.lean proposes seven additional audited statements, including th
 ## Complementary rank and weighted fibers
 
 PR #6 passed all 60 named audits in run 47274089945 and was merged. ComplementaryRank.lean now adds eight candidate declarations, bringing the combined audit target to 68. The retained and inverse-complement kernels are explicitly linearly equivalent, giving the additive rank identity over arbitrary fields. Weighted fiber summation and pivot-mask products have separate explicit premises. This does not yet connect the fixed-coordinate graph rectangle bound to those premises, formalize the binomial expression, or prove the full weighted NBP theorem. All 68 named audits must pass before this branch is merged.
+
+## Mask-sensitive quadratic rectangles
+
+PR #7 passed 68 named axiom audits (run 47274753155) and was merged. MaskedQuadratic.lean proposes six additional audited theorems. Zero extension and affine reconstruction give the retained mixed bilinear form. Summing signed answer fibers cancels the fixed-coordinate dimension. The exact surviving-rank sum bounds each cut-state class in the structural signed program, and the graph specialization uses the verified acceptance-density theorem. The pivot-minor estimate for that sum, uniform graph cut ranks, and final asymptotic constants remain to be established in Lean. All 74 named audits must pass before merging.

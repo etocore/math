@@ -4,6 +4,7 @@ import SingleCut
 import PositiveException
 import QuadraticRectangle
 import GraphQuadratic
+import QuadraticDensity
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -57,3 +58,10 @@ import GraphQuadratic
 #print axioms BranchingProgramCore.QuadraticRectangle.six_regular_centered_rank_arithmetic
 #print axioms BranchingProgramCore.QuadraticRectangle.signed_volume_block_certificate
 #print axioms BranchingProgramCore.QuadraticRectangle.six_regular_exponent_margin
+#print axioms BranchingProgramCore.QuadraticRectangle.mem_quadraticZeros
+#print axioms BranchingProgramCore.QuadraticRectangle.quadratic_second_difference
+#print axioms BranchingProgramCore.QuadraticRectangle.quadratic_zero_density
+#print axioms BranchingProgramCore.QuadraticRectangle.bitField_decode
+#print axioms BranchingProgramCore.QuadraticRectangle.weight_cast_eq_field_sum
+#print axioms BranchingProgramCore.QuadraticRectangle.guardedQuadratic_acceptance_density
+#print axioms BranchingProgramCore.QuadraticRectangle.graphPredicate_acceptance_density

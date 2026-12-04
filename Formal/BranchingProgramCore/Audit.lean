@@ -11,6 +11,7 @@ import PivotRank
 import RankSizedMinor
 import WeightedVolume
 import GraphCutRank
+import SpectralMixing
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -116,3 +117,12 @@ import GraphCutRank
 #print axioms BranchingProgramCore.QuadraticRectangle.crossNeighbors_card_le_rank
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_cut_rank
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_zero_mixing_block_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.indicator_sum_mul
+#print axioms BranchingProgramCore.QuadraticRectangle.indicator_sum
+#print axioms BranchingProgramCore.QuadraticRectangle.centeredIndicator_sum
+#print axioms BranchingProgramCore.QuadraticRectangle.centeredIndicator_sq_sum
+#print axioms BranchingProgramCore.QuadraticRectangle.realAdjAction_sum
+#print axioms BranchingProgramCore.QuadraticRectangle.realAdjAction_centered_on_zero_edges
+#print axioms BranchingProgramCore.QuadraticRectangle.centered_zero_edge_pairing
+#print axioms BranchingProgramCore.QuadraticRectangle.degree_six_spectral_implies_zero_mixing
+#print axioms BranchingProgramCore.QuadraticRectangle.degree_six_spectral_block_bound

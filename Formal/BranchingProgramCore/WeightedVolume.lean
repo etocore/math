@@ -12,6 +12,8 @@ open BranchingProgramCore.StructuralPaths
 open BranchingProgramCore.ComplementaryRank
 
 set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
 
 variable {V : Type*} [DecidableEq V]
 
@@ -73,9 +75,10 @@ a small block 100 times, avoiding a giant normalization proof. -/
 theorem pivot_volume_block_certificate :
     (514 : ℕ)^500 * 513^10000 ≤ 2^220 * 512^10479 := by
   have hs : (2000 : ℕ)*514^5*513^100 ≤ 2479*512^105 := by norm_num
-  have hp : ((2000 : ℕ)*514^5*513^100)^100 ≤ (2479*512^105)^100 := by gcongr
-  simp only [mul_pow, ← pow_mul] at hp
-  change (2000 : ℕ)^100*514^500*513^10000 ≤ 2479^100*512^10500 at hp
+  have hp : (2000 : ℕ)^100*514^500*513^10000 ≤ 2479^100*512^10500 := by
+    simpa only [mul_pow, ← pow_mul, show (5:ℕ)*100=500 by decide,
+      show (100:ℕ)*100=10000 by decide, show (105:ℕ)*100=10500 by decide]
+      using (pow_le_pow_left' hs 100)
   have hc : (2479 : ℕ)^100 ≤ 2^31*2000^100 := by norm_num
   have hscaled : (2000 : ℕ)^100 * (514^500*513^10000) ≤
       2000^100 * (2^31*512^10500) := by
@@ -106,12 +109,12 @@ theorem pivotMaskVolume_degree_six_block (U I : Finset V) (t h : ℕ)
   rw [hinter,hIc,hdiff] at hvol
   change (512 : ℕ)^(U.card-h) * pivotMaskVolume U I h ≤
     514^(500*t)*513^(10000*t) at hvol
-  have hp : ((514 : ℕ)^500*513^10000)^t ≤ (2^220*512^10479)^t := by
-    gcongr
-    exact pivot_volume_block_certificate
+  have hp : ((514 : ℕ)^500*513^10000)^t ≤ (2^220*512^10479)^t :=
+    pow_le_pow_left' pivot_volume_block_certificate t
   simp only [mul_pow, ← pow_mul] at hp
   have he : 10479*t ≤ U.card-h := by omega
-  have hz : (512 : ℕ)^(10479*t) ≤ 512^(U.card-h) := by gcongr <;> omega
+  have hz : (512 : ℕ)^(10479*t) ≤ 512^(U.card-h) :=
+    pow_le_pow_right' (by decide : 1 ≤ (512 : ℕ)) he
   have hscaled : (512 : ℕ)^(10479*t)*pivotMaskVolume U I h ≤
       512^(10479*t)*2^(220*t) := by
     calc

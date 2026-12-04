@@ -6,6 +6,7 @@ import QuadraticRectangle
 import GraphQuadratic
 import QuadraticDensity
 import ComplementaryRank
+import MaskedQuadratic
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -74,3 +75,9 @@ import ComplementaryRank
 #print axioms BranchingProgramCore.ComplementaryRank.mem_maskBook
 #print axioms BranchingProgramCore.ComplementaryRank.pivotMaskVolume_mono
 #print axioms BranchingProgramCore.ComplementaryRank.card_le_pivot_mask_fibers
+#print axioms BranchingProgramCore.QuadraticRectangle.reconstruct_shore
+#print axioms BranchingProgramCore.QuadraticRectangle.restrictedMixed_apply
+#print axioms BranchingProgramCore.QuadraticRectangle.fixed_coordinate_rectangle_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.fixed_mask_family_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.masked_rank_state_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.graph_masked_rank_state_bound

@@ -4,7 +4,7 @@ import re
 import sys
 
 names = re.findall(r'^#print axioms (\S+)$', pathlib.Path('Audit.lean').read_text(), re.M)
-assert len(names) == len(set(names)) == 68
+assert len(names) == len(set(names)) == 74
 expected = {"BranchingProgramCore." + name for name in (
     "pow_half_ge_one_sub_half_mul", "product_survival_overlap_bound",
     "hardcore_edge_rectangle_bound", "falling_factorial_ratio_ge",
@@ -82,6 +82,14 @@ expected |= {"BranchingProgramCore.ComplementaryRank." + name for name in (
     "mem_maskBook",
     "pivotMaskVolume_mono",
     "card_le_pivot_mask_fibers",
+)}
+expected |= {"BranchingProgramCore.QuadraticRectangle." + name for name in (
+    "reconstruct_shore",
+    "restrictedMixed_apply",
+    "fixed_coordinate_rectangle_bound",
+    "fixed_mask_family_bound",
+    "masked_rank_state_bound",
+    "graph_masked_rank_state_bound",
 )}
 if set(names) != expected:
     raise SystemExit("Unexpected audit manifest contents")

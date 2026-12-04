@@ -1,6 +1,6 @@
 name = "branchingProgramCore"
 version = "0.1.0"
-defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut", "PositiveException", "QuadraticRectangle", "GraphQuadratic", "QuadraticDensity", "ComplementaryRank", "MaskedQuadratic", "PivotRank", "RankSizedMinor", "WeightedVolume", "GraphCutRank", "SpectralMixing", "EigenvalueBridge"]
+defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut", "PositiveException", "QuadraticRectangle", "GraphQuadratic", "QuadraticDensity", "ComplementaryRank", "MaskedQuadratic", "PivotRank", "RankSizedMinor", "WeightedVolume", "GraphCutRank", "SpectralMixing", "EigenvalueBridge", "LPSFamily"]
 
 [[require]]
 name = "mathlib"
@@ -51,3 +51,6 @@ name = "SpectralMixing"
 
 [[lean_lib]]
 name = "EigenvalueBridge"
+
+[[lean_lib]]
+name = "LPSFamily"

@@ -23,7 +23,7 @@ The constant exceptional directions have zero coefficient in the expansion. -/
 theorem symmetric_zero_sum_eigen_bound
     (T : EuclideanSpace ℝ V →ₗ[ℝ] EuclideanSpace ℝ V)
     (hT : T.IsSymmetric) (K : ℝ)
-    (hλ : ∀ (μ : ℝ) (v : EuclideanSpace ℝ V), T v = μ • v →
+    (hEigen : ∀ (μ : ℝ) (v : EuclideanSpace ℝ V), T v = μ • v →
       μ^2 ≤ K ∨ ∃ c : ℝ, ∀ j : V, v j = c)
     (x : EuclideanSpace ℝ V) (hx : (∑ j : V, x j) = 0) :
     ‖T x‖^2 ≤ K * ‖x‖^2 := by
@@ -38,7 +38,7 @@ theorem symmetric_zero_sum_eigen_bound
     have he : T (b i) = eig i • b i :=
       hT.apply_eigenvectorBasis
         (rfl : Module.finrank ℝ (EuclideanSpace ℝ V) = n) i
-    rcases hλ (eig i) (b i) he with hgood | ⟨c,hc⟩
+    rcases hEigen (eig i) (b i) he with hgood | ⟨c,hc⟩
     · rw [hdiag,mul_pow]
       exact mul_le_mul_of_nonneg_right hgood (sq_nonneg _)
     · have hz : b.repr x i = 0 := by
@@ -86,7 +86,7 @@ def DegreeSixEigenBound (G : SimpleGraph V) : Prop :=
 theorem degree_six_eigen_implies_spectral (G : SimpleGraph V)
     (heig : DegreeSixEigenBound G) : DegreeSixSpectralBound G := by
   intro x hx
-  have hλ : ∀ (μ : ℝ) (v : EuclideanSpace ℝ V),
+  have hEigen : ∀ (μ : ℝ) (v : EuclideanSpace ℝ V),
       realAdjLinear G v = μ • v →
       μ^2 ≤ 20 ∨ ∃ c : ℝ, ∀ j : V, v j = c := by
     intro μ v hv
@@ -98,7 +98,7 @@ theorem degree_six_eigen_implies_spectral (G : SimpleGraph V)
       rfl
     exact heig μ w haction
   have hbound := symmetric_zero_sum_eigen_bound (realAdjLinear G)
-    (realAdjLinear_symmetric G) 20 hλ (toLp 2 x) hx
+    (realAdjLinear_symmetric G) 20 hEigen (toLp 2 x) hx
   simp only [EuclideanSpace.real_norm_sq_eq] at hbound
   simpa only [realAdjLinear_apply] using hbound
 

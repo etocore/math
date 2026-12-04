@@ -1,0 +1,36 @@
+name: Branching program core
+on:
+  push:
+    paths:
+      - 'Formal/BranchingProgramCore/**'
+      - '.github/workflows/branching-program-core.yml'
+  pull_request:
+    paths:
+      - 'Formal/BranchingProgramCore/**'
+      - '.github/workflows/branching-program-core.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Finite regression checks
+        working-directory: Formal/BranchingProgramCore
+        run: |
+          python3 verify_math.py
+          python3 test_audit_gate.py
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: Formal/BranchingProgramCore
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - name: Kernel and named-theorem audit
+        working-directory: Formal/BranchingProgramCore
+        run: bash verify.sh

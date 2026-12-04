@@ -24,6 +24,10 @@ QuadraticRectangle.lean adds eight candidate theorems, including the finite-dime
 
 PR #4 passed all 43 audits in [run 47264027870](https://github.com/etocore/math/actions/runs/47264027870) and was merged. GraphQuadratic.lean now proposes ten additional audited theorems. It uses an edge-once coefficient matrix (the symmetric quadratic expression would vanish in characteristic two). See CENTERED_CUT_RANK.md for the stronger written degree-six rank estimate and the exact 0.1% baseline-one target. The graph spectral estimate, acceptance density and final aggregation are not yet kernel-verified. Do not equate the 53-theorem audit target with verification of the full exponential theorem.
 
+## Acceptance density (stacked draft)
+
+QuadraticDensity.lean proposes seven additional audited statements, including the graph acceptance density 2^n <= 8 * |A|. It uses four translates in the even-parity subspace and handles degenerate quadratic forms. This branch depends on the graph-quadratic PR and is pending all 60 named axiom audits. The graph cut-rank estimate and signed-volume aggregation remain separate obligations. No end-to-end exponential lower bound is claimed by this branch.
+
 ## Complementary rank and weighted fibers
 
-ComplementaryRank.lean adds eight candidate declarations to the 53-theorem baseline. The retained and inverse-complement kernels are explicitly linearly equivalent, giving the additive rank identity over arbitrary fields. Weighted fiber summation and pivot-mask products have separate explicit premises. This does not yet connect the fixed-coordinate graph rectangle bound to those premises, formalize the binomial expression, or prove the full weighted NBP theorem. All 61 named audits must pass; PR #6 remains separate.
+PR #6 passed all 60 named audits in run 47274089945 and was merged. ComplementaryRank.lean now adds eight candidate declarations, bringing the combined audit target to 68. The retained and inverse-complement kernels are explicitly linearly equivalent, giving the additive rank identity over arbitrary fields. Weighted fiber summation and pivot-mask products have separate explicit premises. This does not yet connect the fixed-coordinate graph rectangle bound to those premises, formalize the binomial expression, or prove the full weighted NBP theorem. All 68 named audits must pass before this branch is merged.

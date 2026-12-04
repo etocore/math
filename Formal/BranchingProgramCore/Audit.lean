@@ -8,6 +8,7 @@ import QuadraticDensity
 import ComplementaryRank
 import MaskedQuadratic
 import PivotRank
+import RankSizedMinor
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -93,3 +94,9 @@ import PivotRank
 #print axioms BranchingProgramCore.QuadraticRectangle.selected_minor_rank_loss
 #print axioms BranchingProgramCore.QuadraticRectangle.maskRankCost_le_pivot
 #print axioms BranchingProgramCore.QuadraticRectangle.graph_pivot_state_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.shoreEmbed_single
+#print axioms BranchingProgramCore.QuadraticRectangle.exists_coordinate_image_basis
+#print axioms BranchingProgramCore.QuadraticRectangle.exists_coordinate_rank_selection
+#print axioms BranchingProgramCore.QuadraticRectangle.mixed_flip_rank
+#print axioms BranchingProgramCore.QuadraticRectangle.exists_rank_sized_minor
+#print axioms BranchingProgramCore.QuadraticRectangle.graph_rank_implies_pivot_state_bound

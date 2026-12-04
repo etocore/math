@@ -1,6 +1,6 @@
 name = "branchingProgramCore"
 version = "0.1.0"
-defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut"]
+defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut", "PositiveException"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "StructuralPaths"
 
 [[lean_lib]]
 name = "SingleCut"
+
+[[lean_lib]]
+name = "PositiveException"

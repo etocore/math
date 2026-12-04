@@ -1,6 +1,7 @@
 import BranchingProgramCore
 import StructuralPaths
 import SingleCut
+import PositiveException
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -30,3 +31,9 @@ import SingleCut
 #print axioms BranchingProgramCore.StructuralPaths.zero_quota_hybrid
 #print axioms BranchingProgramCore.StructuralPaths.mem_acceptedInputs
 #print axioms BranchingProgramCore.StructuralPaths.read_once_state_lower_bound
+#print axioms BranchingProgramCore.StructuralPaths.probeCode_agree
+#print axioms BranchingProgramCore.StructuralPaths.probeCode_mem_book
+#print axioms BranchingProgramCore.StructuralPaths.probeBook_card_le
+#print axioms BranchingProgramCore.StructuralPaths.card_le_fiber_bound
+#print axioms BranchingProgramCore.StructuralPaths.equal_probe_codes_hybrid
+#print axioms BranchingProgramCore.StructuralPaths.positive_exception_state_lower_bound

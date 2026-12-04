@@ -72,3 +72,7 @@ Prior art: the selector-coefficient closure may be a standard fact about syntact
 Run `node verify_selector_rank.js`. Deterministic finite checks over 360 generated syntactically multilinear monomial DAGs compare exact BigInt path multiplicities for all disjoint forced-in/forced-out selector sets. Separately enumerate all distinct partial directed peel configurations for n=2,4,6,8,10 and every orientation of the peeled pairs, checking the full restricted polynomial and binary coefficient-matrix rank. The small Catalan values and capacity sums used in these tests are exactly representable integers. The graph tests use a fixed pseudo-random seed, not independent sampling or an exhaustive graph enumeration.
 
 Observed results are recorded in results.json. No Lean module or existing verified lower-bound code is changed. A passing finite test is not a kernel proof or asymptotic lower bound.
+
+## Follow-up: three-shore spectral transfer
+
+See [THREE_SHORE_SPECTRAL_AUDIT.md](THREE_SHORE_SPECTRAL_AUDIT.md) for the audited connection to the November 24 matrix-multiplication paper, three-party separator inequality, and a strict separation from all ordinary support-only bipartition rank tests. This is a local necessary-condition separation, not a global asymptotic BP bound. The external spectral point and new proof are not yet Lean-audited in this project.

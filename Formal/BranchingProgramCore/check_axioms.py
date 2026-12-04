@@ -4,13 +4,35 @@ import re
 import sys
 
 names = re.findall(r'^#print axioms (\S+)$', pathlib.Path('Audit.lean').read_text(), re.M)
-assert len(names) == len(set(names)) == 9
+assert len(names) == len(set(names)) == 29
 expected = {"BranchingProgramCore." + name for name in (
     "pow_half_ge_one_sub_half_mul", "product_survival_overlap_bound",
     "hardcore_edge_rectangle_bound", "falling_factorial_ratio_ge",
     "zero_skipping_syntactic_quota", "splice_inter_le_heavy",
     "anchor_cross_probe_bound", "adaptive_3block_beats_48_percent",
     "lps_53_ramanujan_bound",
+)}
+expected |= {"BranchingProgramCore.StructuralPaths." + name for name in (
+    "walk_append_iff",
+    "consistent_append",
+    "readCount_append",
+    "mem_footprint_iff",
+    "footprint_read_positive",
+    "footprint_append",
+    "weight_flip",
+    "parityGuard_isolated",
+    "accepted_walk_coverage",
+    "split_footprint",
+    "exists_cutWitness",
+    "cut_coverage",
+    "splice_overlap_bound",
+    "cut_anchor_masks",
+    "hybrid_prefix_consistent",
+    "hybrid_suffix_consistent",
+    "cut_hybrid_sound",
+    "zero_quota_hybrid",
+    "mem_acceptedInputs",
+    "read_once_state_lower_bound",
 )}
 if set(names) != expected:
     raise SystemExit("Unexpected audit manifest contents")

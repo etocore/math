@@ -1,6 +1,6 @@
 name = "branchingProgramCore"
 version = "0.1.0"
-defaultTargets = ["BranchingProgramCore"]
+defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,9 @@ rev = "520045ab14e26149ee970e2e617ca04b09bde5d6"
 
 [[lean_lib]]
 name = "BranchingProgramCore"
+
+[[lean_lib]]
+name = "StructuralPaths"
+
+[[lean_lib]]
+name = "SingleCut"

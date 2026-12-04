@@ -111,7 +111,7 @@ theorem realAdjAction_centered_on_zero_edges (G : SimpleGraph V) (d : ℕ)
       have ha := ((mem_adjacentIn G u v Finset.univ).mp hv).2
       have hn : v ∉ B := fun hb => hno u hu v hb ha
       simp [centeredIndicator,indicatorVector,hn]
-    _ = _ := by simp [hreg,nsmul_eq_mul]; ring
+    _ = _ := by simp [hreg,nsmul_eq_mul]
 
 theorem centered_zero_edge_pairing (G : SimpleGraph V) (d : ℕ)
     (hreg : ∀ v : V, (adjacentIn G v Finset.univ).card = d)
@@ -131,8 +131,8 @@ theorem centered_zero_edge_pairing (G : SimpleGraph V) (d : ℕ)
       _ = _ := by simp [nsmul_eq_mul]
   change (∑ v : V, centeredIndicator A v * y v) = _
   calc
-    _ = (∑ v : V, (Fintype.card V : ℝ)*(indicatorVector A v*y v) -
-        (A.card : ℝ)*y v) := by
+    _ = (∑ v : V, ((Fintype.card V : ℝ)*(indicatorVector A v*y v) -
+        (A.card : ℝ)*y v)) := by
       apply Finset.sum_congr rfl
       intro v _
       unfold centeredIndicator

@@ -5,6 +5,7 @@ import PositiveException
 import QuadraticRectangle
 import GraphQuadratic
 import QuadraticDensity
+import ComplementaryRank
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -65,3 +66,11 @@ import QuadraticDensity
 #print axioms BranchingProgramCore.QuadraticRectangle.weight_cast_eq_field_sum
 #print axioms BranchingProgramCore.QuadraticRectangle.guardedQuadratic_acceptance_density
 #print axioms BranchingProgramCore.QuadraticRectangle.graphPredicate_acceptance_density
+#print axioms BranchingProgramCore.ComplementaryRank.complementaryKernelEquiv
+#print axioms BranchingProgramCore.ComplementaryRank.complementary_rank_identity
+#print axioms BranchingProgramCore.ComplementaryRank.complementary_rank_loss_le
+#print axioms BranchingProgramCore.ComplementaryRank.card_le_weighted_fibers
+#print axioms BranchingProgramCore.ComplementaryRank.card_le_product_weighted_fibers
+#print axioms BranchingProgramCore.ComplementaryRank.mem_maskBook
+#print axioms BranchingProgramCore.ComplementaryRank.pivotMaskVolume_mono
+#print axioms BranchingProgramCore.ComplementaryRank.card_le_pivot_mask_fibers

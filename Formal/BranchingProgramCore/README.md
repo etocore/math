@@ -27,3 +27,7 @@ PR #4 passed all 43 audits in [run 47264027870](https://github.com/etocore/math/
 ## Acceptance density (stacked draft)
 
 QuadraticDensity.lean proposes seven additional audited statements, including the graph acceptance density 2^n <= 8 * |A|. It uses four translates in the even-parity subspace and handles degenerate quadratic forms. This branch depends on the graph-quadratic PR and is pending all 60 named axiom audits. The graph cut-rank estimate and signed-volume aggregation remain separate obligations. No end-to-end exponential lower bound is claimed by this branch.
+
+## Complementary rank and weighted fibers
+
+PR #6 passed all 60 named audits in run 47274089945 and was merged. ComplementaryRank.lean now adds eight candidate declarations, bringing the combined audit target to 68. The retained and inverse-complement kernels are explicitly linearly equivalent, giving the additive rank identity over arbitrary fields. Weighted fiber summation and pivot-mask products have separate explicit premises. This does not yet connect the fixed-coordinate graph rectangle bound to those premises, formalize the binomial expression, or prove the full weighted NBP theorem. All 68 named audits must pass before this branch is merged.

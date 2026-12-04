@@ -9,6 +9,7 @@ import ComplementaryRank
 import MaskedQuadratic
 import PivotRank
 import RankSizedMinor
+import WeightedVolume
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -100,3 +101,9 @@ import RankSizedMinor
 #print axioms BranchingProgramCore.QuadraticRectangle.mixed_flip_rank
 #print axioms BranchingProgramCore.QuadraticRectangle.exists_rank_sized_minor
 #print axioms BranchingProgramCore.QuadraticRectangle.graph_rank_implies_pivot_state_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.weighted_mask_powerset_identity
+#print axioms BranchingProgramCore.QuadraticRectangle.pivotMaskVolume_scaled_le
+#print axioms BranchingProgramCore.QuadraticRectangle.pivot_volume_block_certificate
+#print axioms BranchingProgramCore.QuadraticRectangle.pivotMaskVolume_degree_six_block
+#print axioms BranchingProgramCore.QuadraticRectangle.block_exponent_aggregation
+#print axioms BranchingProgramCore.QuadraticRectangle.degree_six_rank_conditional_block_bound

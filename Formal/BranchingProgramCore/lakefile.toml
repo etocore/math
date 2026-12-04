@@ -1,6 +1,6 @@
 name = "branchingProgramCore"
 version = "0.1.0"
-defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut", "PositiveException", "QuadraticRectangle", "GraphQuadratic", "QuadraticDensity", "ComplementaryRank", "MaskedQuadratic", "PivotRank", "RankSizedMinor"]
+defaultTargets = ["BranchingProgramCore", "StructuralPaths", "SingleCut", "PositiveException", "QuadraticRectangle", "GraphQuadratic", "QuadraticDensity", "ComplementaryRank", "MaskedQuadratic", "PivotRank", "RankSizedMinor", "WeightedVolume"]
 
 [[require]]
 name = "mathlib"
@@ -39,3 +39,6 @@ name = "PivotRank"
 
 [[lean_lib]]
 name = "RankSizedMinor"
+
+[[lean_lib]]
+name = "WeightedVolume"

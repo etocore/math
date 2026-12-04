@@ -167,13 +167,28 @@ theorem six_regular_centered_rank_arithmetic (t r : ℚ)
     nlinarith [mul_pos hpos hlin]
   linarith
 
-/-- Exact rational-block budget arithmetic, no floating-point logarithms.
-The general binomial-volume estimate is a separate mathematical lemma. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
+/-- Exact rational-block budget arithmetic. Small power comparisons suffice,
+without asking normalization to evaluate a thousandth power. -/
 theorem signed_volume_block_certificate :
     (1000000 : ℕ) * 501^1000 < 2^23 * 500^1000 := by
-  norm_num
+  have hs : (24 : ℕ) * 501^20 ≤ 25 * 500^20 := by norm_num
+  have hp : ((24 : ℕ) * 501^20)^50 ≤ (25 * 500^20)^50 := by gcongr
+  simp only [mul_pow, ← pow_mul] at hp
+  change (24 : ℕ)^50 * 501^1000 ≤ 25^50 * 500^1000 at hp
+  have hc : (1000000 : ℕ) * 25^50 < 2^23 * 24^50 := by norm_num
+  have h : (24 : ℕ)^50 * (1000000 * 501^1000) <
+      24^50 * (2^23 * 500^1000) := by
+    calc
+      _ = 1000000 * (24^50 * 501^1000) := by ac_rfl
+      _ ≤ 1000000 * (25^50 * 500^1000) := Nat.mul_le_mul_left _ hp
+      _ = (1000000 * 25^50) * 500^1000 := by ac_rfl
+      _ < (2^23 * 24^50) * 500^1000 :=
+        Nat.mul_lt_mul_of_pos_right hc (by positivity)
+      _ = _ := by ac_rfl
+  by_contra! hn
+  exact (not_lt_of_ge (Nat.mul_le_mul_left _ hn)) h
 
 theorem six_regular_exponent_margin :
     (1/42 : ℚ) - 23/1000 = 17/21000 ∧ (0 : ℚ) < 17/21000 := by

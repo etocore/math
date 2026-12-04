@@ -50,7 +50,7 @@ private theorem translate_card_le {M : Type*} [AddCommGroup M] [Module F M]
     have he := congrArg (fun w : W => (w : M)) hab
     change (a : M) - a₀ = (b : M) - a₀ at he
     apply Subtype.ext
-    exact sub_right_inj.mp he
+    exact sub_left_inj.mp he
   have hc := Fintype.card_le_of_injective fn hinj
   rw [Fintype.card_coe, card_eq_two_pow W] at hc
   exact hc
@@ -127,7 +127,7 @@ theorem bilinear_rectangle_card_le (T : X →ₗ[F] Module.Dual F Y)
             (translate_card_le D.dualCoannihilator B b₀ hB)
         _ = 2 ^ (Module.finrank F W + Module.finrank F D.dualCoannihilator) := by
           rw [pow_add]
-        _ ≤ _ := by gcongr
+        _ ≤ _ := by gcongr <;> omega
     · rw [Finset.not_nonempty_iff_eq_empty.mp hb]
       simp
   · rw [Finset.not_nonempty_iff_eq_empty.mp ha]
@@ -146,7 +146,7 @@ def bitField (b : Bool) : F := if b then 1 else 0
 
 theorem bitField_injective : Function.Injective bitField := by
   intro a b hab
-  cases a <;> cases b <;> norm_num [bitField] at hab ⊢
+  cases a <;> cases b <;> simp_all [bitField]
 
 abbrev Shore (L : Finset V) := ↥L → F
 
@@ -231,7 +231,7 @@ theorem rectangle_capacity_of_cut_representation
     _ ≤ 2 ^ (Module.finrank F (Shore L) + Module.finrank F (Shore U) -
         Module.finrank F (LinearMap.range T)) := hrk
     _ = 2 ^ (Fintype.card V - Module.finrank F (LinearMap.range T)) := by rw [hdim]
-    _ ≤ _ := by gcongr
+    _ ≤ _ := by gcongr <;> omega
 
 /-- Combines the signed exception count with the mixed-rank rectangle
 theorem. All premises are explicit: no expander family or acceptance-density

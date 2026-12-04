@@ -47,3 +47,7 @@ RankSizedMinor.lean proposes six additional audited theorems. Selecting a coordi
 ## Exact weighted-volume and block aggregation (stacked draft)
 
 WeightedVolume.lean proposes six additional audited theorems, including a powerset generating-function identity, an integer-scaled truncated volume bound, a small-block exact certificate, and the fully aggregated state-size inequality 2^(60t) <= 8|S| for n=21000t, h<=21t, and mixed cut rank at least 500t on every balanced cut. The latter rank hypothesis is explicit and is not yet derived from the graph spectral assumptions. The target is 97 named audits, including the pending RankSizedMinor module. This proves neither unrestricted branching-program lower bounds nor P versus NP. The block-length restriction avoids rounding; the all-n extension and graph rank theorem remain separate.
+
+## Sparse graph cut rank (stacked draft)
+
+GraphCutRank.lean proposes eight additional audited declarations, deriving a degree-six binary cut-rank bound from the explicit squared centered zero-edge mixing condition. The image-basis rows cover all nonzero columns; the mixing condition then yields the necessary rank on balanced cuts. The final theorem needs no rank, pivot or volume premise, only the graph degree cap and zero-edge mixing, and the specified block length and branching-program quota. The spectral-to-mixing implication and graph-family existence are separate obligations. The target is 105 named audits, including the pending WeightedVolume module. No theorem is counted as verified until the full audit passes.

@@ -21,16 +21,16 @@ theorem shoreEmbed_single (I L : Finset V) (hi : I ⊆ L) (i : ↥I) :
   · have hv : (v : V) ∈ I := he ▸ i.property
     have h1 : (⟨v.val,hv⟩ : ↥I) = i := Subtype.ext he
     have h2 : v = (⟨i.val,hi i.property⟩ : ↥L) := Subtype.ext he
-    change (if h : (v : V) ∈ I then (Pi.single i (1 : F)) ⟨v.val,h⟩ else 0) = _
+    change (if h : (v : V) ∈ I then (Pi.single i (1 : F) : Shore I) ⟨v.val,h⟩ else (0 : F)) = _
     rw [dif_pos hv,h1,h2]
     simp
   · have h2 : v ≠ (⟨i.val,hi i.property⟩ : ↥L) := fun h => he (congrArg Subtype.val h)
     by_cases hv : (v : V) ∈ I
     · have h1 : (⟨v.val,hv⟩ : ↥I) ≠ i := fun h => he (congrArg Subtype.val h)
-      change (if h : (v : V) ∈ I then (Pi.single i (1 : F)) ⟨v.val,h⟩ else 0) = _
+      change (if h : (v : V) ∈ I then (Pi.single i (1 : F) : Shore I) ⟨v.val,h⟩ else (0 : F)) = _
       rw [dif_pos hv]
       simp [Pi.single_apply,Subtype.ext_iff,he,Ne.symm he]
-    · change (if h : (v : V) ∈ I then (Pi.single i (1 : F)) ⟨v.val,h⟩ else 0) = _
+    · change (if h : (v : V) ∈ I then (Pi.single i (1 : F) : Shore I) ⟨v.val,h⟩ else (0 : F)) = _
       rw [dif_neg hv]
       simp [Pi.single_apply,Subtype.ext_iff,he,Ne.symm he]
 
@@ -56,8 +56,10 @@ theorem exists_coordinate_image_basis {Z : Type*} [AddCommGroup Z] [Module F Z]
     obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hx
     exact (a j).property
   have hc : I.card = Fintype.card κ := by
-    dsimp only [I]
-    rw [Finset.card_image_of_injective _ (Subtype.val_injective.comp ha),Finset.card_univ]
+    have hinj : Function.Injective (fun j : κ => (a j).val) := Subtype.val_injective.comp ha
+    calc
+      I.card = (Finset.univ : Finset κ).card := Finset.card_image_of_injective _ hinj
+      _ = Fintype.card κ := Finset.card_univ
   have hdim := finrank_span_eq_card hli
   rw [hsp,hv] at hdim
   refine ⟨I,hI,hc.trans hdim.symm,?_⟩

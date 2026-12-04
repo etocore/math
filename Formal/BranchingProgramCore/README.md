@@ -19,3 +19,7 @@ Next: verify the positive-exception extension, prove the quadratic-form rectangl
 ## Mixed-rank rectangle step
 
 QuadraticRectangle.lean adds eight candidate theorems, including the finite-dimensional bilinear rectangle estimate over ZMod 2, Boolean shore encodings, and its composition with the positive-exception state count. The mixed-rank assumption is formulated via `HasCutRepresentation`. CI must pass all 43 named theorem reports. A concrete graph quadratic-form decomposition, uniform cut-rank bound, acceptance density, and asymptotic exponent still require separate proofs. Do not claim those are verified by the conditional result.
+
+## Concrete graph quadratic bridge
+
+PR #4 passed all 43 audits in [run 47264027870](https://github.com/etocore/math/actions/runs/47264027870) and was merged. GraphQuadratic.lean now proposes ten additional audited theorems. It uses an edge-once coefficient matrix (the symmetric quadratic expression would vanish in characteristic two). See CENTERED_CUT_RANK.md for the stronger written degree-six rank estimate and the exact 0.1% baseline-one target. The graph spectral estimate, acceptance density and final aggregation are not yet kernel-verified. Do not equate the 53-theorem audit target with verification of the full exponential theorem.

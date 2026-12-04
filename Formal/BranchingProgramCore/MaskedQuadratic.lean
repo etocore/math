@@ -208,7 +208,7 @@ theorem fixed_mask_family_bound
       omega
 
 /-- The cost sums actual surviving ranks, not a uniform worst-case rank. -/
-def maskRankCost (L : Finset V)
+noncomputable def maskRankCost (L : Finset V)
     (T : Shore L →ₗ[F] Module.Dual F (Shore (Finset.univ \ L))) (h : ℕ) : ℕ :=
   ∑ E ∈ maskBook (Finset.univ \ L) h, ∑ D ∈ maskBook L h,
     2 ^ (Fintype.card V -

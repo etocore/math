@@ -24,6 +24,7 @@ jobs:
         run: |
           python3 verify_math.py
           python3 test_audit_gate.py
+          python3 test_probe_codes.py
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
           lake-package-directory: Formal/BranchingProgramCore

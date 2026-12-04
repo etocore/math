@@ -1,4 +1,6 @@
 import BranchingProgramCore
+import StructuralPaths
+import SingleCut
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -8,3 +10,23 @@ import BranchingProgramCore
 #print axioms BranchingProgramCore.anchor_cross_probe_bound
 #print axioms BranchingProgramCore.adaptive_3block_beats_48_percent
 #print axioms BranchingProgramCore.lps_53_ramanujan_bound
+#print axioms BranchingProgramCore.StructuralPaths.walk_append_iff
+#print axioms BranchingProgramCore.StructuralPaths.consistent_append
+#print axioms BranchingProgramCore.StructuralPaths.readCount_append
+#print axioms BranchingProgramCore.StructuralPaths.mem_footprint_iff
+#print axioms BranchingProgramCore.StructuralPaths.footprint_read_positive
+#print axioms BranchingProgramCore.StructuralPaths.footprint_append
+#print axioms BranchingProgramCore.StructuralPaths.weight_flip
+#print axioms BranchingProgramCore.StructuralPaths.parityGuard_isolated
+#print axioms BranchingProgramCore.StructuralPaths.accepted_walk_coverage
+#print axioms BranchingProgramCore.StructuralPaths.split_footprint
+#print axioms BranchingProgramCore.StructuralPaths.exists_cutWitness
+#print axioms BranchingProgramCore.StructuralPaths.cut_coverage
+#print axioms BranchingProgramCore.StructuralPaths.splice_overlap_bound
+#print axioms BranchingProgramCore.StructuralPaths.cut_anchor_masks
+#print axioms BranchingProgramCore.StructuralPaths.hybrid_prefix_consistent
+#print axioms BranchingProgramCore.StructuralPaths.hybrid_suffix_consistent
+#print axioms BranchingProgramCore.StructuralPaths.cut_hybrid_sound
+#print axioms BranchingProgramCore.StructuralPaths.zero_quota_hybrid
+#print axioms BranchingProgramCore.StructuralPaths.mem_acceptedInputs
+#print axioms BranchingProgramCore.StructuralPaths.read_once_state_lower_bound

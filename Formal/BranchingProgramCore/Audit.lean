@@ -2,6 +2,7 @@ import BranchingProgramCore
 import StructuralPaths
 import SingleCut
 import PositiveException
+import QuadraticRectangle
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -37,3 +38,11 @@ import PositiveException
 #print axioms BranchingProgramCore.StructuralPaths.card_le_fiber_bound
 #print axioms BranchingProgramCore.StructuralPaths.equal_probe_codes_hybrid
 #print axioms BranchingProgramCore.StructuralPaths.positive_exception_state_lower_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.four_corner_cancellation
+#print axioms BranchingProgramCore.QuadraticRectangle.bilinear_rectangle_card_le
+#print axioms BranchingProgramCore.QuadraticRectangle.bitField_injective
+#print axioms BranchingProgramCore.QuadraticRectangle.encode_hybrid_left
+#print axioms BranchingProgramCore.QuadraticRectangle.encode_hybrid_right
+#print axioms BranchingProgramCore.QuadraticRectangle.encode_pair_injective
+#print axioms BranchingProgramCore.QuadraticRectangle.rectangle_capacity_of_cut_representation
+#print axioms BranchingProgramCore.QuadraticRectangle.mixed_rank_state_lower_bound

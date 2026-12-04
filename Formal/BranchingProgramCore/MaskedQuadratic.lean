@@ -21,10 +21,10 @@ def extendWithin (L D : Finset V) : Shore (L \ D) →ₗ[F] Shore L where
   toFun a v := if hv : (v : V) ∈ L \ D then a ⟨v,hv⟩ else 0
   map_add' a b := by
     funext v
-    by_cases hv : (v : V) ∈ L \ D <;> simp [hv]
+    by_cases hd : (v : V) ∈ D <;> simp [Finset.mem_sdiff,v.property,hd]
   map_smul' c a := by
     funext v
-    by_cases hv : (v : V) ∈ L \ D <;> simp [hv]
+    by_cases hd : (v : V) ∈ D <;> simp [Finset.mem_sdiff,v.property,hd]
 
 def fixedOffset (L D : Finset V) (x₀ : V → Bool) : Shore L :=
   fun v => if (v : V) ∈ D then bitField (x₀ v) else 0
@@ -161,8 +161,12 @@ theorem fixed_mask_family_bound
       Finset.mem_powerset.mpr (Finset.filter_subset _ _)⟩
   have hagree (z x : V → Bool) (he : code z = code x) :
       (∀ v ∈ D, z v = x v) ∧ (∀ v ∈ E, z v = x v) := by
-    have hd : probeCode D z = probeCode D x := Prod.ext rfl (congrArg Prod.fst he)
-    have he' : probeCode E z = probeCode E x := Prod.ext rfl (congrArg Prod.snd he)
+    have hdval : (probeCode D z).2 = (probeCode D x).2 :=
+      congrArg (fun p : Finset V × Finset V => p.1) he
+    have heval : (probeCode E z).2 = (probeCode E x).2 :=
+      congrArg (fun p : Finset V × Finset V => p.2) he
+    have hd : probeCode D z = probeCode D x := Prod.ext rfl hdval
+    have he' : probeCode E z = probeCode E x := Prod.ext rfl heval
     exact ⟨(probeCode_agree _ _ _ _ hd).2,(probeCode_agree _ _ _ _ he').2⟩
   have hfiber : ∀ y ∈ Y, (A.filter (fun x => code x = y)).card ≤ 2^(C-q) := by
     intro y _
@@ -186,10 +190,12 @@ theorem fixed_mask_family_bound
   have hL := Finset.card_le_card (Finset.subset_univ L)
   rw [Finset.card_univ] at hL
   have hDl := Finset.card_le_card hDsub
-  have hEr := Finset.card_le_card hEsub
+  have hEr : E.card ≤ R.card := Finset.card_le_card hEsub
   have hC : C + D.card + E.card = Fintype.card V := by
     dsimp only [C]
     rw [Finset.card_sdiff_of_subset hDsub,Finset.card_sdiff_of_subset hEsub]
+    change (L.card - D.card) + (R.card - E.card) + D.card + E.card = Fintype.card V
+    rw [hR] at hEr ⊢
     omega
   have hq := LinearMap.finrank_range_add_finrank_ker (restrictedMixed L R D E T)
   have hq' : q ≤ (L \ D).card := by

@@ -161,12 +161,11 @@ theorem fixed_mask_family_bound
       Finset.mem_powerset.mpr (Finset.filter_subset _ _)⟩
   have hagree (z x : V → Bool) (he : code z = code x) :
       (∀ v ∈ D, z v = x v) ∧ (∀ v ∈ E, z v = x v) := by
-    have hdval : (probeCode D z).2 = (probeCode D x).2 :=
-      congrArg (fun p : Finset V × Finset V => p.1) he
-    have heval : (probeCode E z).2 = (probeCode E x).2 :=
-      congrArg (fun p : Finset V × Finset V => p.2) he
-    have hd : probeCode D z = probeCode D x := Prod.ext rfl hdval
-    have he' : probeCode E z = probeCode E x := Prod.ext rfl heval
+    have hp := Prod.mk.inj (show
+      ((probeCode D z).2,(probeCode E z).2) =
+      ((probeCode D x).2,(probeCode E x).2) from he)
+    have hd : probeCode D z = probeCode D x := Prod.ext rfl hp.1
+    have he' : probeCode E z = probeCode E x := Prod.ext rfl hp.2
     exact ⟨(probeCode_agree _ _ _ _ hd).2,(probeCode_agree _ _ _ _ he').2⟩
   have hfiber : ∀ y ∈ Y, (A.filter (fun x => code x = y)).card ≤ 2^(C-q) := by
     intro y _

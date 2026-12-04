@@ -141,10 +141,16 @@ theorem card_le_product_weighted_fibers [DecidableEq B] [DecidableEq C]
       c.2 (Finset.mem_product.mp hc).2)
   calc
     X.card ≤ ∑ c ∈ Y.product Z, R * p c.1 * q c.2 := hb
-    _ = _ := by
-      rw [Finset.sum_product]
-      simp only [← Finset.mul_sum, ← Finset.sum_mul]
-      rw [← Finset.mul_sum]
+    _ = ∑ y ∈ Y, ∑ z ∈ Z, R * p y * q z :=
+      Finset.sum_product Y Z (fun c : B × C => R * p c.1 * q c.2)
+    _ = ∑ y ∈ Y, (R * p y) * (∑ z ∈ Z, q z) := by
+      apply Finset.sum_congr rfl
+      intro y _
+      exact (Finset.mul_sum Z q (R * p y)).symm
+    _ = (∑ y ∈ Y, R * p y) * (∑ z ∈ Z, q z) :=
+      (Finset.sum_mul Y (fun y => R * p y) (∑ z ∈ Z, q z)).symm
+    _ = _ := congrArg (fun a : ℕ => a * (∑ z ∈ Z, q z))
+      (Finset.mul_sum Y p R).symm
 
 variable [DecidableEq V]
 

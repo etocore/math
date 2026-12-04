@@ -59,3 +59,7 @@ The 105-declaration baseline passed PR #12 (run 47425908026) and merged-main run
 ## Eigenvalue-to-norm bridge (draft)
 
 PR #13 passed all 114 named theorem audits in run 47428849592 and was merged. EigenvalueBridge.lean adds six candidate audited declarations, including the symmetric Euclidean spectral argument, the actual graph adjacency bridge, the final block bound with an eigenvector premise, and LPS order arithmetic. The classical LPS graph existence/spectral theorem is external, not formalized by this module. The target is 120 named audits; count the new declarations only after CI succeeds.
+
+## LPS parameters and priority audit (stacked draft)
+
+LPSFamily.lean uses Mathlib prime-congruence and quadratic-reciprocity lemmas to select unbounded admissible primes, then composes the degree-six eigenvalue state bound with an explicit LPSFiveExistence premise. The three added candidate declarations bring the audit target to 123. The actual LPS construction and spectral theorem remain external classical results. See LPS_FAMILY_AND_PRIORITY_AUDIT.md for the written proof, direct literature comparison, and exact verification scope.

@@ -13,6 +13,7 @@ import WeightedVolume
 import GraphCutRank
 import SpectralMixing
 import EigenvalueBridge
+import LPSFamily
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -133,3 +134,6 @@ import EigenvalueBridge
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_eigen_implies_spectral
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_eigen_block_bound
 #print axioms BranchingProgramCore.QuadraticRectangle.lps_order_block_multiple
+#print axioms BranchingProgramCore.QuadraticRectangle.exists_lps_five_parameter
+#print axioms BranchingProgramCore.QuadraticRectangle.lps_order_ge_parameter
+#print axioms BranchingProgramCore.QuadraticRectangle.lps_five_family_lower_bound

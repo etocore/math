@@ -91,7 +91,7 @@ theorem degree_six_eigen_implies_spectral (G : SimpleGraph V)
       μ^2 ≤ 20 ∨ ∃ c : ℝ, ∀ j : V, v j = c := by
     intro μ v hv
     let w : V → ℝ := ofLp v
-    have hvec : toLp 2 w = v := toLp_ofLp v
+    have hvec : toLp 2 w = v := toLp_ofLp 2 v
     have haction : ∀ u : V, realAdjAction G w u = μ*w u := by
       intro u
       rw [← realAdjLinear_apply G w u,hvec,hv]

@@ -12,6 +12,7 @@ import RankSizedMinor
 import WeightedVolume
 import GraphCutRank
 import SpectralMixing
+import EigenvalueBridge
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -126,3 +127,9 @@ import SpectralMixing
 #print axioms BranchingProgramCore.QuadraticRectangle.centered_zero_edge_pairing
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_spectral_implies_zero_mixing
 #print axioms BranchingProgramCore.QuadraticRectangle.degree_six_spectral_block_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.symmetric_zero_sum_eigen_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.realAdjLinear_apply
+#print axioms BranchingProgramCore.QuadraticRectangle.realAdjLinear_symmetric
+#print axioms BranchingProgramCore.QuadraticRectangle.degree_six_eigen_implies_spectral
+#print axioms BranchingProgramCore.QuadraticRectangle.degree_six_eigen_block_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.lps_order_block_multiple

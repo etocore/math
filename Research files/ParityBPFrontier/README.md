@@ -76,3 +76,7 @@ Observed results are recorded in results.json. No Lean module or existing verifi
 ## Follow-up: three-shore spectral transfer
 
 See [THREE_SHORE_SPECTRAL_AUDIT.md](THREE_SHORE_SPECTRAL_AUDIT.md) for the audited connection to the November 24 matrix-multiplication paper, three-party separator inequality, and a strict separation from all ordinary support-only bipartition rank tests. This is a local necessary-condition separation, not a global asymptotic BP bound. The external spectral point and new proof are not yet Lean-audited in this project.
+
+## Follow-up: global spectral paths and a support-test barrier
+
+[GLOBAL_THREE_SHORE.md](GLOBAL_THREE_SHORE.md) proves a robust interval midpoint lower bound, separates the entire binary separator hierarchy from the triple test on a common selector-prunable topology, and establishes a quadratic-size topology covering all nondegenerate triple tests with the matching/hybrid spectral ceiling. This is a research draft conditional on the external symmetric spectral point, not an unrestricted cubic lower bound. The next frontier is joint actual coefficient factors.

@@ -3,6 +3,7 @@ import StructuralPaths
 import SingleCut
 import PositiveException
 import QuadraticRectangle
+import GraphQuadratic
 #print axioms BranchingProgramCore.pow_half_ge_one_sub_half_mul
 #print axioms BranchingProgramCore.product_survival_overlap_bound
 #print axioms BranchingProgramCore.hardcore_edge_rectangle_bound
@@ -46,3 +47,13 @@ import QuadraticRectangle
 #print axioms BranchingProgramCore.QuadraticRectangle.encode_pair_injective
 #print axioms BranchingProgramCore.QuadraticRectangle.rectangle_capacity_of_cut_representation
 #print axioms BranchingProgramCore.QuadraticRectangle.mixed_rank_state_lower_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.extend_encode_partition
+#print axioms BranchingProgramCore.QuadraticRectangle.mixedMap_apply
+#print axioms BranchingProgramCore.QuadraticRectangle.quadratic_decomposition
+#print axioms BranchingProgramCore.QuadraticRectangle.guardedQuadratic_isolated
+#print axioms BranchingProgramCore.QuadraticRectangle.guardedQuadratic_has_cut_representation
+#print axioms BranchingProgramCore.QuadraticRectangle.coefficientBilinear_apply
+#print axioms BranchingProgramCore.QuadraticRectangle.graph_predicate_state_bound
+#print axioms BranchingProgramCore.QuadraticRectangle.six_regular_centered_rank_arithmetic
+#print axioms BranchingProgramCore.QuadraticRectangle.signed_volume_block_certificate
+#print axioms BranchingProgramCore.QuadraticRectangle.six_regular_exponent_margin

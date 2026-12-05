@@ -1,0 +1,31 @@
+{
+  "exhaustive": 266304,
+  "random": 4000,
+  "dimensionChecks": 61200,
+  "certificates": [
+    {
+      "a": 9,
+      "variables": 54,
+      "upperSupports": 114,
+      "failure": false
+    },
+    {
+      "a": 10,
+      "variables": 60,
+      "upperSupports": 126,
+      "failure": true
+    },
+    {
+      "a": 20,
+      "variables": 120,
+      "upperSupports": 246,
+      "failure": true
+    },
+    {
+      "a": 30,
+      "variables": 180,
+      "upperSupports": 366,
+      "failure": true
+    }
+  ]
+}

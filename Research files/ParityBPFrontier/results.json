@@ -1,0 +1,42 @@
+{
+  "peelResults": [
+    {
+      "n": 2,
+      "monomials": 4,
+      "states": 3,
+      "rankChecks": 5,
+      "selectorRank": 1
+    },
+    {
+      "n": 4,
+      "monomials": 24,
+      "states": 11,
+      "rankChecks": 33,
+      "selectorRank": 2
+    },
+    {
+      "n": 6,
+      "monomials": 160,
+      "states": 42,
+      "rankChecks": 233,
+      "selectorRank": 5
+    },
+    {
+      "n": 8,
+      "monomials": 1120,
+      "states": 163,
+      "rankChecks": 1697,
+      "selectorRank": 14
+    },
+    {
+      "n": 10,
+      "monomials": 8064,
+      "states": 638,
+      "rankChecks": 12585,
+      "selectorRank": 42
+    }
+  ],
+  "graphs": 360,
+  "restrictions": 35496,
+  "rankCuts": 5070
+}

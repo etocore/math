@@ -34,7 +34,36 @@ Our guaranteed lower bound increases by
 $2\log x/(r(r+1))+2\log\operatorname{rad}x/(r+1)$.
 An individual assignment in the source may do better than our rule. Retaining the higher score of both assignments preserves the new guarantee. For $r=1200,v=1201$ the source rule scores $1198$ and the new rule scores $1199$. This improves a local estimate. No change in the final abc constant follows here.
 
-For odd $r\ge3$, $v=r+2$ forces a loss of at least two. If $q=1$ use $k\le r$. If $q=2$ at least one depth is unused by parity. If $q\ge3$ the loss is at least $q-1$. Thus the fraction $(r-1)/(r+1)$ is sharp for those $r$ in this model. The source takes even $r=600j$ and sharpness there is a separate question.
+For odd $r\ge3$, $v=r+2$ forces a loss of at least two. If $q=1$ use $k\le r$. If $q=2$ at least one depth is unused by parity. If $q\ge3$ the loss is at least $q-1$. Thus the fraction $(r-1)/(r+1)$ is sharp for those $r$ in this model. The source takes even $r=600j$. The next section identifies sharp cases there.
+
+## Two even budgets and infinitely many sharp cases
+
+Use the coprime assignment above and optimize the score $G=(k-1)q$ over $1\le k\le r$, $1\le q$, $kq\le v$. The largest fraction of $v-1$ that can be guaranteed uniformly in $v$ depends on $r$.
+
+| Budget $r$ | Exact fraction | Worst depth $v$ | Attaining $(k,q)$ | Score |
+|---|---|---|---|---|
+| 600 | $300/301$ | 603 | $(301,2)$ | 600 |
+| 1200 | $1199/1201$ | 12011 | $(1091,11)$ | 11990 |
+
+The first budget used directly for rational abc in the cited source is $r=1200$. The general lower bound is sharp here. To see how to find a candidate, set $v=(r+1)m+1$. For $q=m$, taking $k=r$ gives equality in the general bound. For $q=m+1$ the remainder must equal $m$ to avoid a better score, which requires $m+1\mid r-1$. For $r=1200$, take $m=10$ since $1199=11\cdot109$. Check all alternatives with $q\le20$ by evaluating $(\min(r,\lfloor v/q\rfloor)-1)q$. Larger $q$ give at most $v-q\le11990$. This proves optimality at this depth.
+
+For comparison, $r=600$ allows a modest improvement. At $v=603$, a single copy gives at most 599, two give at most 600, and $q\ge3$ gives at most $603-q\le600$. To guarantee $300/301$ for every depth, write $v=600m+t$ with $0\le t<600$. For $m\ge600$ choose $(k,q)=(600,m)$. The desired bound is equivalent to $300(t-1)\le299m$, which holds since $t\le599$. For $1\le v<360000$, an exhaustive check finds a witness among $q\in\{m,\ldots,m+6\}$ with $q>0$ and $k=\min(600,\lfloor v/q\rfloor)$.
+
+Run `lean -DwarningAsError=true Even.lean` to verify both upper bounds, attaining witnesses and the large-depth argument in Lean 4.32.1. The remaining finite check for 600 uses `python3 check_even.py`. It covers all 359,999 positive depths below 360,000. The first successful offsets $q-m=0,1,2,3,4,5,6$ occur 180000, 179273, 708, 13, 2, 2 and 1 times respectively.
+
+### Nine residue classes of the source parameter
+
+The same obstruction works infinitely often. Set $r=600j$ and suppose
+$$
+j\equiv3\pmod7,\qquad j\not\equiv5,9\pmod{11}.
+$$
+For every such $j$, take $v=6r+7$. The choice $(k,q)=(r,6)$ gives exactly $6(r-1)$. If $q\le6$, increasing $k$ cannot improve it. If $q\ge13$ use $v-q\le6(r-1)$. For $7\le q\le12$ a larger score would require $q+(v\bmod q)<13$.
+
+- At $q=7$ the remainder is 6 because $r\equiv1\bmod7$.
+- At $q=8,9,10,12$ the remainder is 7 because each divides $3600$.
+- At $q=11$ the remainder is $(3j+7)\bmod11$. It is zero or one exactly in the two excluded classes.
+
+This proves exact sharpness on nine classes modulo 77 by the Chinese remainder theorem. It makes no assertion that these are all sharp classes. See `sharp_progression` and `attained_progression` in [Even.lean](Even.lean). With `capture` they show that changing how each prime is assigned independently to a single group cannot improve the worst-case fraction there. A stronger argument could still exploit simultaneous restrictions on $a,b,c$.
 
 ## What changes when one prime can occur twice
 

@@ -9,8 +9,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 MODULES = ("Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth",
            "PartitionRoth", "Mordell", "PartitionMordell", "Toric",
-           "ArtinReduction", "Skolem", "AffineSkolem")
-CHECKS = ("check_entropy.py", "traces/check.py", "check_rigidity.py", "sources/check.py", "experiments/check_geometry.py",
+           "ArtinReduction", "Skolem", "AffineSkolem",
+           "ParityMax", "MixedRank", "CommonShear")
+CHECKS = ("check_mixed.py", "check_frame.py", "check_entropy.py", "traces/check.py", "check_rigidity.py", "sources/check.py", "experiments/check_geometry.py",
           "check_compression.py", "check_even.py", "check_toric.py")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")

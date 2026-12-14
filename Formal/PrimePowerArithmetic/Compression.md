@@ -71,6 +71,8 @@ The [OpenAI manuscript, lines 1504–1532](https://github.com/openai/math/blob/0
 
 ## The remaining global step
 
+See [the common-frame calculation](CommonFrame.md) for the exact rank of the base intersection in the residue argument and the compatibility test for several shears.
+
 For a coprime positive triple $a+b=c$, set $H=\log c$, $R=\log\operatorname{rad}(abc)$ and $j\ge2$. If $R\le(1-1/j)H$, then the sum of the three compressed scores satisfies
 $$
 C_r(a)+C_r(b)+C_r(c)\ \ge\

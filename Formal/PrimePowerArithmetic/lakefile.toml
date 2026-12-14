@@ -5,4 +5,5 @@ defaultTargets = ["PrimePowerArithmetic"]
 [[lean_lib]]
 name = "PrimePowerArithmetic"
 roots = ["Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth", "PartitionRoth",
-         "Mordell", "PartitionMordell", "Toric", "ArtinReduction", "Skolem", "AffineSkolem"]
+         "Mordell", "PartitionMordell", "Toric", "ArtinReduction", "Skolem", "AffineSkolem",
+           "ParityMax", "MixedRank", "CommonShear"]

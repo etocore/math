@@ -2,10 +2,16 @@
 
 Can prime-power observations of several integers recover enough structure for the eight announced groups of problems? This directory contains independent proofs of restricted cases, an index of the external statements, and tests of exactly which information the observations preserve. **None of the eight groups is reproduced here in full.** The work is independent of the branching-program project. No historical priority is claimed.
 
-## Start with the two short arguments
+## What changes with three labels
+
+The [mixed-label argument](MixedLabels.md) separates three independent bits from two independent bits and their XOR. The pairs look identical. The three-way measurements differ, and in the XOR case even an arbitrary shared vector of random offsets cannot reproduce the five scores. In the strengthened model the obstruction holds at every prime. The proof uses the stated filtration identities. [The finite parity example](ParityMax.md) isolates a simpler ambiguity in the pair data.
+
+The [common-frame calculation for rational abc](CommonFrame.md) shows where a simultaneous Gaussian law **is** justified by extra source structure. It gives the exact rank of a large intersection and a residue criterion allowing several shears to be handled together.
+
+## Local formulas and their scope
 
 1. [Four rules force the local score](Rigidity.md). With one common label, normalization, monotonicity, translation and prime scaling determine the answer for every integral matrix containing the identity, even with real offsets. The proof reduces to Smith normal form and a flag over a finite field. This supplies the equal-label local formula that the Lean decoder takes as input.
-2. [A sharp half-entropy bound](Entropy.md). For these minor scores, also allowing a shared random perturbation of offsets, the entropy coefficient in the weighted comparison can be reduced from one to one half. A two-row example proves sharpness. The argument uses classical matrix scaling. Whether the full mixed-label filtration admits this representation is a separate issue.
+2. [A sharp half-entropy bound](Entropy.md). For these minor scores, also allowing a shared random perturbation of offsets, the entropy coefficient in the weighted comparison can be reduced from one to one half. A two-row example proves sharpness. The argument uses classical matrix scaling. The XOR example above excludes this representation in general. The half-entropy argument remains valid within its stated class.
 
 Both are written proofs with exact test programs. [Source evidence](traces/README.md) separates imports across 56 proof modules from paths through four exported proof values. [The 41-statement index](sources/README.md) gives the exact scope of the targets.
 
@@ -36,10 +42,10 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 12 modules into a fresh temporary directory with warnings as errors, checks 62 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs eight offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 15 modules into a fresh temporary directory with warnings as errors, checks 81 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs ten offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 
 ## The next test
 
-The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The next problem is to derive a constraint on several integers simultaneously. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.
+The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The [simultaneous calculation](CommonFrame.md) now handles compatible residues. The next case is two conflicting residues on one active block. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.

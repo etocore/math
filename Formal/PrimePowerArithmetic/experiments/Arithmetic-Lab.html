@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic without number labels</title>
+<style>
+:root{--navy:#132e40;--green:#006858;--pale:#e3f3eb;--muted:#465f6b;--paper:#f2f6f5;--line:#cddedb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,.hero{margin:auto;max-width:980px;padding:20px}header{background:var(--navy);color:white}.hero{padding-block:29px 54px}.hero p{color:#d8e7e6;max-width:720px}
+h1,h2,.result{font-family:Georgia,serif;letter-spacing:-.022em;font-weight:bold;line-height:1.15;margin:0}h1{font-size:clamp(34px,5.6vw,55px);margin:10px 0 14px}h2{font-size:26px;margin:6px 0 11px}p{margin:6px 0}.k{font-size:11px;color:var(--green);letter-spacing:.14em;text-transform:uppercase;font-weight:750}.hero .k{color:#abeaab}
+main{margin-top:-48px}section,.card{border:1px solid var(--line);border-radius:14px;background:white;padding:22px;margin:0 0 15px;min-width:0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.between{justify-content:space-between}.two{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.sub{font-size:14px;color:var(--muted)}label,button{font-size:14px;font-weight:600}button,select{border:1px solid #9bbcb4;background:white;border-radius:8px;color:var(--navy);padding:10px 15px;cursor:pointer}button:hover{background:var(--pale)}:focus-visible{outline:3px solid #e8a14a;outline-offset:2px}select{font:600 17px system-ui;margin:0 6px}button.primary{color:white;background:var(--green);border-color:var(--green)}
+.result{font-size:33px;margin:11px 0;color:var(--green);overflow-wrap:anywhere}.band{margin-top:14px;padding:11px 15px;background:var(--pale);color:#07584d;border-radius:8px;overflow-wrap:anywhere}
+.check{display:flex;gap:6px;align-items:center;cursor:pointer}input{width:18px;height:18px;accent-color:var(--green)}
+.tag{display:inline-block;font-family:ui-monospace,monospace;border:1px solid var(--line);color:var(--muted);padding:1px 6px;border-radius:5px;font-size:.84em}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}
+td:last-child{font-weight:650;color:var(--green)}
+.steps{margin-top:14px}.layers{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px}.pill{font:600 14px ui-monospace,monospace;padding:4px 7px;color:#0a584c;background:var(--pale);border-radius:5px}
+.sq{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;min-width:0}.eq{font:600 18px Georgia,serif;margin:4px 0 10px}
+details{margin-top:12px}summary{color:var(--green);font-weight:650;cursor:pointer}footer{font-size:13px;color:var(--muted);padding-bottom:18px}
+@media(max-width:650px){main,.hero{padding-inline:12px}.two{display:block}section,.card{padding:16px}button,select{padding:9px 11px}select{margin:0}td,th{font-size:13px;padding:9px 4px}h2{font-size:24px}.hero{padding-bottom:49px}}
+</style></head>
+<body>
+<header><div class="hero"><div class="k">Math project &nbsp; / &nbsp; Experiment 02</div><h1>Arithmetic without number labels</h1><p>Give 801 points random names. Mark zero and one, shuffle the prime-power layers, and let group membership pick the points that represent the sum and product.</p></div></header>
+<main>
+<section>
+<div class="row between"><div class="row"><label for="a">First input</label><select id="a"></select><label for="b">Second</label><select id="b"></select></div><button class="primary" id="reshuffle">Shuffle all labels</button></div>
+<div class="row between" style="margin-top:16px"><label class="check"><input id="show" type="checkbox" checked>Reveal the answer key</label><button id="example">Try −7 and 7</button></div>
+<div class="band" id="given"></div>
+</section>
+<div class="two" aria-live="polite"><div class="card"><div class="k">Addition</div><div class="result" id="sum"></div><p class="sub" id="sum_id"></p></div>
+<div class="card"><div class="k">Multiplication</div><div class="result" id="product"></div><p class="sub" id="product_id"></p></div></div>
+<section>
+<div class="k">Inside the calculation</div><h2>Two square tests determine the product</h2>
+<p>The two squares differ by four times the product. The decoder finds that gap and looks up the point that doubles twice to reach it.</p>
+<table><thead><tr><th>Relation to match</th><th>Returned ID</th><th>Key</th></tr></thead><tbody id="steps"></tbody></table>
+<p class="sub">A negative point is the one that adds to a given point to make zero. Addition matches two pairs of group memberships and handles the repeated-input case separately.</p>
+</section>
+<section><div class="k">Inspect the evidence</div><h2>Why the first square passes</h2>
+<p>Each badge represents a layer where the two points coincide. The decoder combines the first two sets in each box. The last set must be exactly their union.</p>
+<div class="two" id="layers"></div><p class="sub" id="layerhelp"></p>
+<details><summary>Why this rule works</summary><p>If y is the square of x, then y − x = x(x − 1) and y + x = x(x + 1). In each product the factors are consecutive. Every prime power dividing the product therefore divides one of the two factors. One comparison can admit a reflected answer. The two comparisons together leave only the square.</p></details>
+</section>
+<section><div class="k">Verification</div><h2>Check the whole input range</h2>
+<button id="verify">Test every ordered pair</button><div role="status" id="tested" class="band">Select the test to check 441 sums and 441 products under this shuffle.</div>
+<details><summary>Exactly what the decoder can see</summary><p>The generator assigns anonymous IDs to each integer from −400 through 400. For each pair it supplies a set of layers for which the score loss reaches full depth. The layers cover all prime powers up to 800, plus a power of two greater than 800. The decoder receives only those sets, the full layer set and the two reference IDs. This demo has one ID per value, so it restores all layers on the diagonal. The bundled Python test also covers repeated IDs for the same value.</p>
+<p>The function named decoder in this file has no access through its arguments to the integer answer key or numerical prime labels. The display and test harness have the key. This is a mathematical demonstration on a single device. It provides no cryptographic isolation.</p>
+<p>Inputs from −10 to 10 have sums and differences of magnitude at most 20. Both squares and four times the product fit in −400 through 400. The full mathematical result assumes all integer points and all prime-power levels.</p></details></section>
+<footer>Everything runs locally. No network requests are made. The accompanying Lean file proves the abstract relations for the specified integer score model. This interactive implementation is tested separately.</footer></main>
+<script>
+'use strict';
+// The only observations supplied to the decoder are anonymous IDs, two
+// distinguished points, incidence masks, and the mask of all layers.
+function decoder(raw, all, o, u) {
+ const pts=Array.from(raw.keys());
+ const P=(x,y)=>x===y?all:raw.get(x).get(y);
+ function unique(check){
+  let found;
+  for(const p of pts)if(check(p)){
+   if(found!==undefined)throw Error('Multiple points pass');
+   found=p;
+  }
+  if(found===undefined)throw Error('Witness lies outside the table');
+  return found;
+ }
+ const neg=x=>x===o?o:unique(z=>z!==x&&P(x,o)===P(z,o));
+ const add=(a,b)=>unique(c=>P(a,o)===P(c,b)&&P(b,o)===P(c,a)&&!(c===o&&a===b&&a!==o));
+ const minusOne=neg(u);
+ function square(x){
+  const nx=neg(x);
+  const set1=P(x,o)|P(x,u), set2=P(x,o)|P(x,minusOne);
+  return unique(y=>P(y,x)===set1&&P(y,nx)===set2);
+ }
+ const half=y=>unique(x=>P(x,o)===P(y,x)&&!(y===o&&x!==o));
+ const cache=new Map();
+ function lookup(a,b){
+  if(!cache.has(a))cache.set(a,new Map());
+  if(cache.get(a).has(b))return cache.get(a).get(b);
+  const s=add(a,b),t=add(a,neg(b)), ss=square(s), tt=square(t);
+  const q=add(ss,neg(tt)),h=half(q),c=half(h);
+  const res={s,t,ss,tt,q,h,c,ns:neg(s),minusOne};
+  cache.get(a).set(b,res);
+  return res;
+ }
+ return {P,lookup};
+}
+// Observation generator and answer key. All numerical labels live here.
+function makeExperiment(){
+ function shuffled(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const seq=n=>Array.from({length:n},(_,j)=>j);
+ const mods=[];
+ for(let p=2;p<=800;p++){
+  let prime=true;
+  for(let k=2;k*k<=p;k++)if(p%k===0){prime=false;break}
+  if(prime)for(let q=p;q<=800;q*=p)mods.push(q);
+ }
+ mods.push(1024);shuffled(mods);
+ const full=(1n<<BigInt(mods.length))-1n;
+ const hits=seq(801).map(g=>mods.reduce((r,m,i)=>g!==0&&g%m===0?r|(1n<<BigInt(i)):r,0n));
+ const values=shuffled(seq(801).map(x=>x-400));
+ const labels=seq(801).map(x=>'P'+(x+1).toString().padStart(3,'0'));
+ const key=new Map(labels.map((id,i)=>[id,values[i]]));
+ const id=new Map(values.map((v,i)=>[v,labels[i]]));
+ const raw=new Map();
+ for(const x of labels){
+  const row=new Map();
+  for(const y of labels)row.set(y,hits[Math.abs(key.get(x)-key.get(y))]);
+  raw.set(x,row);
+ }
+ const o=id.get(0),u=id.get(1);
+ return {key,id,o,u,mods,full,...decoder(raw,full,o,u)};
+}
+const el=id=>document.getElementById(id);
+let state;
+function input(v){return Number(el(v).value)}
+function submit(){
+ const {key,id,o,u,P,lookup,mods,full}=state, show=el('show').checked;
+ const a=id.get(input('a')),b=id.get(input('b'));
+ const {s,t,ss,tt,q,h,c,ns,minusOne}=lookup(a,b);
+ const val=x=>show?String(key.get(x)):x;
+ const signed=x=>show&&key.get(x)<0?'('+val(x)+')':val(x);
+ el('given').textContent='Input IDs '+a+' and '+b+' · Zero '+o+' · One '+u;
+ for(const [target,op,v] of [['sum',' + ',s],['product',' × ',c]]){
+   el(target).textContent=val(a)+op+signed(b)+' = '+val(v);
+   el(target+'_id').textContent=show?'Returned point '+v:'The answer key is hidden.';
+ }
+ el('steps').innerHTML=[['Sum',s],['Difference',t],['Square of sum',ss],['Square of difference',tt],['Gap between squares',q],['Half the gap',h],['Half again',c]].map(([l,v])=>'<tr><td>'+l+'</td><td><span class="tag">'+v+'</span></td><td>'+(show?key.get(v):'—')+'</td></tr>').join('');
+ function badges(mask){
+  if(mask===full)return '<span class="pill">All layers</span>';
+  if(mask===0n)return '<span class="pill">No layers</span>';
+  return mods.map((m,i)=>mask&(1n<<BigInt(i))?'<span class="pill">L'+(i+1)+(show?' · '+m:'')+'</span>':'').join('');
+ }
+ const term=(x,y)=>'<div class="sub steps">'+val(x)+' and '+val(y)+'</div><div class="layers">'+badges(P(x,y))+'</div>';
+ el('layers').innerHTML=[[u,s],[minusOne,ns]].map(([side,point],k)=>'<div class="sq"><div class="eq">'+(k?'Second match':'First match')+'</div>'+term(s,o)+term(s,side)+'<hr style="border:0;border-top:1px solid #cddedb;margin:14px 0 2px">'+term(ss,point)+'<div class="band">Union matches ✓</div></div>').join('');
+ el('layerhelp').textContent=show?'Each badge shows the anonymous layer ID followed by its modulus. Only the ID is available to the decoder.':'Each badge shows an anonymous layer ID. No numerical moduli are displayed.';
+}
+function testAll(){
+ let n=0;
+ for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){
+  const r=state.lookup(state.id.get(i),state.id.get(j));
+  if(state.key.get(r.s)!==i+j||state.key.get(r.c)!==i*j)throw Error('A check failed');
+  n++;
+ }
+ el('tested').textContent='Passed all '+n+' sums and '+n+' products, including zeros, equal inputs and negative values.';
+}
+function draw(){
+ state=makeExperiment();
+ el('tested').textContent='Select the test to check 441 sums and 441 products under this shuffle.';
+ submit();
+}
+for(const v of ['a','b']){
+ for(let i=-10;i<=10;i++)el(v).add(new Option(i,i));
+ el(v).value=v==='a'?'6':'7';
+ el(v).onchange=submit;
+}
+el('show').onchange=submit;
+el('example').onclick=()=>{el('a').value='-7';el('b').value='7';submit()};
+el('reshuffle').onclick=draw;el('verify').onclick=testAll;draw();
+</script></body></html>

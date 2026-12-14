@@ -1,6 +1,18 @@
 # Prime-power arithmetic
 
-Can prime-power observations of several integers recover enough structure for the eight announced groups of problems? This directory contains independent proofs of restricted cases, an index of the external statements, and tests of exactly which information the observations preserve. **None of the eight groups is reproduced here in full.** The work is independent of the branching-program project. No historical priority is claimed.
+**How little of the displacement table can we keep and still recover arithmetic?** Start with [One bit per pair](OneBit.md). On the entire integer line, keep whether the hits in each prime chain pair off. This is a symmetric graph marking exactly the square gaps, including zero. The decoder receives no numerical coordinates, prime names or distances.
+
+| Available information | Result | Where to look |
+|---|---|---|
+| Square-gap graph and names for zero and one | Fixed formulas recover order, addition and multiplication on the original points, even with duplicate identifiers | [Lean proof on opaque identifiers](SquareHidden.lean) |
+| Same graph with no marked points | A copy of the ring on equivalence classes of pairs, the smallest possible tuple length in this model | [Lean construction](Unmarked.lean) and [lower bound](OneBit.md#no-marks-at-all) |
+| Only first-power congruences, compressed to one bit per triple | First-order arithmetic on the line with two marks | [Written proof](PrimeOnly.md) and [Lean recovery of the prime layers](PrimeRows.lean) |
+| Whether any prime hits on a nonzero gap | An algorithm for the integer path, with a sharp error threshold on finite intervals | [Window theorem](Window.md) and [Python decoder](experiments/unit_path.py) |
+| Other choices of a distance bit | Necessary diameter conditions and a construction with arbitrarily sparse allowed gaps | [Diameter proof](Diameter.md) |
+
+The amount of information retained differs from the cost of acquiring it. The [raw-query obstruction](OneBit.md#different-costs-and-different-questions) explains why a finite number of individual layer queries cannot always decide even a specified sum on the unbounded line.
+
+The earlier work on the eight announced groups of problems remains below for reference. **None of those groups is reproduced here in full.** No historical priority is claimed.
 
 ## What changes with three labels
 
@@ -30,7 +42,7 @@ Both are written proofs with exact test programs. [Source evidence](traces/READM
 | 7. ERH, Artin and Dedekind | [Two zeta identities conditional on Artin holomorphy](Analytic.md), with an unconditional cubic example and the partition kernel in Lean | Analytic continuation in general and the zero-location estimate |
 | 8. Skolem and other applications | [Modular certificates](Skolem.md) and [exact affine tails](AffineSkolem.md), including a zero at index one million and limitations of modular testing | Guaranteed decisions and output bounds for every recurrence, plus the other corollaries |
 
-## What the decoder sees
+## The original full-table decoder
 
 [Arithmetic.lean](Arithmetic.lean) defines addition and multiplication from a family of binary observations with two marked points. In `PartitionGeometry.hidden_ring`, point identifiers cover all integer values and layer identifiers cover all prime powers. Both maps may have repetitions. One bit for each pair and layer says whether the loss reaches the full cutoff. The decoder compares rows to recover equality and uses unions of layers to recognize squares. It uses two squares to recognize a product.
 
@@ -44,10 +56,10 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 15 modules into a fresh temporary directory with warnings as errors, checks 86 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs ten offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 25 modules into a fresh temporary directory with warnings as errors, checks 142 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs eleven offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 
-## The next test
+## Earlier application questions
 
 The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The [simultaneous calculation](CommonFrame.md) now handles compatible residues. The first unknown distance after restriction is between labels zero and one on one depth-zero block at an interior threshold. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.

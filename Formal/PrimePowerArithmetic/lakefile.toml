@@ -1,0 +1,8 @@
+name = "primePowerArithmetic"
+version = "0.1.0"
+defaultTargets = ["PrimePowerArithmetic"]
+
+[[lean_lib]]
+name = "PrimePowerArithmetic"
+roots = ["Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth", "PartitionRoth",
+         "Mordell", "PartitionMordell", "Toric", "ArtinReduction", "Skolem", "AffineSkolem"]

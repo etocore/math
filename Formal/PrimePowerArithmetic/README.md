@@ -1,20 +1,45 @@
 # Prime-power arithmetic
 
-This directory is independent of the branching program project. It uses Lean 4.32.1 and Std.
+Can prime-power observations of several integers recover enough structure for the eight announced groups of problems? This directory contains independent proofs of restricted cases, an index of the external statements, and tests of exactly which information the observations preserve. **None of the eight groups is reproduced here in full.** The work is independent of the branching-program project. No historical priority is claimed.
 
-## Starting point
+## Start with the two short arguments
 
-[Arithmetic.lean](Arithmetic.lean) defines addition and multiplication from a family of binary observations with two marked points. The main result is `PartitionGeometry.hidden_ring`. The point identifiers must cover all integer values, and the layer identifiers must cover all prime powers. Both maps may have repetitions.
+1. [Four rules force the local score](Rigidity.md). With one common label, normalization, monotonicity, translation and prime scaling determine the answer for every integral matrix containing the identity, even with real offsets. The proof reduces to Smith normal form and a flag over a finite field. This supplies the equal-label local formula that the Lean decoder takes as input.
+2. [A sharp half-entropy bound](Entropy.md). For these minor scores, also allowing a shared random perturbation of offsets, the entropy coefficient in the weighted comparison can be reduced from one to one half. A two-row example proves sharpness. The argument uses classical matrix scaling. Whether the full mixed-label filtration admits this representation is a separate issue.
 
-One bit for each pair and layer says whether the difference in scores reaches the full cutoff. The decoder compares rows to recover equality and uses unions of layers to recognize squares. It can use two squares to recognize a product. The proof starts at the explicit single-label score formulas. It does not construct an arithmetic tensor model or give height bounds.
+Both are written proofs with exact test programs. [Source evidence](traces/README.md) separates imports across 56 proof modules from paths through four exported proof values. [The 41-statement index](sources/README.md) gives the exact scope of the targets.
 
-Run from this directory with the pinned Lean toolchain and Python 3.10 or later.
+## Progress by problem
 
-```sh
-lean -DwarningAsError=true Arithmetic.lean
-python3 experiments/check_geometry.py
-```
+| Group | Result here | Work still required |
+|---|---|---|
+| 1. abc and Szpiro | [Rational abc](Abc.md) for cube-free larger terms, two failed shortcuts and [sharp estimates for grouping prime powers](Compression.md) | Control the height for unrestricted sums, then the number-field and discriminant statements |
+| 2. Effective Roth and subspace theorem | [Effective separation for irreducible quadratics](Roth.md), including a discriminant test using incidence | Approximation in degree at least three and the subspace estimates |
+| 3. Effective Mordell and Shafarevich | [All rational points on an explicit genus-two family](Mordell.md) by quartic descent, with the cleared equations in Lean | General curves, number fields and bounds on models |
+| 4. Vojta and Bombieri–Lang | [Three marked points on the rational line](Abc.md#the-link-with-vojta) on a restricted set of inputs. The [genus-two family](Mordell.md) also gives explicit non-density there | General exceptional sets, heights and truncation estimates |
+| 5. Zilber–Pink | [A torus calculation](Toric.md) with exact torsion counts for a monomial family, plus [a fixed height model](ToricHeights.md). The adjugate certificate is in Lean | General mixed data and effective model bounds |
+| 6. Candidate absolute shtuki | [A shared filtered object and local laws](traces/README.md) traced in the source | No separate target among the 41 identifies this term. A complete construction and author identification are absent |
+| 7. ERH, Artin and Dedekind | [Two zeta identities conditional on Artin holomorphy](Analytic.md), with an unconditional cubic example and the partition kernel in Lean | Analytic continuation in general and the zero-location estimate |
+| 8. Skolem and other applications | [Modular certificates](Skolem.md) and [exact affine tails](AffineSkolem.md), including a zero at index one million and limitations of modular testing | Guaranteed decisions and output bounds for every recurrence, plus the other corollaries |
 
-The [offline experiment](experiments/Arithmetic-Lab.html) needs a browser with JavaScript enabled. Download and open it locally. The Python [decoder](experiments/blind.py) receives opaque IDs and memberships. The test harness retains the answer key. Experiments on finite tables supplement the proof for the full integer line.
+## What the decoder sees
 
-Julia Robinson's [Theorem 1.2](https://www.math.umd.edu/~laskow/713/Spring17/juliarobinson.pdf#page=4) is a classical antecedent on definability from successor and divisibility. No historical priority is claimed.
+[Arithmetic.lean](Arithmetic.lean) defines addition and multiplication from a family of binary observations with two marked points. In `PartitionGeometry.hidden_ring`, point identifiers cover all integer values and layer identifiers cover all prime powers. Both maps may have repetitions. One bit for each pair and layer says whether the loss reaches the full cutoff. The decoder compares rows to recover equality and uses unions of layers to recognize squares. It uses two squares to recognize a product.
+
+These are definitions on the full integer line. The [offline experiment](experiments/Arithmetic-Lab.html) and [Python decoder](experiments/blind.py) test finite tables with scrambled identifiers. Download the HTML to run it locally. Julia Robinson's [Theorem 1.2](https://www.math.umd.edu/~laskow/713/Spring17/juliarobinson.pdf#page=4) is a classical antecedent on definability from successor and divisibility.
+
+## Reproduction
+
+Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
+
+~~~sh
+python3 verify.py
+~~~
+
+This compiles 12 modules into a fresh temporary directory with warnings as errors, checks 62 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs eight offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+
+The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
+
+## The next test
+
+The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The next problem is to derive a constraint on several integers simultaneously. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.

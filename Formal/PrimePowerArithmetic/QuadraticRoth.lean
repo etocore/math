@@ -3,7 +3,7 @@ import Std
 /-!
 A constant-explicit quadratic special case of effective Roth over the rationals.
 The ambient ordered commutative ring hosts the chosen root. The theorem is
-stated without division or fractional powers. See README.md for the real form.
+stated without division or fractional powers. See Roth.md for the real form.
 -/
 namespace QuadraticRoth
 open Lean.Grind

@@ -8,6 +8,8 @@ The [mixed-label argument](MixedLabels.md) separates three independent bits from
 
 The [common-frame calculation for rational abc](CommonFrame.md) shows where a simultaneous Gaussian law **is** justified by extra source structure. It gives the exact rank of a large intersection and a residue criterion allowing several shears to be handled together.
 
+[Two conflicting residues](Sector.md) produce a rank discrepancy above 49% of the common meet at depth zero. The next restriction in the source erases this example. [After restriction](Quotient.md), affine symmetry reduces the two-integer measurement to a table indexed by valuation depth. It also gives a bound on the error of [replacing many labels by one](Quotient.md#replacing-many-labels-at-once).
+
 ## Local formulas and their scope
 
 1. [Four rules force the local score](Rigidity.md). With one common label, normalization, monotonicity, translation and prime scaling determine the answer for every integral matrix containing the identity, even with real offsets. The proof reduces to Smith normal form and a flag over a finite field. This supplies the equal-label local formula that the Lean decoder takes as input.
@@ -42,10 +44,10 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 15 modules into a fresh temporary directory with warnings as errors, checks 81 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs ten offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 15 modules into a fresh temporary directory with warnings as errors, checks 86 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs ten offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 
 ## The next test
 
-The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The [simultaneous calculation](CommonFrame.md) now handles compatible residues. The next case is two conflicting residues on one active block. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.
+The power-of-two example in [Abc.md](Abc.md) rules out a general bound that discards the primes occurring once. Single-prime assignments also hit exact limits in [Compression.md](Compression.md). The [simultaneous calculation](CommonFrame.md) now handles compatible residues. The first unknown distance after restriction is between labels zero and one on one depth-zero block at an interior threshold. In the rational abc source, the concrete step to isolate is the simultaneous vanishing and prime avoidance argument in `project-11/src/P/M56484.lean`, lines 90–101, used in `M03901.lean`. A bound that requires knowing the answer to abc beforehand would be circular.

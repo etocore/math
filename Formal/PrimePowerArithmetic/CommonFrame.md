@@ -79,3 +79,5 @@ For the `.t` atoms of `M04007:176–187` the requests are precisely on the block
 [CommonShear.lean](CommonShear.lean) checks the abstract residue gluing and simultaneous transport of finite expressions, with locality and the rank-preserving maps as hypotheses. [check_frame.py](check_frame.py) compares the criterion with exhaustive search on 16,384 pairs and checks the Gaussian block formula numerically at twelve parameter choices.
 
 The rank of the base meet and the compatible expressions do not supply prime selection, uniform approximation for the entire transfer list, or an unrestricted abc height bound.
+
+For conflicting residues, [Sector.md](Sector.md) gives a strict discrepancy and shows how the subsequent restriction removes it. [Quotient.md](Quotient.md) treats displacements in the restricted interval and the cost of replacing several labels together.

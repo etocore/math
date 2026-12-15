@@ -49,7 +49,7 @@ The [simultaneous affine action](Quotient.md#simultaneous-action) gives equal si
 
 A second consequence allows varied thresholds. If **each block sees at most two distinct labels** from the triple across an entire family of atoms, one can choose a translating and unit-scaling map on that block carrying both labels to the requested permutation. All pair differences have the same truncated valuation. This works simultaneously on every block and fixes the common endpoints and second-slot tests. Thus even mixed words in such a family have equal ranks under the permutation. Every fixed reference shear in a first-slot test has to be accounted for in this argument.
 
-These results leave open words using several thresholds and all three labels on the same block, or auxiliary observations beyond the three inputs. They do not assert blindness of the entire arithmetic transfer list.
+These results leave open words using several thresholds and all three labels on the same block, or auxiliary observations beyond the three inputs. [The follow-up calculation](TransferSymmetry.md) treats the whole prescribed list for a family of intermediate arithmetic inputs. An extra intersection with a named grid marker distinguishes them using the same transfer budget.
 
 ## 2. A measurement using the full flags
 

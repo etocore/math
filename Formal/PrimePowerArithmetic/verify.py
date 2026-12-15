@@ -13,10 +13,10 @@ MODULES = ("Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth",
            "ParityMax", "MixedRank", "CommonShear", "PrimeRows", "Collapsed",
            "SquareWalk", "SquareBit", "SquareOrder", "FourSquares", "SquareRing",
            "SquareDecode", "SquareHidden", "Unmarked",
-           "MidpointImage", "MidpointDigits")
+           "MidpointImage", "MidpointDigits", "TransferSymmetry")
 CHECKS = ("experiments/check_unit_path.py", "check_mixed.py", "check_frame.py", "check_entropy.py", "traces/check.py", "check_rigidity.py", "sources/check.py", "experiments/check_geometry.py",
           "check_compression.py", "check_even.py", "check_toric.py", "check_residue_code.py",
-          "check_midpoint_tensor.py", "check_midpoint_frame.py")
+          "check_midpoint_tensor.py", "check_midpoint_frame.py", "check_transfer_symmetry.py")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
 

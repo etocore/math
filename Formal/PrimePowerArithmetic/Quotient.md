@@ -4,6 +4,8 @@ The [large discrepancy before restriction](Sector.md) disappears when each input
 
 These are deductions from the residue model in [CommonFrame.md](CommonFrame.md). The exact sizes of the intersections for distinct residues remain open in this project. References are to `Arithmetic/project-11/src/P/` in the [source archive](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html).
 
+[The three-input continuation](MidpointFrame.md) proves that every finite meet/join word at one common threshold has permutation-invariant rank when the three pair distances agree. It compares this information with an extra observation before restriction.
+
 ## Which tests survive
 
 Write $H,N,\Delta$ for `P.A`, `P.N`, `P.Δ` with $N>0$ and $\Delta=\varepsilon N>0$. Use the source's $M$ and $O$ (`M38138:62–75`, `M04007:141–174`). In the original Gaussian frame the part of $M$ outside $O$ is

@@ -4,6 +4,8 @@ This note continues the one-geodesic calculation in *Reconstructing integers tog
 
 **Scope.** We prove the translation of a specified numerical formula, using the Gaussian cut formula in the linked preprint as an input. The earlier identification of this number with an abstract local score has extra hypotheses, recalled below. We make no priority claim and draw no conclusion about an author's intended definition.
 
+For three residue labels, [the midpoint tensor](MidpointTensor.md) uses one fixed input tensor, separate maps at the leaves and two cuts to compute the exact conversion cost. It is a separate family whose proof does not require the geodesic hypothesis.
+
 ## What is given
 
 Take $n$ integral columns $v_i$ of an $r$-row matrix $V$ containing the identity, with $r\ge 1$, a prime $p$, arbitrary real offsets $\beta_i$, and real slopes $a_i$. Let $B$ run over sets of $r$ columns with nonzero determinant. Define

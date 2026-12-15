@@ -18,6 +18,14 @@ The earlier work on the eight announced groups of problems remains below for ref
 
 [From displacement to a finite abelian code](ResidueCode.md) records the earlier one-geodesic formula and gives a finite code whose collinear cut price recovers it after normalization. It works even at primes dividing a nonzero minor. The distinction between **one shared Gaussian** and **unrelated labels** is essential. The score translation uses OpenAI's Gaussian cut formula. The identification with the local lattice model uses additional hypotheses listed in the note.
 
+### Midpoints and exact tensor conversion
+
+[Two cuts determine the cost of changing a congruence](MidpointTensor.md). For a four-party graph tensor that retains the input, the anchor rank and one two-leaf rank characterize conversion between arbitrary powers, including the exact number of direct summands and the best relative Frobenius error. At depth 65, changing an exact midpoint into a last-digit mismatch costs 131 input factors for 130 outputs. The reverse works one for one.
+
+[What survives a common threshold?](MidpointFrame.md) proves a limit on extracting this information from the restricted tests. With three equidistant labels at one threshold, even arbitrary meet/join words have permutation-invariant ranks. A measurement using full filtrations and an extra independent slot distinguishes the middle label. Whether the full arithmetic transfer list can access this measurement remains open.
+
+[MidpointImage.lean](MidpointImage.lean) proves the congruence image criterion and [MidpointDigits.lean](MidpointDigits.lean) proves the digit reconstruction used in the conversions. The tensor theorem and filtration arguments are written proofs.
+
 ## What changes with three labels
 
 The [mixed-label argument](MixedLabels.md) separates three independent bits from two independent bits and their XOR. The pairs look identical. The three-way measurements differ, and in the XOR case even an arbitrary shared vector of random offsets cannot reproduce the five scores. In the strengthened model the obstruction holds at every prime. The proof uses the stated filtration identities. [The finite parity example](ParityMax.md) isolates a simpler ambiguity in the pair data.
@@ -60,7 +68,7 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 25 modules into a fresh temporary directory with warnings as errors, checks 142 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs twelve offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 27 modules into a fresh temporary directory with warnings as errors, checks 150 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs fourteen offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 

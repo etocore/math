@@ -8,4 +8,5 @@ roots = ["Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth", "Partition
          "Mordell", "PartitionMordell", "Toric", "ArtinReduction", "Skolem", "AffineSkolem",
            "ParityMax", "MixedRank", "CommonShear", "PrimeRows", "Collapsed",
            "SquareWalk", "SquareBit", "SquareOrder", "FourSquares", "SquareRing",
-           "SquareDecode", "SquareHidden", "Unmarked"]
+           "SquareDecode", "SquareHidden", "Unmarked",
+           "MidpointImage", "MidpointDigits"]

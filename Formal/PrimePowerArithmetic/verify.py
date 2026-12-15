@@ -14,7 +14,7 @@ MODULES = ("Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth",
            "SquareWalk", "SquareBit", "SquareOrder", "FourSquares", "SquareRing",
            "SquareDecode", "SquareHidden", "Unmarked")
 CHECKS = ("experiments/check_unit_path.py", "check_mixed.py", "check_frame.py", "check_entropy.py", "traces/check.py", "check_rigidity.py", "sources/check.py", "experiments/check_geometry.py",
-          "check_compression.py", "check_even.py", "check_toric.py")
+          "check_compression.py", "check_even.py", "check_toric.py", "check_residue_code.py")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])")
 

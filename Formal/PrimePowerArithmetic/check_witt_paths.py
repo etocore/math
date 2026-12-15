@@ -95,6 +95,25 @@ def carries():
             assert intersection == 5**min(n, j)
 
 
+def packed_triples():
+    # The first coordinate forces equal scalar parameters on both lines.
+    # Count intersections without factoring the midpoint error.
+    ranks = {}
+    counts = {1: 0, 5: 0, 25: 0}
+    for x, y, z in product(range(25), repeat=3):
+        v = (1, x, y, z, 0)
+        gv = (*v[:4], (v[4] + v[1] - 2*v[2] + v[3]) % 25)
+        size = sum(all(k*(a-b) % 25 == 0 for a, b in zip(v, gv)) for k in range(25))
+        assert (size == 25) == ((x+z) % 25 == 2*y % 25)
+        assert (size >= 5) == ((x+z) % 5 == 2*y % 5)
+        counts[size] += 1
+        if (x, y, z) in ((0, 5, 10), (0, 10, 5)):
+            ranks[x, y, z] = size
+    assert counts == {1: 12500, 5: 2500, 25: 625}
+    assert ranks == {(0, 5, 10): 25, (0, 10, 5): 5}
+    return sum(counts.values())
+
+
 def constants():
     assert Fraction(1414, 1000)**2 < 2 < Fraction(3, 2)**2
     # A tighter bound uses log2(5N+1) <= 15+(N-4096)/2048.
@@ -110,9 +129,10 @@ def constants():
 
 if __name__ == "__main__":
     carries()
+    triples = packed_triples()
     constants()
     count = sum(quadratic_test(n) for n in (1, 2))
     print(f"Checked {count:,} two-slot differences over the unramified quadratic rings,"
-          " 7 carry depths and the four-cycle constants.")
+          f" {triples:,} packed triples, 7 carry depths and the four-cycle constants.")
     print("Zero-threshold limiting ranks at depth 2:",
           [round(1/4 + asin(r/2)/(2*pi), 10) for r in range(3)])

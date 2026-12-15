@@ -18,7 +18,7 @@ The earlier work on the eight announced groups of problems remains below for ref
 
 [Follow the four-cycle into arithmetic](Crossing.md) traces the common starting point of the rational $abc$ and ERH constructions. On integral inputs the unrestricted signed test agrees with the dyadic modular test. Applying the modular-flat and shared-label results of *Arithmetic tensor geometry* gives an explicit lower bound for both crossing tests. The proof is written and takes those external theorems as inputs.
 
-[Which Witt digits survive in the flags?](WittPaths.md) derives a single limiting intersection rank for the first differing digit of two truncated Witt vectors. The rank alone preserves extra symmetries. Labeled shears recover addition and multiplication on encoded classes. [WittKernel.lean](WittKernel.lean) checks the abstract scalar separation argument with explicit hypotheses. [Finite checks](check_witt_paths.py) exercise carries and shears. Neither result identifies the unpublished definition of absolute shtukas.
+[Which Witt digits survive in the flags?](WittPaths.md) derives a single limiting intersection rank for the first differing digit of two truncated Witt vectors. For a triple packed into one line, a fixed shear gives an exact midpoint test at threshold zero. The rank alone preserves extra symmetries. Labeled shears recover addition and multiplication on encoded classes. [WittKernel.lean](WittKernel.lean) checks the abstract scalar separation argument with explicit hypotheses. [Finite checks](check_witt_paths.py) exercise carries and shears. Neither result identifies the unpublished definition of absolute shtukas.
 
 ## The shared Gaussian and the OpenAI comparison
 

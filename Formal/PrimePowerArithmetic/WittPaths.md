@@ -90,7 +90,29 @@ Hence the correlation is $r/n$. For two standard normal projections of an isotro
 
 The measured intersection lies between the joint upper tails of the fixed lines at $(\epsilon_D,\epsilon_D)$ and $(-\epsilon_D,-\epsilon_D)$. Each departure from the zero-threshold value is bounded by $2\epsilon_D/\sqrt{2\pi n\kappa}$ from the two marginal strips. This proves the second estimate. Successive limiting values differ by at least $1/(2\pi n)$. There is no uniform finite precision guarantee here without controlling the interleaving constants and their starting indices.
 
-## 4. Which structure supplies arithmetic?
+## 4. An exact midpoint test with one fixed shear
+
+The preceding argument gives a more concrete test of the [earlier symmetry example](MidpointFrame.md). It matters exactly how the input is presented.
+
+In a block over $R=\mathbb Z/p^n$, pack $x,y,z$ into the **one** line
+$$
+ L=R v,\qquad v=e_0+x e_1+y e_2+z e_3 .
+$$
+
+Fix the linear automorphism $g$ which adds coordinates 1 and 3 and subtracts twice coordinate 2 into the unused coordinate 4. Its inverse subtracts the same expression. It fixes all sufficiently late basis vectors, so it acts by [M07926:149–156](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M07926.lean#L149-L156) and [M30832:81–85](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M30832.lean#L81-L85). In particular $g v=v+(x-2y+z)e_4$.
+
+Let $H=\zeta(L)(0)$. Measure the rank of $H\wedge gH$ once. **There is no limit in this measurement**. For $r=v_p(x-2y+z)$ truncated at $n$, its value is exactly
+$$
+ \operatorname{val}(H\wedge gH)=\frac14+\frac{\arcsin(r/n)}{2\pi}.
+$$
+
+Indeed, $v$ and $e_4$ belong to a common basis since the first coordinate of $v$ is 1. The two lines in that basis have slopes zero and $x-2y+z$. Their sum and intersection are diagonal with the same lengths as in steps 2 and 3, which prove the formula directly. No choice of basis depending on the inputs is needed to **perform** the test. The action preserves steps and intersections. The measurement attains $1/2$ precisely at a midpoint congruence. Replacing the coefficients of the shear tests any fixed affine expression by also using coordinate zero.
+
+At $p=5,n=2$ the orders $(0,5,10)$ and $(0,10,5)$ have identical pairwise valuations. The first has error zero, the second has error $-15$ of valuation 1. The measured ranks are $1/2$ and $1/3$. More generally for $p>3$ and $h=p^{n-1}$ these two orders of $0,h,2h$ give a rank gap $\arccos(1-1/n)/(2\pi)$. This uses a *packed* input and a prescribed action. The earlier impossibility result on the three separately restricted inputs is unchanged.
+
+For Witt inputs one can use the same fixed word of shears on a tuple with a fresh zero slot. Comparing the path before and after this word leaves just the affine error in the difference, so the limiting rank test above applies. A constant term can be supplied by a fixed unit slot.
+
+## 5. Which structure supplies arithmetic?
 
 The distance and limiting rank recover a valuation. A permutation of the first base-five digit that swaps 2 and 3 and leaves every higher digit alone preserves every pairwise valuation on $\mathbb Z/5^n$. It fixes 0 and 1 and fails to preserve $1+1=2$. This is a specific obstacle for any attempt to infer ring operations from these ranks alone.
 
@@ -109,10 +131,10 @@ For odd $p$ the source's actual Witt operators use the first $n$ coordinates of 
 
 The marked interpolation identity in [M30832:75–79](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M30832.lean#L75-L79) enters at $s=1$. Together with the symmetry exchanging $s$ and $1-s$ this yields a $6/p^D$ interleaving for units with $\sigma+\tau=1$ at [M11445:40–53](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M11445.lean#L40-L53) and [M11445:74–82](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M11445.lean#L74-L82). The passage to other levels and to a general nonzero sum is visible at [M82057:29–30](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M82057.lean#L29-L30), [M35835:180–183](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M35835.lean#L180-L183) and [M39982:67–90](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M39982.lean#L67-L90). Products of $n$ additive defects then become negligible in [M62968:187–194](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M62968.lean#L187-L194) and [M62968:210–231](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M62968.lean#L210-L231). The Witt operators are assembled at [M64368:29–37](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M64368.lean#L29-L37) and [M83425:132–148](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M83425.lean#L132-L148) and used at [M77216:159–168](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M77216.lean#L159-L168). This route explains the importance of marked operations even when a list of unmarked ranks has extra symmetries.
 
-## 5. Verification boundary
+## 6. Verification boundary
 
 [WittKernel.lean](WittKernel.lean) checks a second, shorter argument for the **scalar converse** with explicit hypotheses. The relation descends to the quotient since equal evaluations give equivalent paths. Translation preserves it, as does multiplication by a nonzero Teichmüller element by [M61821:125–128](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M61821.lean#L125-L128). For a nonzero difference $p^r u$, scale by the Teichmüller lift of the inverse residue of $u$, then take $p^{n-1-r}$ copies. This reaches $p^{n-1}$. The last nonzero slope is separated from zero by distance $\sqrt{2\kappa}$. Thus no nonzero difference can be in the zero class. Lean verifies the abstract descent and this implication given reachability and separation. It does not construct the block, prove Witt theory or formalize the limiting rank formula.
 
-[check_witt_paths.py](check_witt_paths.py) checks the carry calculation through depth seven and the elementary reductions for all 6,642 two-slot differences at depths one and two over $(\mathbb Z/3^n)[i]$, $i^2=-1$. This tests a residue field of order nine, so the reductions include coefficients outside the prime field.
+[check_witt_paths.py](check_witt_paths.py) checks all 15,625 packed triples modulo 25, the carry calculation through depth seven and the elementary reductions for all 6,642 two-slot differences at depths one and two over $(\mathbb Z/3^n)[i]$, $i^2=-1$. This tests a residue field of order nine, so the reductions include coefficients outside the prime field.
 
 The [comparison with the tensor lower bound](Crossing.md) concerns an earlier stage of the argument. Neither deduction identifies a global shtuka or proves that the restricted transfer list retains this rank.

@@ -14,6 +14,12 @@ The amount of information retained differs from the cost of acquiring it. The [r
 
 The earlier work on the eight announced groups of problems remains below for reference. **None of those groups is reproduced here in full.** No historical priority is claimed.
 
+## What the tensor and Witt constructions have in common
+
+[Follow the four-cycle into arithmetic](Crossing.md) traces the common starting point of the rational $abc$ and ERH constructions. On integral inputs the unrestricted signed test agrees with the dyadic modular test. Applying the modular-flat and shared-label results of *Arithmetic tensor geometry* gives an explicit lower bound for both crossing tests. The proof is written and takes those external theorems as inputs.
+
+[Which Witt digits survive in the flags?](WittPaths.md) derives a single limiting intersection rank for the first differing digit of two truncated Witt vectors. The rank alone preserves extra symmetries. Labeled shears recover addition and multiplication on encoded classes. [WittKernel.lean](WittKernel.lean) checks the abstract scalar separation argument with explicit hypotheses. [Finite checks](check_witt_paths.py) exercise carries and shears. Neither result identifies the unpublished definition of absolute shtukas.
+
 ## The shared Gaussian and the OpenAI comparison
 
 [From displacement to a finite abelian code](ResidueCode.md) records the earlier one-geodesic formula and gives a finite code whose collinear cut price recovers it after normalization. It works even at primes dividing a nonzero minor. The distinction between **one shared Gaussian** and **unrelated labels** is essential. The score translation uses OpenAI's Gaussian cut formula. The identification with the local lattice model uses additional hypotheses listed in the note.
@@ -68,7 +74,7 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 28 modules into a fresh temporary directory with warnings as errors, checks 162 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs fifteen offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 29 modules into a fresh temporary directory with warnings as errors, checks 168 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs sixteen offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 

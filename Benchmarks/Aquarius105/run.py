@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 import platform
 import random
 import statistics as stats
@@ -184,7 +183,7 @@ def main():
         driver=optional(["nvidia-smi","--query-gpu=driver_version","--format=csv,noheader"]),
         commit=optional(["git","rev-parse","HEAD"]), args=vars(args), free_B=free,total_B=total,
         allocated_payload_B=(width+3)*n+105, block=BLOCK,ranks=RANKS, meter_error=meter.reason,
-        source_hashes={f:digest((ROOT/f).read_bytes()) for f in ("run.py","routes.cu")},
+        source_hashes={f:digest((ROOT/f).read_bytes()) for f in ("run.py","routes.cu","suite.py","audit.py")},
         packages=optional([sys.executable,"-m","pip","list","--format=freeze"]),
         initial=meter.snapshot(),routes=routes)
     write("environment.json",meta)
@@ -231,6 +230,7 @@ def main():
             verify(out.get(),ref)
             trial=batch(ops,8)
             count=max(1,min(200000,round(8*args.seconds/max(trial,1e-6))))
+            out.fill(255)
             before=meter.snapshot()
             sync()
             meter.begin()

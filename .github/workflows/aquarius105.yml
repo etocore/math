@@ -28,5 +28,7 @@ jobs:
           ./host_test
           .venv/bin/python phase_reference.py
           .venv/bin/python audit.py --self-test
+          .venv/bin/python suite.py --help
+          .venv/bin/python run.py --help
       - name: Compile CUDA to compute_89 PTX without a GPU
         run: .venv/bin/python check_compile.py

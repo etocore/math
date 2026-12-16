@@ -65,8 +65,24 @@ Placement matters. Only the prime powers 2, 3 and 4 have totient at most two, gi
 
 **Concrete ambiguity.** At 105 swap 2 and 4 modulo 5, leaving the 3 and 7 coordinates unchanged. This fixes 0 and 1 and sends the old IDs of 2 and 4 to values 44 and 67. Yet $1+1=2$ and $44^2\equiv46\pmod{105}$. Both old output IDs fail. Reweighting any collection of these passive data gives identical inputs under both labelings.
 
+### Exactly how much is lost at 105?
+
+With marks 0 and 1, the whole period matrix admits **720 different addition tables and 180 different multiplication tables**. Every compatible relabeling must preserve equality modulo each prime because the corresponding local period can be read from the matrix. Thus it induces one permutation of the residue classes per prime. Conversely any independent choice of permutations fixing 0 and 1 works, since 105 is squarefree. This gives $1!\,3!\,5!=720$ labelings.
+
+Each gives a distinct successor function and therefore a distinct addition table. For products, two labelings give the same table exactly when their relative permutation preserves multiplication. On each prime channel it must fix zero and act as an automorphism of the cyclic group of nonzero residues. There are $\varphi(2)\varphi(4)\varphi(6)=4$ choices, giving $720/4=180$ tables. The offline test enumerates all 720 permutations and compares the entire product tables byte for byte.
+
+| Consecutive marks starting at 0 | Distinct profiles against the marks | Compatible labelings with all pairwise periods |
+|---:|---:|---:|
+| 2 | 27 | 720 |
+| 3 | 48 | 48 |
+| 4 | 75 | 6 |
+| 5 | 90 | 2 |
+| 6 | 105 | 1 |
+
+For $k$ such marks each prime channel contributes $\min(p,k+1)$ profiles and $\max(0,p-k)!$ permutations. The counts multiply across channels. The profile count concerns observations against the marks alone. The labeling count concerns the full period matrix.
+
 ## Verification scope
 
 [Lean](TrajectoryRing.lean) proves the event identity, the coprime join with Bézout witnesses, recovery of the operation graphs on IDs, the successor criterion, a 105-channel certificate and the local separation lemma. The counting, swap argument and iteration from zero are written proofs above.
 
-Run **python3 check_trajectory_ring.py** from this directory. The [offline check](check_trajectory_ring.py) tests passive profiles for moduli 2 through 160 and three full-table ambiguities. It steps clocks by repeated shifts under shuffled names and intersects masks of accepted IDs. It checks every ordered pair at 12, 60, 72, 105 and 315 and all signed inputs from −23 through 23 at 1155. It also checks the successor cycle and the failed stride-3 control. The arithmetic oracle is used for validation only.
+Run **python3 check_trajectory_ring.py** from this directory. The [offline check](check_trajectory_ring.py) tests passive profiles for moduli 2 through 160 and three full-table ambiguities. It compares coverage with separation for every mark set containing 0 and 1 on rings of size 2 through 16, a total of 32,767 sets. It steps clocks by repeated shifts under shuffled names and intersects masks of accepted IDs. It checks every ordered pair at 12, 60, 72, 105 and 315 and all signed inputs from −23 through 23 at 1155. It also checks the successor cycle and the failed stride-3 control. The arithmetic oracle is used for validation only.

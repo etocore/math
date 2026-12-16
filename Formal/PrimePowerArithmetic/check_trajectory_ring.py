@@ -67,6 +67,52 @@ def obstruction():
             assert perm[2] ** 2 % m == 46 != perm[4]
 
 
+def check_all_mark_sets():
+    """For small rings compare the coverage test with actual separation."""
+    count = 0
+    for m in range(2, 17):
+        rows = [profile(m, x, m) for x in range(m)]
+        channels = list(factors(m))
+        best = m
+        for mask in range(3, 1 << m, 4):
+            marks = [i for i in range(m) if mask >> i & 1]
+            separated = len({tuple(row[i] for i in marks) for row in rows}) == m
+            covered = True
+            for p, q in channels:
+                unseen = set(range(q)).difference(x % q for x in marks)
+                covered &= len({x % (q // p) for x in unseen}) == len(unseen)
+            assert covered == separated
+            if separated:
+                best = min(best, len(marks))
+            count += 1
+        assert best == minimum(m)
+    assert count == 32767
+
+
+def count_105():
+    """Enumerate every labeling preserving the periods and both anchors."""
+    from itertools import permutations
+    primes = (3, 5, 7)
+    choices = [[(0, 1) + perm for perm in permutations(range(2, p))]
+               for p in primes]
+    # Coordinates are used by the verification oracle alone.
+    join = {tuple(x % p for p in primes): x for x in range(105)}
+    signatures = set()
+    products = set()
+    successors = set()
+    for a, b, c in product(*choices):
+        image = [join[a[x % 3], b[x % 5], c[x % 7]] for x in range(105)]
+        inverse = [0] * 105
+        for x, y in enumerate(image):
+            inverse[y] = x
+        successors.add(bytes(inverse[(x+1) % 105] for x in image))
+        products.add(bytes(inverse[x*y % 105] for x in image for y in image))
+        signatures.add(tuple(image))
+    assert (len(signatures), len(successors), len(products)) == (720, 720, 180)
+    assert [len({profile(105, x, k) for x in range(105)}) for k in range(2, 7)] == [
+        27, 48, 75, 90, 105]
+
+
 def instrument(q, names):
     """Simulate two clocks by stepping. A mask groups all IDs at a target sector.
 
@@ -142,8 +188,10 @@ if __name__ == "__main__":
         passive(m)
     assert (minimum(12), minimum(105), minimum(2**20)) == (2, 6, 524288)
     obstruction()
+    count_105()
+    check_all_mark_sets()
     assert len({(3*t) % 105 for t in range(105)}) == 35
     total = sum(active(m) for m in (12, 60, 72, 105, 315))
     signed = active(1155, 23)
-    print(f"TrajectoryRing passed. 159 passive rings, 3 relabelings, "
+    print(f"TrajectoryRing passed. 159 passive rings, 3 swaps, 720 labelings at 105, "
           f"{total} modular and {signed} signed pairs, both operations.")

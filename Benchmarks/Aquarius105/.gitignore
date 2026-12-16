@@ -1,0 +1,6 @@
+__pycache__/
+.venv*/
+nested/upstream/
+results*/
+*.exe
+host_test

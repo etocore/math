@@ -1,0 +1,32 @@
+name: Aquarius readout checks
+on:
+  pull_request:
+    paths:
+      - 'Benchmarks/Aquarius105/**'
+      - '.github/workflows/aquarius105.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Benchmarks/Aquarius105
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install CPU audit and CUDA compiler dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install numpy==2.2.6 nvidia-cuda-nvrtc-cu12==12.8.93
+      - name: Test all 105 squared input pairs
+        run: |
+          g++ -std=c++17 -O2 host_test.cpp -o host_test
+          ./host_test
+          .venv/bin/python phase_reference.py
+          .venv/bin/python audit.py --self-test
+      - name: Compile CUDA to compute_89 PTX without a GPU
+        run: .venv/bin/python check_compile.py

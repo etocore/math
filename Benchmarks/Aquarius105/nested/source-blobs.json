@@ -1,0 +1,10 @@
+{
+  "netlist.ts": "24e0749f5a1db59c4828e8e31410a6dd23428894",
+  "assembler.ts": "baa7b97027557300ce2f9b233e754e79a16b177d",
+  "isa.ts": "79c2fac7e95ef1977c1be763443bfd27b1b69db2",
+  "junctionMemory.ts": "d8da35a66b73e3216abe274b690977eaafdd0251",
+  "junction.ts": "372c343d5fe16321f19a65d84b9249d8d79dbe51",
+  "stackedNativeService.ts": "62178bce45249de788976dcad450443b9dc6943f",
+  "LICENSE.md": "09bf0fa8efa2f4fd643e58c9497cf8ed7cc80584",
+  "aquarius_benchtop.scad": "71d161ce10263caa32382c1029f0278a9c931f46"
+}

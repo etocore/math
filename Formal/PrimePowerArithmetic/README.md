@@ -30,6 +30,8 @@ The earlier work on the eight announced groups of problems remains below for ref
 
 [What survives a common threshold?](MidpointFrame.md) proves a limit on extracting this information from the restricted tests. With three equidistant labels at one threshold, even arbitrary meet/join words have permutation-invariant ranks. A measurement using full filtrations and an extra independent slot distinguishes the middle label. [What the transfer list sees](TransferSymmetry.md) gives a family at the intermediate prime-avoidance step with $2^{32420}$ midpoint patterns and the same eight residue ranks. Adding a named singleton intersection per bit recovers the pattern within the original transfer budget. The specialized rational $abc$ inputs remain a separate question.
 
+[Can weighted incidences recover the joint rank?](WeightedIncidence.md) Two reflected stage columns give joint ranks $m$ and $m^2$ with identical transfer data. A comparison that keeps both possibilities forces its lifted norm to vanish. The [finite tests](check_weighted_incidence.py) include a one-choice control where the norm condition succeeds.
+
 [MidpointImage.lean](MidpointImage.lean) proves the congruence image criterion and [MidpointDigits.lean](MidpointDigits.lean) proves the digit reconstruction used in the conversions. [TransferSymmetry.lean](TransferSymmetry.lean) checks grid reindexing, recursive transport given atom transport, and the scalar midpoint test. The tensor theorem, filtration arguments and application to the arithmetic source are written proofs.
 
 ## What changes with three labels
@@ -74,7 +76,7 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 29 modules into a fresh temporary directory with warnings as errors, checks 168 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs sixteen offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 29 modules into a fresh temporary directory with warnings as errors, checks 171 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs seventeen offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 

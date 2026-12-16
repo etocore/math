@@ -171,6 +171,18 @@ theorem rank_read (rank : L → R) (preserves : ∀ x, rank (g x) = rank x)
     rank (a.read op i slot) = rank (b.read op i slot) := by
   rw [← preserves, h.read]
 
+/-- Equal rank transcripts rule out any decoder with unequal targets. -/
+theorem no_decoder (rank : L → R) (preserves : ∀ x, rank (g x) = rank x)
+    {T : Type} {u v : T} (different : u ≠ v)
+    (decode : (Fin s → Inputs.Slot → R) → T) :
+    ¬ (decode (fun i k => rank (a.read op i k)) = u ∧
+       decode (fun i k => rank (b.read op i k)) = v) := by
+  have eq : (fun i k => rank (a.read op i k)) = (fun i k => rank (b.read op i k)) := by
+    funext i k
+    exact h.rank_read rank preserves i k
+  rintro ⟨hu, hv⟩
+  exact different (hu.symm.trans ((congrArg decode eq).trans hv))
+
 end Transport
 
 /-! A reflected pair of roots with different midpoint data. -/
@@ -210,6 +222,37 @@ theorem midpoint_iff {B p x : Int} {n : Nat} (hB : 5 ≤ B) (hp : 2 * B < p)
   rw [Int.emod_eq_of_lt (a := 2 * x) (by omega) (by omega),
       Int.emod_eq_of_lt (a := 2) (by omega) (by omega)]
   omega
+
+/-- Two equal-weight cross terms cancel. A unit difference between the
+scalar products forces the common norm to vanish at the lifted precision. -/
+theorem norm_zero {N C A B norm : Int}
+    (first : N ∣ C + A * norm) (second : N ∣ C + B * norm)
+    (unit : ∃ u v : Int, (A - B) * u + N * v = 1) :
+    N ∣ norm := by
+  obtain ⟨u,v,inv⟩ := unit
+  obtain ⟨x,hx⟩ := first
+  obtain ⟨y,hy⟩ := second
+  refine ⟨(x - y) * u + v * norm, ?_⟩
+  calc
+    norm = ((A - B) * u + N * v) * norm := by rw [inv, Int.one_mul]
+    _ = ((C + A * norm) - (C + B * norm)) * u + N * v * norm := by grind
+    _ = _ := by rw [hx, hy]; grind
+
+/-- With a unit determinant, the paired outputs cover both residue slots.
+The inputs are shared between the two rows (x,2) and (y,2). -/
+theorem joint_full {m x y : Int} (unit : ∃ u v : Int, 2 * (x - y) * u + m * v = 1)
+    (a b : Int) :
+    ∃ t s : Int, m ∣ a - (x*t + 2*s) ∧ m ∣ b - (y*t + 2*s) := by
+  obtain ⟨u,v,inv⟩ := unit
+  refine ⟨2 * (a - b) * u, (x*b - y*a) * u, ⟨v*a, ?_⟩, ⟨v*b, ?_⟩⟩
+  · have e : a = (2 * (x - y) * u + m * v) * a := by rw [inv, Int.one_mul]
+    grind
+  · have e : b = (2 * (x - y) * u + m * v) * b := by rw [inv, Int.one_mul]
+    grind
+
+#print axioms Transport.no_decoder
+#print axioms norm_zero
+#print axioms joint_full
 
 #print axioms grid_le
 #print axioms grid_transport

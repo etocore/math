@@ -1,0 +1,17 @@
+{
+  "common_by_name": 1698,
+  "common_byte_identical": 65,
+  "common_after_whitespace_collapse": 110,
+  "sample_after_whitespace_collapse": {
+    "M64375": "2327e34679bd536ca0a1b1efb69dcb66912239c2b90aa6c2e5664909ceeb2479",
+    "M82827": "38453fdebae4cb0b875fc591ed4ba3f4d5dc6817bdddc73fee2ed2867342463e",
+    "M17294": "7950a718d6d0c9213e9d89f7a90c4e445233df5079022d01924f7c8ab30c2845",
+    "M64137": "5256dfc83dc1560862f5eadd26d444b1104f7342bc8348a39e17eee0f5ba1bb8",
+    "M32461": null,
+    "M21843": "27c52e7249bc74a355c2a92b16ad626ed7291ff2bd20baf34491bad99c8e6187",
+    "M53721": null,
+    "M38715": null,
+    "M27339": null
+  },
+  "normalized_shared_map_sha256": "7a5aaf31c76336dccb90cae3f90916ffa9f62814b92139c57b0a872d93f2437b"
+}

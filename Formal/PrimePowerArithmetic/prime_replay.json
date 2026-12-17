@@ -1,0 +1,856 @@
+{
+  "offsets": [
+    0.21484375,
+    0.7500019073486328,
+    0.7413444519042969,
+    0.4636993408203125,
+    0.41663360595703125,
+    0.48676490783691406,
+    0.9241218566894531,
+    0.4084644317626953,
+    0.4746208190917969,
+    0.4277496337890625,
+    0.6347713470458984,
+    0.5215072631835938,
+    0.9941768646240234
+  ],
+  "rings": [
+    {
+      "p": 12,
+      "frames": 54000,
+      "original": {
+        "scores": [
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 53825,
+            "wrong": 94,
+            "abstain": 81
+          },
+          {
+            "correct": 37567,
+            "wrong": 11045,
+            "abstain": 5388
+          }
+        ],
+        "lost7": {
+          "correct": 35574,
+          "wrong": 16271,
+          "abstain": 2155
+        },
+        "min": 0.03024565581149017,
+        "maxRayError": 0.0006065812674635655,
+        "roundTrips": 702000,
+        "edges": [
+          11,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 54000,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 53870,
+            "wrong": 123,
+            "abstain": 7
+          },
+          {
+            "correct": 45236,
+            "wrong": 7919,
+            "abstain": 845
+          }
+        ],
+        "lost7": {
+          "correct": 54000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12281533512801991,
+        "maxRayError": 0.000498404112402339,
+        "roundTrips": 702000,
+        "edges": [
+          11,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "p": 3,
+      "frames": 13500,
+      "original": {
+        "scores": [
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 12551,
+            "wrong": 569,
+            "abstain": 380
+          }
+        ],
+        "lost7": {
+          "correct": 8940,
+          "wrong": 4032,
+          "abstain": 528
+        },
+        "min": 0.030246978374179986,
+        "maxRayError": 0.000580814002379428,
+        "roundTrips": 175500,
+        "edges": [
+          2,
+          0,
+          1
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 13090,
+            "wrong": 375,
+            "abstain": 35
+          }
+        ],
+        "lost7": {
+          "correct": 13500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12280434105583074,
+        "maxRayError": 0.0004930681339035245,
+        "roundTrips": 175500,
+        "edges": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "p": 5,
+      "frames": 22500,
+      "original": {
+        "scores": [
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 21309,
+            "wrong": 726,
+            "abstain": 465
+          }
+        ],
+        "lost7": {
+          "correct": 14875,
+          "wrong": 6746,
+          "abstain": 879
+        },
+        "min": 0.030246526100351397,
+        "maxRayError": 0.0007052796859625301,
+        "roundTrips": 292500,
+        "edges": [
+          4,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 22500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 21990,
+            "wrong": 471,
+            "abstain": 39
+          }
+        ],
+        "lost7": {
+          "correct": 22500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12279842842955772,
+        "maxRayError": 0.0006640383965390339,
+        "roundTrips": 292500,
+        "edges": [
+          4,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "p": 7,
+      "frames": 31500,
+      "original": {
+        "scores": [
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31498,
+            "wrong": 2,
+            "abstain": 0
+          },
+          {
+            "correct": 28311,
+            "wrong": 2098,
+            "abstain": 1091
+          }
+        ],
+        "lost7": {
+          "correct": 20845,
+          "wrong": 9361,
+          "abstain": 1294
+        },
+        "min": 0.03024426472004589,
+        "maxRayError": 0.0007891945922739221,
+        "roundTrips": 409500,
+        "edges": [
+          6,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 31497,
+            "wrong": 3,
+            "abstain": 0
+          },
+          {
+            "correct": 29982,
+            "wrong": 1401,
+            "abstain": 117
+          }
+        ],
+        "lost7": {
+          "correct": 31500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12280245659213883,
+        "maxRayError": 0.0007015026896376846,
+        "roundTrips": 409500,
+        "edges": [
+          6,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "p": 11,
+      "frames": 49500,
+      "original": {
+        "scores": [
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49411,
+            "wrong": 45,
+            "abstain": 44
+          },
+          {
+            "correct": 36552,
+            "wrong": 8638,
+            "abstain": 4310
+          }
+        ],
+        "lost7": {
+          "correct": 32817,
+          "wrong": 14714,
+          "abstain": 1969
+        },
+        "min": 0.030242020381190268,
+        "maxRayError": 0.0008030294767006086,
+        "roundTrips": 643500,
+        "edges": [
+          10,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 49449,
+            "wrong": 46,
+            "abstain": 5
+          },
+          {
+            "correct": 42835,
+            "wrong": 6058,
+            "abstain": 607
+          }
+        ],
+        "lost7": {
+          "correct": 49500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12280146545656885,
+        "maxRayError": 0.0007442217444985943,
+        "roundTrips": 643500,
+        "edges": [
+          10,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "p": 13,
+      "frames": 58500,
+      "original": {
+        "scores": [
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58166,
+            "wrong": 175,
+            "abstain": 159
+          },
+          {
+            "correct": 38455,
+            "wrong": 13538,
+            "abstain": 6507
+          }
+        ],
+        "lost7": {
+          "correct": 38788,
+          "wrong": 17436,
+          "abstain": 2276
+        },
+        "min": 0.0302428391354164,
+        "maxRayError": 0.0008139172886672832,
+        "roundTrips": 760500,
+        "edges": [
+          12,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 58272,
+            "wrong": 205,
+            "abstain": 23
+          },
+          {
+            "correct": 47131,
+            "wrong": 10243,
+            "abstain": 1126
+          }
+        ],
+        "lost7": {
+          "correct": 58500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12277915815600943,
+        "maxRayError": 0.0007678448593282901,
+        "roundTrips": 760500,
+        "edges": [
+          12,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "p": 17,
+      "frames": 76500,
+      "original": {
+        "scores": [
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 74471,
+            "wrong": 1191,
+            "abstain": 838
+          },
+          {
+            "correct": 41286,
+            "wrong": 24333,
+            "abstain": 10881
+          }
+        ],
+        "lost7": {
+          "correct": 50768,
+          "wrong": 22734,
+          "abstain": 2998
+        },
+        "min": 0.030240879845374106,
+        "maxRayError": 0.0008242520038596704,
+        "roundTrips": 994500,
+        "edges": [
+          16,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 76500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 75637,
+            "wrong": 778,
+            "abstain": 85
+          },
+          {
+            "correct": 51948,
+            "wrong": 21675,
+            "abstain": 2877
+          }
+        ],
+        "lost7": {
+          "correct": 76500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.12278889613373206,
+        "maxRayError": 0.0007198794931149408,
+        "roundTrips": 994500,
+        "edges": [
+          16,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "p": 19,
+      "frames": 85500,
+      "original": {
+        "scores": [
+          {
+            "correct": 85500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 85500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 85499,
+            "wrong": 0,
+            "abstain": 1
+          },
+          {
+            "correct": 81697,
+            "wrong": 2363,
+            "abstain": 1440
+          },
+          {
+            "correct": 42865,
+            "wrong": 29825,
+            "abstain": 12810
+          }
+        ],
+        "lost7": {
+          "correct": 56441,
+          "wrong": 25588,
+          "abstain": 3471
+        },
+        "min": 0.030239661795208234,
+        "maxRayError": 0.0008577725340445964,
+        "roundTrips": 1111500,
+        "edges": [
+          18,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "designed": {
+        "scores": [
+          {
+            "correct": 85500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 85500,
+            "wrong": 0,
+            "abstain": 0
+          },
+          {
+            "correct": 85499,
+            "wrong": 1,
+            "abstain": 0
+          },
+          {
+            "correct": 83775,
+            "wrong": 1579,
+            "abstain": 146
+          },
+          {
+            "correct": 53355,
+            "wrong": 27843,
+            "abstain": 4302
+          }
+        ],
+        "lost7": {
+          "correct": 85500,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "min": 0.1227912644560457,
+        "maxRayError": 0.0007802742823577708,
+        "roundTrips": 1111500,
+        "edges": [
+          18,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    }
+  ],
+  "rangeSigma": [
+    0,
+    0.00001,
+    0.0001,
+    0.0003,
+    0.001
+  ]
+}

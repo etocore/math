@@ -1,0 +1,14 @@
+{
+  "oneLostMin": 0.01635765534389457,
+  "twoLostMin": 0.0030409886118854855,
+  "frames": 54000,
+  "rawPositive": 39468,
+  "rawNegative": 14532,
+  "min": 0.030245655811490163,
+  "max": 0.030290936527621066,
+  "mirroredMax": -0.03023993832308863,
+  "zeroMaxAbs": 4.986024236989674e-12,
+  "swappedMaxError": 5.204170427930421e-17,
+  "allSeedRows": 32,
+  "abstentions": 54000
+}

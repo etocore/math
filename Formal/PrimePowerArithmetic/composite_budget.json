@@ -1,0 +1,83 @@
+[
+  {
+    "model": "direct",
+    "gain_error": 0.0,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 0.9999999999999999,
+    "chain_time": 68.0,
+    "product_error": 4.527687753904905e-14,
+    "operator_error": 8.757643329186804e-14
+  },
+  {
+    "model": "direct",
+    "gain_error": 0.01,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 0.9999999999999998,
+    "chain_time": 68.0,
+    "product_error": 4.5639488120073054e-14,
+    "operator_error": 0.01570780177742639
+  },
+  {
+    "model": "direct",
+    "gain_error": 0.0448,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 0.9999999999999998,
+    "chain_time": 68.0,
+    "product_error": 4.7065857685520773e-14,
+    "operator_error": 0.07035715581047532
+  },
+  {
+    "model": "uniform_bb1",
+    "gain_error": 0.0,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 4.999999999999999,
+    "chain_time": 196.0,
+    "product_error": 4.414638160225961e-13,
+    "operator_error": 4.969389876774846e-13
+  },
+  {
+    "model": "uniform_bb1",
+    "gain_error": 0.01,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 4.999999999999999,
+    "chain_time": 196.0,
+    "product_error": 3.474487929415486e-13,
+    "operator_error": 3.0638406900146937e-06
+  },
+  {
+    "model": "uniform_bb1",
+    "gain_error": 0.0448,
+    "nominal_peak": 3.141592653589793,
+    "elapsed": 4.999999999999999,
+    "chain_time": 196.0,
+    "product_error": 2.791842238052319e-13,
+    "operator_error": 0.0002750816169209312
+  },
+  {
+    "model": "paced_bb1",
+    "gain_error": 0.0,
+    "nominal_peak": 3.1415926535897927,
+    "elapsed": 29.999999999999677,
+    "chain_time": 996.0,
+    "product_error": 1.2710746471953696e-12,
+    "operator_error": 1.6542646443558229e-12
+  },
+  {
+    "model": "paced_bb1",
+    "gain_error": 0.01,
+    "nominal_peak": 3.1415926535897927,
+    "elapsed": 29.99999999999974,
+    "chain_time": 996.0,
+    "product_error": 1.1221193146958057e-12,
+    "operator_error": 3.0638416620059906e-06
+  },
+  {
+    "model": "paced_bb1",
+    "gain_error": 0.0448,
+    "nominal_peak": 3.1415926535897927,
+    "elapsed": 29.999999999999872,
+    "chain_time": 996.0,
+    "product_error": 7.121496004172373e-13,
+    "operator_error": 0.000275081617567185
+  }
+]

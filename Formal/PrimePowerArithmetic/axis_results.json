@@ -1,0 +1,114 @@
+{
+  "cases": 16,
+  "maxima": {
+    "carrier": 9.267772013514881e-13,
+    "bath": 2.3658852654762086e-13,
+    "pilot": 7.545075675352564e-13,
+    "clock": 7.598661769073668e-12,
+    "bath_action": 9.611755835692293e-13,
+    "pilot_action": 1.3749001936957939e-11
+  },
+  "example": {
+    "carrier": 2.339239912885205e-13,
+    "bath": 6.70019595361282e-14,
+    "pilot": 3.872457909892546e-13,
+    "clock": 7.151217552153755e-13,
+    "bath_action": 2.7461366514103247e-13,
+    "pilot_action": 8.327560863108374e-12,
+    "midpoint_bath": 0.03337811201824592,
+    "midpoint_pilot": 0.24931075767296873,
+    "peak_clock_momentum": 1.8088025377307237
+  },
+  "dark": [
+    {
+      "carrier": 9.267772013514881e-13,
+      "bath": 0.0,
+      "pilot": 6.176170685989746e-13,
+      "clock": 2.6702945410406187e-12,
+      "bath_action": 0.0,
+      "pilot_action": 1.3749001936957939e-11,
+      "midpoint_bath": 0.0,
+      "midpoint_pilot": 4.440892098500626e-14,
+      "peak_clock_momentum": 63.37448859883947
+    },
+    {
+      "carrier": 2.0355861663575483e-13,
+      "bath": 2.3658852654762086e-13,
+      "pilot": 0.0,
+      "clock": 2.441838398148377e-12,
+      "bath_action": 9.611755835692293e-13,
+      "pilot_action": 0.0,
+      "midpoint_bath": 1.428301921180264e-13,
+      "midpoint_pilot": 0.0,
+      "peak_clock_momentum": 62.53170240452292
+    },
+    {
+      "carrier": 2.640665464070935e-13,
+      "bath": 0.0,
+      "pilot": 0.0,
+      "clock": 7.598661769073668e-12,
+      "bath_action": 0.0,
+      "pilot_action": 0.0,
+      "midpoint_bath": 0.0,
+      "midpoint_pilot": 0.0,
+      "peak_clock_momentum": 63.61725123519714
+    }
+  ],
+  "controls": {
+    "off": {
+      "carrier": 0.8800000000000007,
+      "bath": 1.137423488728473e-13,
+      "pilot": 5.728750807065808e-13,
+      "clock": 2.220446049250313e-16,
+      "bath_action": 2.8094193638139586e-13,
+      "pilot_action": 1.3679724020221329e-11,
+      "midpoint_bath": 8.237854842718662e-14,
+      "midpoint_pilot": 2.9110047705671604e-13,
+      "peak_clock_momentum": 0.0
+    },
+    "frozen": {
+      "carrier": 6.2727600891321345e-15,
+      "bath": 1.1968204205459188e-13,
+      "pilot": 6.004086117172847e-13,
+      "clock": 9.384745584817278e-15,
+      "bath_action": 3.126388037344441e-13,
+      "pilot_action": 1.3141487897883053e-11,
+      "midpoint_bath": 8.72635297355373e-14,
+      "midpoint_pilot": 3.028688411177427e-13,
+      "peak_clock_momentum": 1.7406631420035512
+    },
+    "direct": {
+      "carrier": 6.106226635438361e-16,
+      "bath": 1.1696199564426024e-13,
+      "pilot": 5.799805080641818e-13,
+      "clock": 2.220446049250313e-16,
+      "bath_action": 2.8543833963112775e-13,
+      "pilot_action": 1.312017161581025e-11,
+      "midpoint_bath": 8.426592756904938e-14,
+      "midpoint_pilot": 2.886579864025407e-13,
+      "peak_clock_momentum": 0.44013713076793
+    },
+    "second_area_plus_1pct": {
+      "carrier": 0.010748286104236393,
+      "bath": 0.0006093629211129659,
+      "pilot": 0.0029004669846930398,
+      "clock": 7.045941521205412e-13,
+      "bath_action": 2.7461366514103247e-13,
+      "pilot_action": 8.327560863108374e-12,
+      "midpoint_bath": 0.03337811201824592,
+      "midpoint_pilot": 0.24931075767296873,
+      "peak_clock_momentum": 1.826890563108047
+    }
+  },
+  "two_positive": {
+    "carrier": 2.2104540420286867e-13,
+    "bath": 7.616129948928574e-14,
+    "pilot": 1.0007550343971161e-12,
+    "clock": 1.4081344597294265e-12,
+    "bath_action": 2.7461366514103247e-13,
+    "pilot_action": 8.327560863108374e-12,
+    "midpoint_bath": 0.03337811201824592,
+    "midpoint_pilot": 0.24931075767296873,
+    "peak_clock_momentum": 1.8088025377328476
+  }
+}

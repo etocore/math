@@ -1,0 +1,7 @@
+{
+  "cases": 65602447,
+  "loss_numerator": 382,
+  "loss_denominator": 10000000000,
+  "grid_scale": 1000,
+  "minimum_remaining_units": 3682
+}

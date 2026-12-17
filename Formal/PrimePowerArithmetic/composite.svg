@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424">
+<title>Gain sweep and the omitted message 90</title>
+<rect width="1000" height="424" fill="white"/>
+<path d="M503 22L503 400" stroke="#d1dce5"/>
+<text x="24" y="36" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#142d41" text-anchor="start">Three sampled messages</text>
+<text x="24" y="62" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#456078" text-anchor="start">Share of 18,021 inputs repaired incorrectly</text>
+<text x="78" y="99" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#ac431b" text-anchor="start">Direct</text>
+<text x="174" y="99" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#4357a4" text-anchor="start">BB1 XY</text>
+<text x="290" y="99" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#00796e" text-anchor="start">BB1 XZ</text>
+<path d="M78 358L478 358" stroke="#d1dce5"/>
+<text x="66" y="363" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">0%</text>
+<path d="M78 300L478 300" stroke="#d1dce5"/>
+<text x="66" y="305" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">25%</text>
+<path d="M78 242L478 242" stroke="#d1dce5"/>
+<text x="66" y="247" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">50%</text>
+<path d="M78 184L478 184" stroke="#d1dce5"/>
+<text x="66" y="189" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">75%</text>
+<path d="M78 126L478 126" stroke="#d1dce5"/>
+<text x="66" y="131" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">100%</text>
+<text x="78" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">0%</text>
+<text x="158" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">2%</text>
+<text x="238" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">4%</text>
+<text x="318" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">6%</text>
+<text x="398" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">8%</text>
+<text x="478" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">10%</text>
+<polyline points="78.00,358.00 82.00,248.82 98.00,127.84 118.00,127.53 158.00,127.49 198.00,127.53 238.00,127.53 246.00,127.51 257.20,127.54 258.00,127.53 266.00,127.51 278.00,127.40 298.00,127.49 318.00,127.47 358.00,127.51 398.00,127.54 478.00,127.49" stroke="#ac431b" stroke-width="2.7" fill="none"/>
+<circle cx="78.0" cy="358.0" r="3.7" fill="#ac431b"/>
+<circle cx="82.0" cy="248.8167138338605" r="3.7" fill="#ac431b"/>
+<circle cx="98.0" cy="127.84096332057044" r="3.7" fill="#ac431b"/>
+<circle cx="118.0" cy="127.5319904555796" r="3.7" fill="#ac431b"/>
+<circle cx="158.0" cy="127.49336884745574" r="3.7" fill="#ac431b"/>
+<circle cx="198.0" cy="127.5319904555796" r="3.7" fill="#ac431b"/>
+<circle cx="238.0" cy="127.5319904555796" r="3.7" fill="#ac431b"/>
+<circle cx="246.0" cy="127.50624271683037" r="3.7" fill="#ac431b"/>
+<circle cx="257.2" cy="127.54486432495423" r="3.7" fill="#ac431b"/>
+<circle cx="258.0" cy="127.5319904555796" r="3.7" fill="#ac431b"/>
+<circle cx="266.0" cy="127.50624271683037" r="3.7" fill="#ac431b"/>
+<circle cx="278.0" cy="127.40325176183342" r="3.7" fill="#ac431b"/>
+<circle cx="298.0" cy="127.49336884745574" r="3.7" fill="#ac431b"/>
+<circle cx="318.0" cy="127.46762110870651" r="3.7" fill="#ac431b"/>
+<circle cx="358.0" cy="127.50624271683037" r="3.7" fill="#ac431b"/>
+<circle cx="398.0" cy="127.54486432495423" r="3.7" fill="#ac431b"/>
+<circle cx="478.0" cy="127.49336884745574" r="3.7" fill="#ac431b"/>
+<polyline points="78.00,358.00 82.00,358.00 98.00,358.00 118.00,358.00 158.00,358.00 198.00,358.00 238.00,358.00 246.00,358.00 257.20,358.00 258.00,357.99 266.00,357.86 278.00,355.86 298.00,346.83 318.00,327.59 358.00,261.21 398.00,170.07 478.00,137.34" stroke="#4357a4" stroke-width="2.7" fill="none"/>
+<circle cx="78.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="82.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="98.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="118.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="158.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="198.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="238.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="246.0" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="257.2" cy="358.0" r="3.7" fill="#4357a4"/>
+<circle cx="258.0" cy="357.98712613062537" r="3.7" fill="#4357a4"/>
+<circle cx="266.0" cy="357.8583874368792" r="3.7" fill="#4357a4"/>
+<circle cx="278.0" cy="355.86293768381336" r="3.7" fill="#4357a4"/>
+<circle cx="298.0" cy="346.82548138283113" r="3.7" fill="#4357a4"/>
+<circle cx="318.0" cy="327.5919205371511" r="3.7" fill="#4357a4"/>
+<circle cx="358.0" cy="261.21425004161813" r="3.7" fill="#4357a4"/>
+<circle cx="398.0" cy="170.06725486931913" r="3.7" fill="#4357a4"/>
+<circle cx="478.0" cy="137.3418789190389" r="3.7" fill="#4357a4"/>
+<polyline points="78.00,358.00 82.00,358.00 98.00,358.00 118.00,358.00 158.00,358.00 198.00,358.00 238.00,358.00 246.00,358.00 257.20,358.00 258.00,358.00 266.00,358.00 278.00,358.00 298.00,358.00 318.00,355.68 358.00,323.97 398.00,250.23 478.00,143.12" stroke="#00796e" stroke-width="2.7" fill="none"/>
+<circle cx="78.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="82.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="98.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="118.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="158.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="198.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="238.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="246.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="257.2" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="258.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="266.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="278.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="298.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="318.0" cy="355.68270351256865" r="3.7" fill="#00796e"/>
+<circle cx="358.0" cy="323.9743632428833" r="3.7" fill="#00796e"/>
+<circle cx="398.0" cy="250.23283946506854" r="3.7" fill="#00796e"/>
+<circle cx="478.0" cy="143.1222462682426" r="3.7" fill="#00796e"/>
+<text x="278" y="410" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#456078" text-anchor="middle">Static gain error</text>
+<text x="529" y="36" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#142d41" text-anchor="start">What the sample missed</text>
+<text x="529" y="62" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#456078" text-anchor="start">Message 90, ring 3. The correct error record is 1.</text>
+<text x="578" y="99" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#00796e" text-anchor="start">Record from BB1 XZ</text>
+<path d="M578 358L968 358" stroke="#d1dce5"/>
+<text x="565" y="363" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">0</text>
+<path d="M578 242L968 242" stroke="#d1dce5"/>
+<text x="565" y="247" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">0.5</text>
+<path d="M578 126L968 126" stroke="#d1dce5"/>
+<text x="565" y="131" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="end">1</text>
+<text x="578.0" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">4.48%</text>
+<text x="668.0" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">4.6%</text>
+<text x="743.0" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">4.7%</text>
+<text x="968.0000000000002" y="381" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#456078" text-anchor="middle">5%</text>
+<polyline points="578.00,126.00 593.00,126.22 668.00,241.23 743.00,358.00 968.00,358.00" stroke="#00796e" stroke-width="2.7" fill="none"/>
+<circle cx="578.0" cy="126.0" r="3.7" fill="#00796e"/>
+<circle cx="592.9999999999999" cy="126.21581977940568" r="3.7" fill="#00796e"/>
+<circle cx="668.0" cy="241.2345194676968" r="3.7" fill="#00796e"/>
+<circle cx="743.0" cy="358.0" r="3.7" fill="#00796e"/>
+<circle cx="968.0000000000002" cy="358.0" r="3.7" fill="#00796e"/>
+<text x="781" y="316" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#ac431b" text-anchor="start">At 4.7% the ring</text>
+<text x="781" y="336" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#ac431b" text-anchor="start">misses the fault.</text>
+<text x="774" y="410" font-family="Arial,sans-serif" font-weight="400" font-size="15" fill="#456078" text-anchor="middle">Static gain error</text>
+</svg>

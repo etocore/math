@@ -1,0 +1,2564 @@
+{
+  "cases": 18021,
+  "formula_error": 4.965068306494546e-16,
+  "uniform": [
+    {
+      "mode": "direct",
+      "bias": 0.0,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.0,
+        "max_bus": 6.1140142543258885e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.0
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.0,
+        "max_bus": 1.2228028508651772e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.0
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.0001,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 518.8646782465563,
+        "max_bus": 6.857635949973012e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 718.3497575532148
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 518.8646883170296,
+        "max_bus": 1.3715271902379796e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 718.3497870027046
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.0002,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2075.458483327306,
+        "max_bus": 6.614802257178491e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2873.3987170426753
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2075.458475469476,
+        "max_bus": 1.3229604509280598e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2873.39870124051
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.0005,
+      "forward": {
+        "wrong": 696,
+        "max_sector": 14.497143000296681,
+        "grid": 12971.606543564581,
+        "max_bus": 6.246836475877868e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 17958.730370157522
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 12971.606539348455,
+        "max_bus": 1.2493673016320507e-14,
+        "max_record": 2.310537102756527e-07,
+        "all_word_grid_bound": 17958.730362974722
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.001,
+      "forward": {
+        "wrong": 8481,
+        "max_sector": 14.481448935584083,
+        "grid": 51886.297589800306,
+        "max_bus": 6.307570925751446e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 71834.75532247862
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 51886.29759437479,
+        "max_bus": 1.2615141756376864e-14,
+        "max_record": 4.388812750999449e-07,
+        "all_word_grid_bound": 71834.75533756251
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.005,
+      "forward": {
+        "wrong": 17878,
+        "max_sector": 14.000000000000002,
+        "grid": 1297054.5702350892,
+        "max_bus": 6.787675807751279e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 1795735.9559720915
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 1297054.5702441612,
+        "max_bus": 1.3575354602049226e-14,
+        "max_record": 6.584008068744041e-07,
+        "all_word_grid_bound": 1795735.955999386
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.01,
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 5186932.683942226,
+        "max_bus": 6.2065676945850085e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 7181282.584947374
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5186932.683945842,
+        "max_bus": 1.2413128951355062e-14,
+        "max_record": 1.8329092510427358e-07,
+        "all_word_grid_bound": 7181282.58495743
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.02,
+      "forward": {
+        "wrong": 17905,
+        "max_sector": 14.000000000000002,
+        "grid": 20727177.614814352,
+        "max_bus": 6.443283459296375e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 28698571.601690028
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 20727177.614808306,
+        "max_bus": 1.2886561241835034e-14,
+        "max_record": 3.186623309253678e-07,
+        "all_word_grid_bound": 28698571.60167782
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.03,
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 46559206.69966115,
+        "max_bus": 6.069770237944659e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 64472359.283365496
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 46559206.69966115,
+        "max_bus": 1.2139540475355119e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 64472359.283365496
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.04,
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 82580909.55712803,
+        "max_bus": 6.035585465717244e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 114370692.72204973
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 82580909.55712803,
+        "max_bus": 1.2071171224446422e-14,
+        "max_record": 1.920350994888409e-08,
+        "all_word_grid_bound": 114370692.72204973
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.042,
+      "forward": {
+        "wrong": 17904,
+        "max_sector": 14.000000000000002,
+        "grid": 90996204.75143625,
+        "max_bus": 6.5977243685677436e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 126030047.71205238
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 90996204.75142796,
+        "max_bus": 1.2992448236098842e-14,
+        "max_record": 4.038169361120225e-07,
+        "all_word_grid_bound": 126030047.71203603
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.0448,
+      "forward": {
+        "wrong": 17901,
+        "max_sector": 14.000000000000002,
+        "grid": 103450492.94070567,
+        "max_bus": 6.232992797734427e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 143286972.85774854
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 103450492.94070092,
+        "max_bus": 1.2466255884114514e-14,
+        "max_record": 2.9583863125903775e-07,
+        "all_word_grid_bound": 143286972.8577385
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.045,
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 104370037.36907555,
+        "max_bus": 6.469693271745418e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 144561187.14924017
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 104370037.36906798,
+        "max_bus": 1.300003701273898e-14,
+        "max_record": 4.6241683263059663e-07,
+        "all_word_grid_bound": 144561187.1492258
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.047,
+      "forward": {
+        "wrong": 17904,
+        "max_sector": 14.13077309019719,
+        "grid": 113784472.49667664,
+        "max_bus": 6.477539490713163e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 157607373.2282475
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 113784472.49668474,
+        "max_bus": 1.3031612115287332e-14,
+        "max_record": 8.400853888645976e-07,
+        "all_word_grid_bound": 157607373.2282712
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.05,
+      "forward": {
+        "wrong": 17912,
+        "max_sector": 14.000000000000002,
+        "grid": 128650244.24879429,
+        "max_bus": 5.9956642739987676e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 178210008.84914824
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 128650244.24879429,
+        "max_bus": 1.1985679283567857e-14,
+        "max_record": 4.9757493014723764e-08,
+        "all_word_grid_bound": 178210008.84914824
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.055,
+      "forward": {
+        "wrong": 17905,
+        "max_sector": 14.000000000000002,
+        "grid": 155397683.85565868,
+        "max_bus": 6.125903433067707e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 215286338.51113456
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 155397683.85566366,
+        "max_bus": 1.2262245606223932e-14,
+        "max_record": 1.7572723842729232e-07,
+        "all_word_grid_bound": 215286338.5111475
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.06,
+      "forward": {
+        "wrong": 17907,
+        "max_sector": 14.475538489147509,
+        "grid": 184586140.48697716,
+        "max_bus": 5.93913785482025e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 255756293.31281802
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 2.55351295663786e-15,
+        "grid": 184586140.48697728,
+        "max_bus": 1.1878275620270112e-14,
+        "max_record": 4.206531933892421e-08,
+        "all_word_grid_bound": 255756293.31281877
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.07,
+      "forward": {
+        "wrong": 17904,
+        "max_sector": 14.00163647806579,
+        "grid": 250169647.60088858,
+        "max_bus": 5.962677784127668e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 346726553.2845821
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 250169647.6008849,
+        "max_bus": 1.1912641328088671e-14,
+        "max_record": 2.450179815705056e-07,
+        "all_word_grid_bound": 346726553.2845756
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.08,
+      "forward": {
+        "wrong": 17901,
+        "max_sector": 14.036493580169074,
+        "grid": 325145317.47637594,
+        "max_bus": 6.153743559238454e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 450790591.55944294
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 325145317.47638226,
+        "max_bus": 1.2238249769804394e-14,
+        "max_record": 2.7977589159289273e-07,
+        "all_word_grid_bound": 450790591.5594598
+      }
+    },
+    {
+      "mode": "direct",
+      "bias": 0.1,
+      "forward": {
+        "wrong": 17905,
+        "max_sector": 14.27706462839781,
+        "grid": 502078712.44944614,
+        "max_bus": 5.738695357525432e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 696655822.2204124
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 502078712.4494494,
+        "max_bus": 1.1443348366749102e-14,
+        "max_record": 2.1147792950149125e-07,
+        "all_word_grid_bound": 696655822.2204212
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.0,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 8.964984068438042e-06,
+        "max_bus": 8.99023409728086e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1.9393566442760246e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3.353451258680806e-05,
+        "max_bus": 1.7980468194561672e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 7.110974362345424e-05
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.0001,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.560454444993198e-05,
+        "max_bus": 9.753364696752996e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 3.2322610737933744e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 4.913905703674004e-05,
+        "max_bus": 1.950672939350489e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00010343235436138798
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.0002,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2.8564889128501747e-06,
+        "max_bus": 7.024841666410793e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 6.464522147586749e-06
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.7929968136876084e-05,
+        "max_bus": 1.4049683332851438e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 3.878713288552049e-05
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.0005,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2.8564889128501747e-06,
+        "max_bus": 6.451778497413362e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 6.464522147586749e-06
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.7929968136876084e-05,
+        "max_bus": 1.2903556994814682e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 3.878713288552049e-05
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.001,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.7929968136876084e-05,
+        "max_bus": 1.250889662707246e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 3.878713288552049e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.706902517361613e-05,
+        "max_bus": 2.501779325386618e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00014221948724690847
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.005,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.008915761038382765,
+        "max_bus": 1.4658718244246357e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.011788774416363057
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.008956377864988152,
+        "max_bus": 2.93174364489763e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.011909086356332033
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.01,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.5691559636853205,
+        "max_bus": 7.0983251608784025e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.7514015769840299
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.5691650400678093,
+        "max_bus": 1.419664975594351e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.7514367727157223
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.02,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 36.384789060320685,
+        "max_bus": 5.999608756019229e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 48.03583278220231
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 36.38479437591006,
+        "max_bus": 1.1999206856347596e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 48.03584409511607
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.03,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 413.6674666691517,
+        "max_bus": 6.867032620699973e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 546.1466325008256
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 413.6674670972917,
+        "max_bus": 1.3734122452002425e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 546.1466353739467
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.04,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2318.1501765636895,
+        "max_bus": 6.124492487620936e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 3060.672854087664
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2318.150186225486,
+        "max_bus": 1.2249060944617296e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 3060.672876174781
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.042,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3104.6294938059605,
+        "max_bus": 6.671506881687089e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 4099.106629590588
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3104.62948505977,
+        "max_bus": 1.3343088005000726e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 4099.10660588734
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.0448,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 0.3740349436374011,
+        "grid": 4568.625906985151,
+        "max_bus": 6.6883096963931805e-15,
+        "max_record": 0.3740349436374011,
+        "all_word_grid_bound": 6032.135648749705
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 4568.6259203259915,
+        "max_bus": 1.3376915810658127e-14,
+        "max_record": 2.21364846453298e-08,
+        "all_word_grid_bound": 6032.13569346265
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.045,
+      "forward": {
+        "wrong": 1,
+        "max_sector": 0.6607899210912079,
+        "grid": 4692.057175827467,
+        "max_bus": 6.241690336284038e-15,
+        "max_record": 0.660789921091208,
+        "all_word_grid_bound": 6195.113178466708
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 4692.05718391252,
+        "max_bus": 1.2582298129874718e-14,
+        "max_record": 2.4197908010670233e-08,
+        "all_word_grid_bound": 6195.113196244144
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.047,
+      "forward": {
+        "wrong": 11,
+        "max_sector": 1.766464126561319,
+        "grid": 6086.605811889903,
+        "max_bus": 1.3802790820121924e-14,
+        "max_record": 2.0,
+        "all_word_grid_bound": 8036.477264286726
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6086.605850654681,
+        "max_bus": 2.7605607046396388e-14,
+        "max_record": 1.3573810048184143e-07,
+        "all_word_grid_bound": 8036.477373465322
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.05,
+      "forward": {
+        "wrong": 166,
+        "max_sector": 14.000000000000002,
+        "grid": 8813.19389779413,
+        "max_bus": 7.787430651170986e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 11636.734808917574
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 8813.193880468127,
+        "max_bus": 1.557465667083395e-14,
+        "max_record": 9.211954531407329e-07,
+        "all_word_grid_bound": 11636.73476851431
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.055,
+      "forward": {
+        "wrong": 868,
+        "max_sector": 14.37053070115072,
+        "grid": 15582.352819894732,
+        "max_bus": 7.582109442893235e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 20575.195420798053
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 15582.35283512195,
+        "max_bus": 1.5163939761562745e-14,
+        "max_record": 6.317626632945661e-07,
+        "all_word_grid_bound": 20575.19547035939
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.06,
+      "forward": {
+        "wrong": 2362,
+        "max_sector": 14.252134342937588,
+        "grid": 26207.555896190064,
+        "max_bus": 1.1763832030680326e-14,
+        "max_record": 28.0,
+        "all_word_grid_bound": 34606.03509768001
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 26207.55592649952,
+        "max_bus": 2.3562131415406085e-14,
+        "max_record": 1.5149227033939283e-06,
+        "all_word_grid_bound": 34606.03518010267
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.07,
+      "forward": {
+        "wrong": 7518,
+        "max_sector": 14.428802443715828,
+        "grid": 65763.83388825915,
+        "max_bus": 5.754611136673649e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 86845.0428356221
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 65763.83389287427,
+        "max_bus": 1.1528707832770118e-14,
+        "max_record": 5.343546150560208e-07,
+        "all_word_grid_bound": 86845.04284891028
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.08,
+      "forward": {
+        "wrong": 14598,
+        "max_sector": 14.485663421224672,
+        "grid": 145711.17802402235,
+        "max_bus": 8.66549263762087e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 192436.95793397748
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 145711.17804236972,
+        "max_bus": 1.7304716145525266e-14,
+        "max_record": 1.0166045466553086e-06,
+        "all_word_grid_bound": 192436.95797887
+      }
+    },
+    {
+      "mode": "xy",
+      "bias": 0.1,
+      "forward": {
+        "wrong": 17140,
+        "max_sector": 14.167696772641223,
+        "grid": 548382.2099147437,
+        "max_bus": 9.373833341078767e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 724385.8166599819
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 548382.2099399343,
+        "max_bus": 1.861336409242805e-14,
+        "max_record": 2.4578591433233044e-06,
+        "all_word_grid_bound": 724385.816725525
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.0,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.712977825700349e-06,
+        "max_bus": 7.93332582444072e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1.2929044295173497e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3.585993627375217e-05,
+        "max_bus": 1.586665164888141e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 7.757426577104098e-05
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.0001,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.1372496925510232e-05,
+        "max_bus": 9.921311362512434e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2.5858088590346995e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.146448072368414e-05,
+        "max_bus": 1.9842622725024837e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00010989687650897473
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.0002,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.734278654718651e-06,
+        "max_bus": 6.811873250588322e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1.2929044295173497e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.560454444993198e-05,
+        "max_bus": 1.3623746501176616e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 3.2322610737933744e-05
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.0005,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.734278654718651e-06,
+        "max_bus": 5.7209297682802806e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1.2929044295173497e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.560454444993198e-05,
+        "max_bus": 1.1441859536560555e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 3.2322610737933744e-05
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.001,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.1372496925510232e-05,
+        "max_bus": 1.1176845436434283e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2.5858088590346995e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.146448072368414e-05,
+        "max_bus": 2.2353690872868513e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00010989687650897473
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.005,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.0031081556259049403,
+        "max_bus": 1.7438126290480218e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.004324765316735535
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.003160950988446709,
+        "max_bus": 3.487625258096039e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.004486378370425204
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.01,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.19740527367468783,
+        "max_bus": 5.350274345726999e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.273300602833525
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.19740527367468783,
+        "max_bus": 1.0700548691449679e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.273300602833525
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.02,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 12.627739656518298,
+        "max_bus": 5.3468547121884016e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 17.48266016045575
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 12.627732079753736,
+        "max_bus": 1.0693709424411158e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 17.482645794850978
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.03,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 143.72701219179478,
+        "max_bus": 6.477477742412509e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 198.9849529156527
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 143.7270139333699,
+        "max_bus": 1.2954955484383934e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 198.98495399307308
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.04,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 806.6812635195848,
+        "max_bus": 6.7408527272152525e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1116.8216171884048
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 806.681271331658,
+        "max_bus": 1.3481705459851955e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 1116.8216346067006
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.042,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1080.7566332748925,
+        "max_bus": 6.843698568184904e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1496.2692524139443
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1080.7566238777265,
+        "max_bus": 1.3687397138758006e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 1496.2692340977983
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.0448,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1591.2464955812513,
+        "max_bus": 6.522325003706517e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2203.0243780799324
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1591.2465042245256,
+        "max_bus": 1.3044650007948802e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2203.0243983713494
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.045,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1634.3024375353066,
+        "max_bus": 6.809514498049851e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2262.633803064182
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1634.30244592546,
+        "max_bus": 1.3619028996297743e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2262.633821200758
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.047,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2120.9051340857764,
+        "max_bus": 1.292744790543392e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2936.3180080729694
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2120.9051703249356,
+        "max_bus": 2.5987324982335107e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2936.3181220999572
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.05,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3072.9761259046145,
+        "max_bus": 4.8113779608083695e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 4254.426570271825
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 3072.9761208460836,
+        "max_bus": 9.62275590376296e-15,
+        "max_record": 0.0,
+        "all_word_grid_bound": 4254.4265566245
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.055,
+      "forward": {
+        "wrong": 0,
+        "max_sector": 0.048436814804561856,
+        "grid": 5439.5578289834275,
+        "max_bus": 9.704955039417563e-15,
+        "max_record": 0.04843681480456197,
+        "all_word_grid_bound": 7530.875151302194
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5439.557854752503,
+        "max_bus": 1.9409910034511702e-14,
+        "max_record": 1.6984133766051457e-08,
+        "all_word_grid_bound": 7530.87522672162
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.06,
+      "forward": {
+        "wrong": 180,
+        "max_sector": 14.411271434092136,
+        "grid": 9160.300729346161,
+        "max_bus": 1.304433253353344e-14,
+        "max_record": 27.23229332161227,
+        "all_word_grid_bound": 12682.112108624797
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 9160.300763413943,
+        "max_bus": 2.608866493817574e-14,
+        "max_record": 2.0784742843504844e-06,
+        "all_word_grid_bound": 12682.112202719507
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.07,
+      "forward": {
+        "wrong": 2643,
+        "max_sector": 14.263745038489379,
+        "grid": 23052.569732085998,
+        "max_bus": 6.850906539145386e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 31915.468648983446
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 23052.569740336017,
+        "max_bus": 1.3701812827375873e-14,
+        "max_record": 6.539512968917194e-07,
+        "all_word_grid_bound": 31915.468679330785
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.08,
+      "forward": {
+        "wrong": 8371,
+        "max_sector": 14.374977155379108,
+        "grid": 51246.65551640622,
+        "max_bus": 1.1269464194815604e-14,
+        "max_record": 28.0,
+        "all_word_grid_bound": 70949.19316894848
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 51246.65554366543,
+        "max_bus": 2.2538928219827673e-14,
+        "max_record": 2.0195418359847395e-06,
+        "all_word_grid_bound": 70949.19324795931
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.1,
+      "forward": {
+        "wrong": 16691,
+        "max_sector": 14.37330991983496,
+        "grid": 194406.27337974502,
+        "max_bus": 9.454878041904783e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 269148.8153604115
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 194406.2733966798,
+        "max_bus": 1.8909756028501025e-14,
+        "max_record": 7.183639462171598e-07,
+        "all_word_grid_bound": 269148.81541033194
+      }
+    }
+  ],
+  "controls": {
+    "direct_repeat": {
+      "mode": "direct",
+      "bias": 0.01,
+      "policy": "repeat",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 17991,
+        "max_sector": 14.000000000000002,
+        "grid": 15300921.720397817,
+        "max_bus": 0.13492513338897827,
+        "max_record": 28.0,
+        "all_word_grid_bound": 35888110.01895104
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 239844519.0906366,
+        "max_bus": 0.26683388109155404,
+        "max_record": 28.0,
+        "all_word_grid_bound": 520175242.7194062
+      }
+    },
+    "direct_alternating": {
+      "mode": "direct",
+      "bias": 0.042,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "forward": {
+        "wrong": 17904,
+        "max_sector": 14.000000000000002,
+        "grid": 90996204.75143625,
+        "max_bus": 6.597595964804451e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 126030047.71205238
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 90996204.75142796,
+        "max_bus": 1.3079642285633006e-14,
+        "max_record": 4.5765918549323104e-07,
+        "all_word_grid_bound": 126030047.71203567
+      }
+    },
+    "direct_ramp": {
+      "mode": "direct",
+      "bias": 0.0,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.0,
+        "max_bus": 6.1140142543258885e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.0
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.0,
+        "max_bus": 1.2228028508651772e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.0
+      }
+    },
+    "direct_mixed": {
+      "mode": "direct",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 5186932.683942226,
+        "max_bus": 6.2065676945850085e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 7181282.584947374
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5186932.683945842,
+        "max_bus": 1.2413128951355062e-14,
+        "max_record": 1.8329092510427358e-07,
+        "all_word_grid_bound": 7181282.58495743
+      }
+    },
+    "direct_common_phase": {
+      "mode": "direct",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0001,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 17920,
+        "max_sector": 14.000000000000002,
+        "grid": 5211203.061358395,
+        "max_bus": 0.015671624625581616,
+        "max_record": 28.0,
+        "all_word_grid_bound": 7263805.18335972
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5669950.465110575,
+        "max_bus": 0.0313428535126147,
+        "max_record": 28.0,
+        "all_word_grid_bound": 8995629.892305886
+      }
+    },
+    "direct_return_shift": {
+      "mode": "direct",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0001,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 17902,
+        "max_sector": 14.000000000000002,
+        "grid": 5291384.149718534,
+        "max_bus": 0.0006766199098104818,
+        "max_record": 28.0,
+        "all_word_grid_bound": 7326298.677629682
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5399512.991477969,
+        "max_bus": 0.0013532450403991095,
+        "max_record": 28.0,
+        "all_word_grid_bound": 7479208.458861997
+      }
+    },
+    "xy_repeat": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "repeat",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.78744372775851,
+        "max_bus": 2.0873887110693713e-05,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1.4347726777275727
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.934918757446307,
+        "max_bus": 4.174777421024235e-05,
+        "max_record": 0.0,
+        "all_word_grid_bound": 13.052125564602475
+      }
+    },
+    "xy_alternating": {
+      "mode": "xy",
+      "bias": 0.042,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 713.0501711458375,
+        "max_bus": 6.213142224729958e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1000.4906831311741
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 713.0501744217023,
+        "max_bus": 1.2432739559875864e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 1000.4906955215083
+      }
+    },
+    "xy_ramp": {
+      "mode": "xy",
+      "bias": 0.0,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 2.2267784399732093e-05,
+        "max_bus": 1.2979782065994458e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 4.525165503310724e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.474360148667203e-05,
+        "max_bus": 2.5959564131988865e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00013575496509932172
+      }
+    },
+    "xy_mixed": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 10,
+        "max_sector": 2.1162617886961064,
+        "grid": 6942.463214681279,
+        "max_bus": 6.7010096307094515e-15,
+        "max_record": 2.1162617886961064,
+        "all_word_grid_bound": 9608.527134720081
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6942.463209173219,
+        "max_bus": 1.3402034290526307e-14,
+        "max_record": 2.236515750375645e-08,
+        "all_word_grid_bound": 9608.527118020065
+      }
+    },
+    "xy_common_phase": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0001,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 4322,
+        "max_sector": 14.472262711262593,
+        "grid": 38254.508619226595,
+        "max_bus": 0.015684277343757415,
+        "max_record": 28.0,
+        "all_word_grid_bound": 82353.4979461911
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 821996.2997739258,
+        "max_bus": 0.03136815840646067,
+        "max_record": 28.0,
+        "all_word_grid_bound": 1817958.3859455972
+      }
+    },
+    "xy_return_shift": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0001,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.6134479044465463,
+        "max_bus": 1.4186570792879488e-06,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.8132268302430723
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.671404930443026,
+        "max_bus": 2.837314158575729e-06,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.8997781624363954
+      }
+    },
+    "xy_axis": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.001,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 39.27649176852809,
+        "max_bus": 7.874683252322304e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 51.1640161268399
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 39.27647417007391,
+        "max_bus": 1.574936697511244e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 51.16398164938844
+      }
+    },
+    "xy_center": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 17288,
+        "max_sector": 14.000000000000002,
+        "grid": 1186476.6705581578,
+        "max_bus": 7.042116687717231e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 1546326.8012517928
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1186476.6705708934,
+        "max_bus": 1.4005245920800438e-14,
+        "max_record": 6.446762634837455e-07,
+        "all_word_grid_bound": 1546326.801284295
+      }
+    },
+    "xy_unequal": {
+      "mode": "xy",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        1e-05,
+        -1e-05,
+        1e-05,
+        -1e-05,
+        1e-05
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 505.06989650641094,
+        "max_bus": 6.765119417663935e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 658.3720245002594
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 505.06990298796563,
+        "max_bus": 1.3530341437152353e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 658.3720429959754
+      }
+    },
+    "xz_repeat": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "repeat",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.4299507884912885,
+        "max_bus": 2.0873887110639157e-05,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.9566781680992154
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.787978291720478,
+        "max_bus": 4.174777421013325e-05,
+        "max_record": 0.0,
+        "all_word_grid_bound": 12.574000707634037
+      }
+    },
+    "xz_alternating": {
+      "mode": "xz",
+      "bias": 0.042,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1080.7566366053395,
+        "max_bus": 5.614298177431586e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 1496.2692538505048
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1080.7566316319803,
+        "max_bus": 1.1228596366135964e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 1496.2692459494222
+      }
+    },
+    "xz_ramp": {
+      "mode": "xz",
+      "bias": 0.0,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 1.1372496925510232e-05,
+        "max_bus": 1.0592050771257631e-14,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 2.5858088590346995e-05
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 5.146448072368414e-05,
+        "max_bus": 2.1184101542515215e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.00010989687650897473
+      }
+    },
+    "xz_mixed": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        -0.02,
+        -0.012,
+        0.0,
+        0.012,
+        0.02
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 4021,
+        "max_sector": 14.484625477612754,
+        "grid": 41582.889695088124,
+        "max_bus": 6.006227863010598e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 54158.45807196572
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 41582.889699528365,
+        "max_bus": 1.2013049624265214e-14,
+        "max_record": 1.5306162734485262e-07,
+        "all_word_grid_bound": 54158.458084176484
+      }
+    },
+    "xz_common_phase": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0001,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 4320,
+        "max_sector": 14.261599558605617,
+        "grid": 38332.74551976821,
+        "max_bus": 0.015684277364466637,
+        "max_record": 28.0,
+        "all_word_grid_bound": 82610.38210045897
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 821370.2646450809,
+        "max_bus": 0.03136815844787861,
+        "max_record": 28.0,
+        "all_word_grid_bound": 1816179.343551705
+      }
+    },
+    "xz_return_shift": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0001,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.2096125966761364,
+        "max_bus": 3.9996612451650997e-07,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 0.29033461869241606
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 0.2230998789914945,
+        "max_bus": 7.999322490333291e-07,
+        "max_record": 0.0,
+        "all_word_grid_bound": 0.31010707796104875
+      }
+    },
+    "xz_axis": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.001,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.624051928782138,
+        "max_bus": 5.8097753269892685e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 9.170777983275284
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 6.624051928782138,
+        "max_bus": 1.1619550654014837e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 9.170777983275284
+      }
+    },
+    "xz_center": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 16816,
+        "max_sector": 14.331682142547752,
+        "grid": 207703.3845878522,
+        "max_bus": 9.364676009750029e-15,
+        "max_record": 28.0,
+        "all_word_grid_bound": 287558.22583244514
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 207703.38460796294,
+        "max_bus": 1.872934921462065e-14,
+        "max_record": 7.244166314035461e-07,
+        "all_word_grid_bound": 287558.22588559793
+      }
+    },
+    "xz_unequal": {
+      "mode": "xz",
+      "bias": 0.01,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        1e-05,
+        -1e-05,
+        1e-05,
+        -1e-05,
+        1e-05
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 89.6164143986964,
+        "max_bus": 7.419185874780066e-15,
+        "max_record": 1.7763568394002505e-15,
+        "all_word_grid_bound": 124.07074876202404
+      },
+      "undo": {
+        "wrong": 0,
+        "max_sector": 3.219646771412954e-15,
+        "grid": 89.61641654267213,
+        "max_bus": 1.4838371749968286e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 124.07075450826594
+      }
+    }
+  },
+  "witness": [
+    {
+      "mode": "xz",
+      "bias": 0.0448,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 1610.7707393987275,
+        "max_bus": 5.1101287807456766e-15,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2203.0243780799324
+      },
+      "expected_shifts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "recorded_shifts": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "position_shift": [
+        -1610.7707393987273,
+        -1277.3016891144184,
+        -943.8326293163201,
+        -645.332204552235,
+        -435.84286536917426,
+        -301.67059697592185,
+        -253.89144060749368,
+        -270.5281985357501,
+        -404.2338870397226
+      ],
+      "undo": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 1610.770746338174,
+        "max_bus": 1.0220257560188436e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2203.0243983713494
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.045,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 0.0009302576698522191,
+        "grid": 1654.3549682395578,
+        "max_bus": 5.407138554601671e-15,
+        "max_record": 0.0009302576698521081,
+        "all_word_grid_bound": 2262.633803064182
+      },
+      "expected_shifts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "recorded_shifts": [
+        0.9990697423301479,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "position_shift": [
+        -1654.3549682395578,
+        -1311.8629141628396,
+        -969.3708501694515,
+        -662.7936019643481,
+        -447.63590092951796,
+        -309.8331997014388,
+        -260.76123514102807,
+        -277.84815054150226,
+        -415.171647411904
+      ],
+      "undo": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 1654.3549751383107,
+        "max_bus": 1.0814277105859357e-14,
+        "max_record": 7.127678447460539e-10,
+        "all_word_grid_bound": 2262.633821200758
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.046,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 0,
+        "max_sector": 0.496700514946969,
+        "grid": 1887.2943954703373,
+        "max_bus": 4.123282475889477e-15,
+        "max_record": 0.496700514946969,
+        "all_word_grid_bound": 2581.2211873484634
+      },
+      "expected_shifts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "recorded_shifts": [
+        0.503299485053031,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "position_shift": [
+        -1887.2943954703373,
+        -1496.578169139284,
+        -1105.8619298067904,
+        -756.1174474749013,
+        -510.66473008030937,
+        -353.4588887513979,
+        -297.477407333632,
+        -316.97022611173855,
+        -473.62939208032185
+      ],
+      "undo": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 1887.2943960709094,
+        "max_bus": 8.246564958889312e-15,
+        "max_record": 4.703193584587595e-09,
+        "all_word_grid_bound": 2581.2211905807244
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.047,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 1,
+        "max_sector": 0.9999999999999998,
+        "grid": 2146.928167746753,
+        "max_bus": 1.0076316363249266e-14,
+        "max_record": 1.0,
+        "all_word_grid_bound": 2936.3180080729694
+      },
+      "expected_shifts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "recorded_shifts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "position_shift": [
+        -2146.928167746753,
+        -1702.4613878709808,
+        -1257.994591167672,
+        -860.1360061968002,
+        -580.9165310416475,
+        -402.0839923960479,
+        -338.4011775202747,
+        -360.57560857858687,
+        -538.7862656550728
+      ],
+      "undo": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 2146.9281966687718,
+        "max_bus": 2.0246871178509057e-14,
+        "max_record": 0.0,
+        "all_word_grid_bound": 2936.3181220999572
+      }
+    },
+    {
+      "mode": "xz",
+      "bias": 0.05,
+      "policy": "adjoint",
+      "shift": 0.0,
+      "axis_error": 0.0,
+      "common_error": 0.0,
+      "pattern": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "link_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "forward": {
+        "wrong": 1,
+        "max_sector": 0.9999999999999998,
+        "grid": 3110.680859218376,
+        "max_bus": 3.787688718362395e-15,
+        "max_record": 1.0,
+        "all_word_grid_bound": 4254.426570271825
+      },
+      "expected_shifts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "recorded_shifts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "position_shift": [
+        -3110.680859218376,
+        -2466.6936558366365,
+        -1822.7064169260489,
+        -1246.249736638481,
+        -841.6890791468909,
+        -582.5788972391292,
+        -490.3089718949928,
+        -522.4374743870637,
+        -780.6466268542998
+      ],
+      "undo": {
+        "wrong": 0,
+        "max_sector": 0.0,
+        "grid": 3110.68085524171,
+        "max_bus": 7.575377432181163e-15,
+        "max_record": 0.0,
+        "all_word_grid_bound": 4254.4265566245
+      }
+    }
+  ]
+}

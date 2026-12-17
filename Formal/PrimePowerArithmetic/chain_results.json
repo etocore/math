@@ -1,0 +1,489 @@
+{
+  "nominal": [
+    {
+      "rings": 7,
+      "message": 0,
+      "faults": [],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 0.0,
+      "record_error": 0.0,
+      "bus_error": 0.0,
+      "momentum_error": 0.0,
+      "trigger_error": 2.8079660374658033e-08,
+      "reverse_error": 5.2627024409202205e-08
+    },
+    {
+      "rings": 7,
+      "message": 10920,
+      "faults": [
+        [
+          17,
+          13
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 3.5055563785135746e-08,
+      "record_error": 3.2563034935151336e-08,
+      "bus_error": 3.789614895750778e-08,
+      "momentum_error": 1.5463576414035868e-09,
+      "trigger_error": 1.6958722426352324e-08,
+      "reverse_error": 9.06915560474248e-08
+    },
+    {
+      "rings": 7,
+      "message": 5460,
+      "faults": [
+        [
+          3,
+          2
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 1.3036060408921912e-07,
+      "record_error": 6.692797427376718e-10,
+      "bus_error": 3.009392056920604e-09,
+      "momentum_error": 3.528385966120534e-09,
+      "trigger_error": 2.9034305626396417e-08,
+      "reverse_error": 4.3108882796794035e-08
+    },
+    {
+      "rings": 7,
+      "message": 0,
+      "faults": [
+        [
+          19,
+          18
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 1.9897292702353297e-09,
+      "record_error": 1.3340546445306245e-09,
+      "bus_error": 4.438860997567544e-09,
+      "momentum_error": 1.8821475961318586e-10,
+      "trigger_error": 2.618561190104174e-08,
+      "reverse_error": 9.907837000982137e-07
+    },
+    {
+      "rings": 7,
+      "message": 10920,
+      "faults": [
+        [
+          3,
+          1
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 3.2496245694346726e-08,
+      "record_error": 1.4167596207315114e-08,
+      "bus_error": 1.9040244670735138e-08,
+      "momentum_error": 3.71549368977281e-09,
+      "trigger_error": 8.913034754698401e-09,
+      "reverse_error": 1.0718276399224977e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 0.0,
+      "record_error": 0.0,
+      "bus_error": 0.0,
+      "momentum_error": 0.0,
+      "trigger_error": 3.9856246303315856e-08,
+      "reverse_error": 8.405651643700546e-08
+    },
+    {
+      "rings": 9,
+      "message": 10920,
+      "faults": [
+        [
+          17,
+          13
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 1.452644937671721e-08,
+      "record_error": 2.5142963266944207e-09,
+      "bus_error": 1.9577354010381167e-09,
+      "momentum_error": 7.357106040800356e-10,
+      "trigger_error": 1.6412741388194263e-08,
+      "reverse_error": 9.987881581016288e-07
+    },
+    {
+      "rings": 9,
+      "message": 5460,
+      "faults": [
+        [
+          3,
+          2
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 4.4010448618792e-09,
+      "record_error": 5.229443544862988e-10,
+      "bus_error": 2.979811900388186e-08,
+      "momentum_error": 5.946941370191585e-09,
+      "trigger_error": 3.5225661054738566e-08,
+      "reverse_error": 9.454575992307277e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 5.24546184266228e-08,
+      "record_error": 4.4258069209490714e-08,
+      "bus_error": 8.622329322480614e-09,
+      "momentum_error": 3.0124188777672813e-09,
+      "trigger_error": 1.1448939574165706e-08,
+      "reverse_error": 6.793049233490061e-08
+    },
+    {
+      "rings": 9,
+      "message": 10920,
+      "faults": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 8.561619324609637e-08,
+      "record_error": 1.996662346570588e-08,
+      "bus_error": 2.6207709795831892e-08,
+      "momentum_error": 4.8421212611202996e-09,
+      "trigger_error": 1.5740809544695367e-08,
+      "reverse_error": 9.937791302935643e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-12,
+      "modal_sector_error": 0.0,
+      "sector_error": 8.687468167067891e-08,
+      "record_error": 8.124704820033912e-08,
+      "bus_error": 6.515113000299236e-11,
+      "momentum_error": 7.37122939509921e-10,
+      "trigger_error": 5.8863950158638545e-08,
+      "reverse_error": 9.744762368948983e-08
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          3,
+          1
+        ],
+        [
+          17,
+          7
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 1.7066744462113093e-08,
+      "record_error": 1.774803415344195e-08,
+      "bus_error": 2.5988562231178377e-09,
+      "momentum_error": 2.9237290685678038e-09,
+      "trigger_error": 8.705402838593557e-07,
+      "reverse_error": 8.920469008612965e-07
+    },
+    {
+      "rings": 9,
+      "message": 5005,
+      "faults": [
+        [
+          19,
+          11
+        ],
+        [
+          23,
+          9
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": null,
+      "first_sector": 1,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 2.6367160899098963e-08,
+      "record_error": 3.152730876365695e-08,
+      "bus_error": 8.118057555502936e-10,
+      "momentum_error": 4.4429598205421854e-08,
+      "trigger_error": 3.269452530929584e-08,
+      "reverse_error": 6.688298593847159e-08
+    }
+  ],
+  "controls": [
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": 3,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 4.522076402224684e-08,
+      "record_error": 4.4258069209490714e-08,
+      "bus_error": 9.610432523555459e-09,
+      "momentum_error": 7.662161666087911e-10,
+      "trigger_error": 2.1089148205533093e-08,
+      "reverse_error": 9.823761212059154e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          3,
+          1
+        ],
+        [
+          17,
+          7
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": 7,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 2.198306425782448e-08,
+      "record_error": 1.4333348730133366e-08,
+      "bus_error": 2.963402925049934e-09,
+      "momentum_error": 4.075318928868036e-09,
+      "trigger_error": 1.5453274215815327e-08,
+      "reverse_error": 7.848005809958576e-07
+    },
+    {
+      "rings": 9,
+      "message": 5005,
+      "faults": [
+        [
+          19,
+          11
+        ],
+        [
+          23,
+          9
+        ]
+      ],
+      "kappa": 0.625,
+      "cut": 7,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 12.0,
+      "sector_error": 11.999999992604899,
+      "record_error": 17.000000002721688,
+      "bus_error": 3.1223878315158536e-09,
+      "momentum_error": 6.769038942647937e-10,
+      "trigger_error": 1.690109341367929e-08,
+      "reverse_error": 1.0572405649642708e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.62500625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 4.143158349734222e-08,
+      "record_error": 3.655447500250375e-08,
+      "bus_error": 5.3169334218626615e-09,
+      "momentum_error": 6.953185914494282e-05,
+      "trigger_error": 1.5126586205838066e-08,
+      "reverse_error": 2.9967261022159983e-08
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.6250625,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 0.0,
+      "sector_error": 3.502107048802827e-08,
+      "record_error": 2.6061929503384818e-08,
+      "bus_error": 1.085736574954515e-06,
+      "momentum_error": 0.0006953262244752276,
+      "trigger_error": 1.064778132331412e-08,
+      "reverse_error": 9.770072026331e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.6256249999999999,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 3.5065428231574813,
+      "sector_error": 4.2125885560073115,
+      "record_error": 18.787411444042405,
+      "bus_error": 0.00010917274981987963,
+      "momentum_error": 0.006952037392458257,
+      "trigger_error": 1.3153211853023095e-08,
+      "reverse_error": 0.005491703517179795
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.63125,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 2e-11,
+      "modal_sector_error": 1.0,
+      "sector_error": 1.0,
+      "record_error": 28.0,
+      "bus_error": 0.01076075029444024,
+      "momentum_error": 0.06752982104818885,
+      "trigger_error": 1.9972449472049902e-08,
+      "reverse_error": 1.1421456716649846e-07
+    },
+    {
+      "rings": 9,
+      "message": 0,
+      "faults": [
+        [
+          23,
+          22
+        ],
+        [
+          29,
+          28
+        ]
+      ],
+      "kappa": 0.6256249999999999,
+      "cut": null,
+      "first_sector": 0,
+      "tolerance": 3e-14,
+      "modal_sector_error": 3.5065428231574813,
+      "sector_error": 3.5065354545017584,
+      "record_error": 19.493464545576824,
+      "bus_error": 0.00010917685265300483,
+      "momentum_error": 0.006952037301177623,
+      "trigger_error": 6.345706182742106e-10,
+      "reverse_error": 1.8694889646972624e-05
+    }
+  ]
+}

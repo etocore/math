@@ -16,6 +16,7 @@
 | Prime harmonic correction | Seven periodic tests replace 69 stored centers. Compare exact and smooth correction with reciprocal feedback | [Harmonic design](Harmonics.md), [Lean](Harmonics.lean) and [simulation](harmonic_flow.py) |
 | Multiple faulty rings | Exact capacity and precision limits, product harmonics and a reversible multiscale decoder | [Scaling law](Scaling.md), [Lean](Scaling.lean) and [tests](check_scaling.py) |
 | Local autonomous repair | A single trigger routes the phase through resonant neighbors, writes an error record and clears the bus | [Model and limitations](LocalChain.md), [Lean](LocalChain.lean) and [ODE](chain_flow.py) |
+| Coupling errors | Odd-period readings cancel static exchange errors before correction. Cleanup alone preserves the mistakes. | [Derivation and tests](Echo.md), [Lean](Echo.lean) and [simulator](echo_flow.py) |
 | Other choices of a distance bit | Necessary diameter conditions and a construction with arbitrarily sparse allowed gaps | [Diameter proof](Diameter.md) |
 
 The amount of information retained differs from the cost of acquiring it. The [raw-query obstruction](OneBit.md#different-costs-and-different-questions) explains why a finite number of individual layer queries cannot always decide even a specified sum on the unbounded line.
@@ -84,7 +85,7 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 37 modules into a fresh temporary directory with warnings as errors, checks 227 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs twenty-five offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 38 modules into a fresh temporary directory with warnings as errors, checks 233 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs twenty-six offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 

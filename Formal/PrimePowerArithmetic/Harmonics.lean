@@ -43,7 +43,8 @@ theorem reject (p drift gap : Int) (hp : 0 < p)
 theorem accept (p u : Int) (hp : 0 < p) (h : -7000 ≤ u ∧ u ≤ 7000) :
     -7000*p ≤ p*u ∧ p*u ≤ 7000*p := by
   rw [Int.mul_comm p u]
-  exact ⟨Int.mul_le_mul_of_nonneg_right h.1 hp.le, Int.mul_le_mul_of_nonneg_right h.2 hp.le⟩
+  have hn : 0 ≤ p := by omega
+  exact ⟨Int.mul_le_mul_of_nonneg_right h.1 hn, Int.mul_le_mul_of_nonneg_right h.2 hn⟩
 
 -- For the matched harmonic the nearest integer equals a*d modulo p.
 theorem magnitude (p a b d k t s : Int) (inv : b*a = 1+p*t)

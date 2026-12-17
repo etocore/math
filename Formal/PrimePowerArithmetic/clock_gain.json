@@ -1,0 +1,191 @@
+{
+  "cases": 18021,
+  "sufficient_ppm": {
+    "paced": 11.92844389551786,
+    "direct": 23.85688779103572
+  },
+  "rows": [
+    {
+      "mode": "paced",
+      "ppm": 0,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 0.0
+    },
+    {
+      "mode": "paced",
+      "ppm": 10,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 130.85902261855472
+    },
+    {
+      "mode": "paced",
+      "ppm": 20,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 523.4360775451746
+    },
+    {
+      "mode": "paced",
+      "ppm": 40,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 2093.74416365153
+    },
+    {
+      "mode": "paced",
+      "ppm": 60,
+      "wrong": 57,
+      "worst_sector": 3.159259164566859,
+      "max_grid_displacement": 4710.923821604681
+    },
+    {
+      "mode": "paced",
+      "ppm": 80,
+      "wrong": 362,
+      "worst_sector": 6.288362067807341,
+      "max_grid_displacement": 8374.974320195344
+    },
+    {
+      "mode": "paced",
+      "ppm": 100,
+      "wrong": 892,
+      "worst_sector": 9.49817405472247,
+      "max_grid_displacement": 13085.894645211823
+    },
+    {
+      "mode": "paced",
+      "ppm": 150,
+      "wrong": 2834,
+      "worst_sector": 14.053160981404007,
+      "max_grid_displacement": 29443.24162957772
+    },
+    {
+      "mode": "paced",
+      "ppm": 200,
+      "wrong": 5471,
+      "worst_sector": 14.071121998407403,
+      "max_grid_displacement": 52343.487606345385
+    },
+    {
+      "mode": "paced",
+      "ppm": 300,
+      "wrong": 10003,
+      "worst_sector": 14.352685505108058,
+      "max_grid_displacement": 117772.5059412197
+    },
+    {
+      "mode": "paced",
+      "ppm": 500,
+      "wrong": 15153,
+      "worst_sector": 14.489800076781822,
+      "max_grid_displacement": 327142.81721988413
+    },
+    {
+      "mode": "paced",
+      "ppm": 1000,
+      "wrong": 17377,
+      "worst_sector": 14.112659427235936,
+      "max_grid_displacement": 1308514.4088526336
+    },
+    {
+      "mode": "paced",
+      "ppm": 10000,
+      "wrong": 17989,
+      "worst_sector": 14.473423258578922,
+      "max_grid_displacement": 130103049.48499292
+    },
+    {
+      "mode": "direct",
+      "ppm": 0,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 0.0
+    },
+    {
+      "mode": "direct",
+      "ppm": 10,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 15.312609860540707
+    },
+    {
+      "mode": "direct",
+      "ppm": 20,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 61.25041502063471
+    },
+    {
+      "mode": "direct",
+      "ppm": 40,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 245.00166439222028
+    },
+    {
+      "mode": "direct",
+      "ppm": 60,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 551.2537337491519
+    },
+    {
+      "mode": "direct",
+      "ppm": 80,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 980.0066202183087
+    },
+    {
+      "mode": "direct",
+      "ppm": 100,
+      "wrong": 0,
+      "worst_sector": 0.0,
+      "max_grid_displacement": 1531.2602979416022
+    },
+    {
+      "mode": "direct",
+      "ppm": 150,
+      "wrong": 7,
+      "worst_sector": 2.3437749089794635,
+      "max_grid_displacement": 3445.3353324177524
+    },
+    {
+      "mode": "direct",
+      "ppm": 200,
+      "wrong": 297,
+      "worst_sector": 5.451865921902411,
+      "max_grid_displacement": 6125.039768134975
+    },
+    {
+      "mode": "direct",
+      "ppm": 300,
+      "wrong": 1623,
+      "worst_sector": 11.164276821570953,
+      "max_grid_displacement": 13781.33422875257
+    },
+    {
+      "mode": "direct",
+      "ppm": 500,
+      "wrong": 6381,
+      "worst_sector": 14.497143000296681,
+      "max_grid_displacement": 38281.437225154245
+    },
+    {
+      "mode": "direct",
+      "ppm": 1000,
+      "wrong": 14056,
+      "worst_sector": 14.481448935584087,
+      "max_grid_displacement": 153124.87231572345
+    },
+    {
+      "mode": "direct",
+      "ppm": 10000,
+      "wrong": 17991,
+      "worst_sector": 14.000000000000002,
+      "max_grid_displacement": 15300921.720397923
+    }
+  ]
+}

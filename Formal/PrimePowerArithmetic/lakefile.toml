@@ -9,4 +9,4 @@ roots = ["Arithmetic", "Abc", "Compression", "Even", "QuadraticRoth", "Partition
            "ParityMax", "MixedRank", "CommonShear", "PrimeRows", "Collapsed",
            "SquareWalk", "SquareBit", "SquareOrder", "FourSquares", "SquareRing",
            "SquareDecode", "SquareHidden", "Unmarked",
-           "MidpointImage", "MidpointDigits", "TransferSymmetry", "WittKernel", "TrajectoryRing", "Orientation", "DistanceFrame", "PrimeGeometry", "Resonance"]
+           "MidpointImage", "MidpointDigits", "TransferSymmetry", "WittKernel", "TrajectoryRing", "Orientation", "DistanceFrame", "PrimeGeometry", "Resonance", "Harmonics"]

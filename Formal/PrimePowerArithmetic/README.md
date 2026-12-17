@@ -88,7 +88,7 @@ Use Lean 4.32.1 with Std and Python 3.10 or later. Run from this directory.
 python3 verify.py
 ~~~
 
-This compiles 41 modules into a fresh temporary directory with warnings as errors, checks 255 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs twenty-nine offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
+This compiles 41 modules into a fresh temporary directory with warnings as errors, checks 258 named axiom reports against the standard allowlist `propext`, `Classical.choice`, `Quot.sound`, and runs twenty-nine offline scripts. `lake build` is also supported. The scope of the formal proofs is given in each note. The real and complex analysis, geometry and matrix arguments in the notes are separate written deductions.
 
 The [source crosswalk](sources/README.md#reproduce-the-crosswalk) and [export reconstruction](traces/README.md#reproduction) have additional checks requiring the external snapshots. The scripts trace references and compare hashes. They do not certify the external Lean developments.
 

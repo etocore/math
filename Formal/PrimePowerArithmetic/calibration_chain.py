@@ -1,6 +1,8 @@
 """Nine rings. Physical mode frequencies are separate from the measured controls."""
 from math import cos, sin, tau
 import json
+from functools import lru_cache
+from calibration_reuse import acquire, release
 import numpy as np
 from scipy.integrate import solve_ivp
 from calibration_flow import sense, erase, kick, run_gate, start, rot, T
@@ -10,6 +12,7 @@ from check_chain import faults
 from chain_flow import Flow, switch
 
 
+@lru_cache(maxsize=128)
 def response(w):
     # Four cosine inputs to the physical mode, independent of pulse coefficients.
     # Columns of the response and integrals are reused across the test batch.
@@ -63,7 +66,8 @@ def crosscheck():
     return rows
 
 
-def experiment(adaptive):
+def experiment(adaptive,compact=False):
+    get,clear = (acquire,release) if compact else (sense,erase)
     flow = Flow(2)
     p = np.array(flow.c.p)
     offsets = np.array(list(faults(p,2)))
@@ -80,7 +84,7 @@ def experiment(adaptive):
         z[4:6] = free[i,:,None]
     # External test harness changes the plant only at slot boundaries.
     rng = np.random.default_rng(71029)
-    result = dict(adaptive=adaptive,cases=len(x))
+    result = dict(adaptive=adaptive,compact=compact,cases=len(x))
     used,errors = [],[]
     for inverse in (False,True):
         sign = -1 if inverse else 1
@@ -97,14 +101,14 @@ def experiment(adaptive):
                 used.append(float(w))
                 z[0],z[1],z[2],z[3] = q[:,i],q[:,j],r[:,i],r[:,j]
                 if adaptive:
-                    sense(z,w)
+                    get(z,w)
                     errors.append(peak(z[6]-w))
                 else:
                     z[4:6] = rot(z[4:6],2*T*w)
                     z[6] = W  # externally fixed parameter for the comparison only
                 two_pulses(z,w)
                 if adaptive:
-                    erase(z,w)
+                    clear(z,w)
                 else:
                     z[4:6] = rot(z[4:6],2*T*w)
                 q[:,i],q[:,j],r[:,i],r[:,j] = z[:4]
@@ -131,10 +135,40 @@ def experiment(adaptive):
     return result
 
 
-if __name__=='__main__':
-    out = dict(crosscheck=crosscheck(),rows=[experiment(True),experiment(False)])
-    print(json.dumps(out,indent=2))
-    for key in ('forward','undo'):
-        assert max(out['rows'][0][key].values())<1e-7
-    assert out['rows'][1]['forward']['wrong_words']>0
+def loaded(cycles=1024,count=256,seed=3852):
+    # Reuse every physical coordinate, including all momenta and clocks.
+    rng = np.random.default_rng(seed)
+    z = np.zeros((14,count))
+    z[:4] = rng.normal(size=(4,count))
+    angle = rng.uniform(0,tau,count)
+    z[4:6] = np.cos(angle),np.sin(angle)
+    goal = z[:4].copy()
+    free = z[4:6].copy()
+    rates = rng.uniform(2.,8.,size=32)
+    worst = np.zeros(5)
+    samples = []
+    for i in range(1,cycles+1):
+        w = rng.choice(rates)
+        acquire(z,w)
+        err = peak(z[6]-w)
+        two_pulses(z,w)
+        release(z,w)
+        free = rot(free,(2+4*T)*w)
+        goal = goal[[1,0,3,2]]
+        worst = np.maximum(worst,[err,peak(z[:4]-goal),peak(z[4:6]-free),
+                                  peak(z[6:12]),peak(z[13])])
+        if i in (1,8,64,256,1024):
+            samples.append(dict(cycle=i,estimate=worst[0],data=worst[1],mode=worst[2],
+                                meter=worst[3],clock_momentum=worst[4]))
+    return dict(states=count,seed=seed,cycles=cycles,samples=samples)
 
+
+if __name__=='__main__':
+    out = dict(crosscheck=crosscheck(),rows=[experiment(True),experiment(False),
+                                            experiment(True,True)],reuse=loaded())
+    print(json.dumps(out,indent=2))
+    for i in (0,2):
+        for key in ('forward','undo'):
+            assert max(out['rows'][i][key].values())<1e-7
+    assert out['rows'][1]['forward']['wrong_words']>0
+    assert out['reuse']['samples'][-1]['meter']<1e-7

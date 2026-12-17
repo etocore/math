@@ -31,6 +31,25 @@ theorem common_kick (a b norm k : Int) (h : a^2+b^2=norm) :
 theorem force_norm (v n : Int) :
     (v^2-n^2)^2 = n^4-2*v^2*n^2+v^4 := by grind
 
+-- Scale the frequency error by T. On a single phase chart only the
+-- physical change of angle survives the two opposite shears.
+theorem read_pair (r start delta action momentum : Int) :
+    (r-start+(start+delta),action+momentum-momentum) =
+      (r+delta,action) := by
+  apply Prod.ext <;> simp <;> omega
+
+theorem two_reads (r start finish delta : Int) :
+    r-start+(start+delta)+finish-(finish+delta) = r := by omega
+
+-- For z=exp(i error), the net displacement multiplier is (1-z)^2.
+-- This is the real and imaginary decomposition at z=x+i y.
+theorem squared_error (x y : Int) :
+    (1-2*x+(x^2-y^2))^2 + (-2*y+2*x*y)^2 =
+      ((1-x)^2+y^2)^2 := by grind
+
+#print axioms read_pair
+#print axioms two_reads
+#print axioms squared_error
 #print axioms acquire_kick
 #print axioms erase_kick
 #print axioms three_translations
